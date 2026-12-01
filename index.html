@@ -382,34 +382,34 @@
           <div onclick="filterByQuickCat('ALL')" class="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#d2ded6] shadow-xs hover:border-[#abcbb2] transition cursor-pointer group active:scale-98" title="Klik untuk melihat semua transaksi pesanan di tabel">
             <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">Total Pesanan</span>
             <div class="text-xl sm:text-2xl font-bold text-slate-900 mt-1" id="statTotalOrder">0</div>
-            <p class="text-[11px] text-slate-500 font-medium truncate mt-1" id="statTotalBreakdown">Video: 0 • Toko: 0 • FO: 0</p>
+            <p class="text-[11px] text-slate-500 font-medium truncate mt-1" id="statTotalBreakdown">KOL: 0 • Sales: 0 • FO: 0</p>
           </div>
 
           <!-- 1. VIDEO AFFILIATE & KOL -->
           <div onclick="filterByQuickCat('AFFILIATE / KOL')" 
                class="bg-white p-3.5 sm:p-4 rounded-xl border border-purple-200 hover:border-purple-400 shadow-xs transition cursor-pointer group" 
                title="Klik untuk melihat hanya pesanan dari Video Affiliate & Kreator">
-            <span class="text-[10px] font-bold text-purple-700 uppercase tracking-wider block">🎬 Video Affiliate & KOL</span>
+            <span class="text-[10px] font-bold text-purple-700 uppercase tracking-wider block">KOL</span>
             <div class="text-xl sm:text-2xl font-bold text-purple-700 mt-1" id="statAffiliateKOL">0</div>
-            <p class="text-[11px] text-purple-600 font-medium truncate mt-1" id="statKOLSubtext">0 pcs • Video TikTok & Kreator</p>
+            <p class="text-[11px] text-purple-600 font-medium truncate mt-1" id="statKOLSubtext">0 Pcs • KOL / Affiliate</p>
           </div>
 
           <!-- 2. CHECKOUT RESMI DARI TOKO - GSM Sage Green & Soft Mint -->
           <div onclick="filterByQuickCat('SALES (Real)')" 
                class="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#abcbb2] hover:border-[#738a7a] shadow-xs transition cursor-pointer group" 
                title="Klik untuk melihat pesanan resmi langsung dari etalase toko FTL">
-            <span class="text-[10px] font-bold text-[#738a7a] uppercase tracking-wider block font-brand">🏪 Toko Resmi FTL (Etalase)</span>
+            <span class="text-[10px] font-bold text-[#738a7a] uppercase tracking-wider block font-brand">Sales</span>
             <div class="text-xl sm:text-2xl font-bold text-[#738a7a] mt-1 font-brand" id="statSalesReal">0</div>
-            <p class="text-[11px] text-[#35433a] font-semibold truncate mt-1" id="statSalesSubtext">0 pcs • Checkout Langsung Toko</p>
+            <p class="text-[11px] text-[#35433a] font-semibold truncate mt-1" id="statSalesSubtext">0 Pcs • Pesanan Sales Real</p>
           </div>
 
           <!-- 3. FO (FAKE ORDER) - GSM Warm Butter Yellow #fce9a1 -->
           <div onclick="filterByQuickCat('FO (Fake Order)')" 
                class="bg-[#fce9a1]/25 p-3.5 sm:p-4 rounded-2xl border border-[#ebd273] hover:border-[#d4be63] shadow-xs transition cursor-pointer group" 
                title="Klik untuk melihat hanya pesanan Fake Order (FO)">
-            <span class="text-[10px] font-bold text-[#544406] uppercase tracking-wider block font-brand">📦 Fake Order (FO)</span>
+            <span class="text-[10px] font-bold text-[#544406] uppercase tracking-wider block font-brand">FO</span>
             <div class="text-xl sm:text-2xl font-bold text-[#544406] mt-1 font-brand" id="statFOCount">0</div>
-            <p class="text-[11px] text-[#6d5b12] font-semibold truncate mt-1" id="statFOSubtext">0 pcs • Tembakan Internal</p>
+            <p class="text-[11px] text-[#6d5b12] font-semibold truncate mt-1" id="statFOSubtext">0 Pcs • Fake Order (FO)</p>
           </div>
         </section>
 
@@ -476,10 +476,10 @@
               <span id="pillAllPrefix">Semua / Gabungan</span> (<span id="pillTotalCount">0</span>)
             </button>
             <button id="pillBtnKOL" onclick="filterByQuickCat('AFFILIATE / KOL')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-medium text-xs transition border border-purple-200 active:scale-95 flex items-center gap-1">
-              🎬 <span id="pillKOL">Video Affiliate: 0</span>
+              🏷️ <span id="pillKOL">KOL: 0</span>
             </button>
             <button id="pillBtnSales" onclick="filterByQuickCat('SALES (Real)')" class="px-2.5 py-1 rounded-xl bg-[#abcbb2]/30 hover:bg-[#abcbb2]/50 text-[#35433a] font-bold text-xs transition border border-[#abcbb2] active:scale-95 flex items-center gap-1 font-brand">
-              🏪 <span id="pillSales">Toko Resmi: 0</span>
+              🛒 <span id="pillSales">Sales: 0</span>
             </button>
             <button id="pillBtnFO" onclick="filterByQuickCat('FO (Fake Order)')" class="px-2.5 py-1 rounded-xl bg-[#fce9a1] hover:bg-[#f6df8b] text-[#544406] font-bold text-xs transition border border-[#ebd273] active:scale-95 flex items-center gap-1 font-brand shadow-2xs">
               📦 <span id="pillFO">FO: 0</span>
@@ -568,10 +568,10 @@
 
           <!-- Kategori Filter -->
           <select id="filterCategory" onchange="applyFilters()" class="text-xs py-2 px-2.5 bg-purple-50 border border-purple-200 text-purple-900 rounded-xl focus:outline-none font-bold">
-            <option value="ALL">Semua Jalur (Video Affiliate & Toko Resmi)</option>
-            <option value="AFFILIATE / KOL">🎬 Video & Creator Affiliate</option>
-            <option value="SALES (Real)">🏪 Checkout Resmi dari Toko (Etalase)</option>
-            <option value="FO (Fake Order)">📦 Fake Order (FO)</option>
+            <option value="ALL">Semua Tipe (KOL, Sales, FO)</option>
+            <option value="AFFILIATE / KOL">KOL</option>
+            <option value="SALES (Real)">Sales</option>
+            <option value="FO (Fake Order)">FO</option>
           </select>
 
           <!-- Status Filter -->
@@ -593,8 +593,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="font-bold text-slate-700 hidden sm:inline">Ubah Massal:</span>
-            <button onclick="bulkSetCategory('AFFILIATE / KOL')" class="px-2 py-0.5 bg-purple-100 text-purple-700 hover:bg-purple-200 rounded-lg font-bold">KOL / Affiliate</button>
-            <button onclick="bulkSetCategory('SALES (Real)')" class="px-2 py-0.5 bg-emerald-100 text-emerald-700 hover:bg-emerald-200 rounded-lg font-bold">Sales Real</button>
+            <button onclick="bulkSetCategory('AFFILIATE / KOL')" class="px-2 py-0.5 bg-purple-100 text-purple-700 hover:bg-purple-200 rounded-lg font-bold">KOL</button>
+            <button onclick="bulkSetCategory('SALES (Real)')" class="px-2 py-0.5 bg-emerald-100 text-emerald-700 hover:bg-emerald-200 rounded-lg font-bold">Sales</button>
             <button onclick="bulkSetCategory('FO (Fake Order)')" class="px-2 py-0.5 bg-amber-100 text-amber-700 hover:bg-amber-200 rounded-lg font-bold">FO</button>
             <button onclick="bulkSetStatus('Batal')" class="px-2 py-0.5 bg-rose-100 text-rose-700 hover:bg-rose-200 rounded-lg font-bold border border-rose-200">❌ Ubah ke Batal</button>
             <button onclick="bulkMarkReturReceived()" class="px-2 py-0.5 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-lg font-bold border border-blue-200">📦 Retur Diambil</button>
@@ -1674,33 +1674,42 @@
       }
 
       const existingMap = new Map();
-      existingOrders.forEach(o => {
-        const key = String(o.orderId || '').trim();
-        if (key) existingMap.set(key, o);
+      const existingOcc = new Map();
+      existingOrders.forEach((o, i) => {
+        const baseKey = String(o.orderId || '').trim();
+        if (!baseKey) return;
+        const occ = existingOcc.get(baseKey) || 0;
+        existingOcc.set(baseKey, occ + 1);
+        existingMap.set(`${baseKey}#${occ}`, { order: o, idx: i });
       });
 
       let addedCount = 0;
       let updatedCount = 0;
       const result = [...existingOrders];
+      const incomingOcc = new Map();
 
       incomingOrders.forEach(incoming => {
-        const key = String(incoming.orderId || '').trim();
-        if (key && existingMap.has(key)) {
-          const existing = existingMap.get(key);
-          const idx = result.findIndex(o => String(o.orderId || '').trim() === key);
-          if (idx !== -1) {
-            result[idx] = {
-              ...incoming,
-              kategori: existing._manualKategori ? (existing.kategori || incoming.kategori) : incoming.kategori,
-              _manualKategori: Boolean(existing._manualKategori),
-              jalurCheckout: existing._manualKategori ? (existing.jalurCheckout || incoming.jalurCheckout) : incoming.jalurCheckout,
-              status: existing._manualStatus ? (existing.status || incoming.status) : incoming.status,
-              _manualStatus: Boolean(existing._manualStatus),
-              statusReturFisik: existing.statusReturFisik || incoming.statusReturFisik,
-              tglReturFisik: existing.tglReturFisik || incoming.tglReturFisik
-            };
-            updatedCount++;
-          }
+        const baseKey = String(incoming.orderId || '').trim();
+        let compositeKey = '';
+        if (baseKey) {
+          const occ = incomingOcc.get(baseKey) || 0;
+          incomingOcc.set(baseKey, occ + 1);
+          compositeKey = `${baseKey}#${occ}`;
+        }
+
+        if (compositeKey && existingMap.has(compositeKey)) {
+          const { order: existing, idx } = existingMap.get(compositeKey);
+          result[idx] = {
+            ...incoming,
+            kategori: existing._manualKategori ? (existing.kategori || incoming.kategori) : incoming.kategori,
+            _manualKategori: Boolean(existing._manualKategori),
+            jalurCheckout: existing._manualKategori ? (existing.jalurCheckout || incoming.jalurCheckout) : incoming.jalurCheckout,
+            status: existing._manualStatus ? (existing.status || incoming.status) : incoming.status,
+            _manualStatus: Boolean(existing._manualStatus),
+            statusReturFisik: existing.statusReturFisik || incoming.statusReturFisik,
+            tglReturFisik: existing.tglReturFisik || incoming.tglReturFisik
+          };
+          updatedCount++;
         } else {
           result.push(incoming);
           addedCount++;
@@ -1854,12 +1863,75 @@
       return isFinite(num) ? num : 0;
     }
 
+    function detectTagColumnIndex(headers, rows) {
+      const normalizeKey = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const primaryAliases = ['keterangan', 'ket', 'kategori / channel', 'kategori', 'tipe', 'tipe pesanan', 'jenis', 'jenis pesanan', 'real / kol'];
+      const secondaryAliases = ['seller note', 'note', 'catatan penjual', 'catatan'];
+      const forbiddenHeaders = ['order id', 'id pesanan', 'no. pesanan', 'order status', 'status pesanan', 'status', 'product name', 'nama produk'];
+      const exactTagRegex = /^(KOL|SALES|FO|FAKE ORDER|REAL|AFFILIATE|SAMPLE|ENDORSE)$/i;
+      const sampleLimit = Math.min(Array.isArray(rows) ? rows.length : 0, 80);
+
+      // 1. Check primary explicit tag headers if column actually has values
+      if (Array.isArray(headers)) {
+        for (const alias of primaryAliases) {
+          const idx = headers.findIndex(h => normalizeKey(h) === alias);
+          if (idx !== -1) {
+            let hasVal = false;
+            for (let r = 0; r < sampleLimit; r++) {
+              if (rows[r] && rows[r][idx] !== undefined && String(rows[r][idx]).trim() !== '') {
+                hasVal = true;
+                break;
+              }
+            }
+            if (hasVal) return idx;
+          }
+        }
+      }
+
+      // 2. Scan data cells across columns (excluding Order ID / Status / Product Name columns) to auto-detect blank-header KOL/SALES/FO columns
+      const scores = {};
+      for (let r = 0; r < sampleLimit; r++) {
+        const row = rows[r];
+        if (!Array.isArray(row)) continue;
+        const maxCols = Math.min(row.length, 20);
+        for (let c = 1; c < maxCols; c++) {
+          const hdrNorm = Array.isArray(headers) ? normalizeKey(headers[c]) : '';
+          if (hdrNorm && forbiddenHeaders.includes(hdrNorm)) continue;
+          const v = String(row[c] || '').trim();
+          if (!v || v.length > 25) continue;
+          if (exactTagRegex.test(v)) {
+            scores[c] = (scores[c] || 0) + 1;
+          }
+        }
+      }
+      let bestIdx = -1, bestScore = 0;
+      for (const [cStr, sc] of Object.entries(scores)) {
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestIdx = parseInt(cStr, 10);
+        }
+      }
+      if (bestScore >= 1) return bestIdx;
+
+      // 3. Secondary note aliases fallback
+      if (Array.isArray(headers)) {
+        for (const alias of secondaryAliases) {
+          const idx = headers.findIndex(h => normalizeKey(h) === alias);
+          if (idx !== -1) return idx;
+        }
+      }
+      return -1;
+    }
+
     function parseShopeeRows(headers, rows) {
       const colMap = {};
       headers.forEach((h, idx) => {
         const lower = h.toLowerCase().trim();
         if (lower && colMap[lower] === undefined) colMap[lower] = idx;
       });
+
+      const tagColIdx = detectTagColumnIndex(headers, rows);
+      const exactTagRegex = /^(KOL|SALES|FO|FAKE ORDER|REAL|AFFILIATE|SAMPLE|ENDORSE)$/i;
 
       const getVal = (row, keys, fallbackIdx = -1) => {
         if (!Array.isArray(keys)) keys = [keys];
@@ -1879,13 +1951,27 @@
 
       rows.forEach(row => {
         if (!row || row.length < 5) return;
-        
+
         const noPesanan = getVal(row, ['No. Pesanan', 'Order ID'], 1);
         if (!noPesanan || noPesanan.toLowerCase().includes('total') || noPesanan.length < 5) return;
 
         const waktu = getVal(row, ['Waktu Pesanan Dibuat', 'Waktu Pesanan', 'Order Creation Date'], 0);
         let status = getVal(row, ['Status Pesanan', 'Status', 'Order Status'], 2);
-        let keterangan = getVal(row, ['Keterangan', 'Kategori / Channel', 'Kategori', 'Channel', 'Note', 'Seller Note'], 3);
+
+        let keterangan = tagColIdx >= 0 && row[tagColIdx] !== undefined ? String(row[tagColIdx] || '').trim() : '';
+        if (!keterangan) {
+          keterangan = getVal(row, ['Keterangan', 'Kategori / Channel', 'Kategori', 'Tipe', 'Tipe Pesanan', 'Channel', 'Note', 'Seller Note'], 3);
+        }
+        if (!exactTagRegex.test(keterangan)) {
+          for (const fallbackCol of [1, 2, 3]) {
+            const fv = String(row[fallbackCol] || '').trim();
+            if (exactTagRegex.test(fv)) {
+              keterangan = fv;
+              break;
+            }
+          }
+        }
+
         const resi = getVal(row, ['No. Resi', 'Tracking Number'], 7);
         const kurir = getVal(row, ['Opsi Pengiriman', 'Kurir / Ekspedisi', 'Kurir', 'Shipping Option'], 8);
         const metodeBayar = getVal(row, ['Metode Pembayaran', 'Payment Method'], 15);
@@ -1895,9 +1981,7 @@
         const subtotalKotor = parseMoney(getVal(row, ['Subtotal Pesanan', 'Harga Asli'], 24));
         let totalDiskonRaw = parseMoney(getVal(row, ['Total Diskon', 'Potongan'], 25));
         const totalBayar = parseMoney(getVal(row, ['Total Pembayaran', 'Total Amount'], 42));
-        
-        // Diskon Riil: jika diskon bawaan Shopee menghitung dari harga coret (sehingga melebihi subtotal),
-        // gunakan diskon riil toko = Subtotal Pesanan - Total Pembayaran
+
         let totalDiskon = totalDiskonRaw;
         if (subtotalKotor > 0 && totalBayar > 0 && subtotalKotor >= totalBayar) {
           totalDiskon = subtotalKotor - totalBayar;
@@ -1924,18 +2008,12 @@
           category = 'AFFILIATE / KOL';
         }
 
-        // Jalur Checkout Shopee
-        let jalurCheckout = 'Etalase Toko Shopee';
-        if (/\bFO\b/i.test(keterangan) || ketUpper === 'FO' || ketUpper.includes('FAKE ORDER')) {
-          jalurCheckout = 'Fake Order (FO)';
-        } else if (/\b(KOL|AFFILIATE)\b/i.test(keterangan) || ketUpper.includes('SAMPLE') || ketUpper.includes('ENDORSE')) {
-          jalurCheckout = 'Creator / Endorsement';
-        } else if (/\bSALES\b/i.test(keterangan)) {
-          jalurCheckout = 'Penjualan Toko Organik';
-        } else if (totalBayar === 0 || namaProduk.toLowerCase().includes('sample') || namaProduk.toLowerCase().includes('sampel')) {
-          jalurCheckout = 'Creator / Endorsement';
-        } else if (keterangan) {
-          jalurCheckout = keterangan;
+        // Jalur Checkout Shopee: strictly Dari Toko / Dari Video / Dari LIVE (tidak ditimpa oleh KOL/SALES/FO)
+        let jalurCheckout = 'Dari Toko';
+        if (ketUpper.includes('LIVE')) {
+          jalurCheckout = 'Dari LIVE';
+        } else if (ketUpper.includes('VIDEO')) {
+          jalurCheckout = 'Dari Video';
         }
 
         let stdStatus = 'Selesai';
@@ -1981,6 +2059,8 @@
         const t = String(v || '').trim().toLowerCase();
         return Boolean(t && !['-', '--', '0', 'n/a', 'na', 'none', 'null'].includes(t));
       };
+      const exactTagRegex = /^(KOL|SALES|FO|FAKE ORDER|REAL|AFFILIATE|SAMPLE|ENDORSE)$/i;
+      const tagColIdx = detectTagColumnIndex(headers, rows);
 
       const colMap = {};
       if (Array.isArray(headers)) {
@@ -2052,7 +2132,20 @@
         }
         if (orderId.length < 6) return;
 
-        const col1Val = getVal(row, ['Keterangan', 'Kategori / Channel', 'Kategori', 'Seller Note', 'Note', 'Catatan Penjual'], isLegacyHeaderless ? 1 : -1, false);
+        let col1Val = tagColIdx >= 0 && row[tagColIdx] !== undefined ? String(row[tagColIdx] || '').trim() : '';
+        if (!col1Val) {
+          col1Val = getVal(row, ['Keterangan', 'Ket', 'Kategori / Channel', 'Kategori', 'Tipe', 'Tipe Pesanan', 'Jenis', 'Jenis Pesanan', 'Real / KOL', 'Seller Note', 'Note', 'Catatan Penjual', 'Catatan'], isLegacyHeaderless ? 1 : -1, false);
+        }
+        if (!exactTagRegex.test(col1Val)) {
+          for (const fallbackCol of [1, 2, 3]) {
+            const fv = String(row[fallbackCol] || '').trim();
+            if (exactTagRegex.test(fv)) {
+              col1Val = fv;
+              break;
+            }
+          }
+        }
+
         const rawStatus = getVal(row, ['Order Status', 'Status Pesanan', 'Order Substatus', 'Status'], isLegacyHeaderless ? 3 : 1);
         const waktu = getVal(row, ['Created Time', 'Waktu Pesanan Dibuat', 'Waktu Dibuat', 'Order Creation Time', 'Waktu Pesanan'], isLegacyHeaderless ? 2 : 23);
         const namaProduk = getVal(row, ['Product Name', 'Nama Produk'], isLegacyHeaderless ? 9 : 7);
@@ -2090,8 +2183,11 @@
         const prodLow = (namaProduk || '').toLowerCase();
         const isSampleProd = prodLow.includes('sample') || prodLow.includes('sampel');
         const ocLow = (orderChannel || '').trim().toLowerCase();
+        const pcLow = (purchaseChannel || '').trim().toLowerCase();
+        const chanLow = ocLow || pcLow;
         const c1Upper = (col1Val || '').trim().toUpperCase();
 
+        // TIPE / KATEGORI: strictly faithful to raw KOL / SALES / FO tag
         let category = 'SALES (Real)';
         if (/\b(KOL|AFFILIATE)\b/i.test(col1Val) || c1Upper.includes('SAMPLE') || c1Upper.includes('ENDORSE')) {
           category = 'AFFILIATE / KOL';
@@ -2103,31 +2199,16 @@
           category = 'AFFILIATE / KOL';
         }
 
-        let jalurCheckout = 'Etalase Toko';
-        if (hasCreator) {
-          if (ocLow.includes('video')) {
-            jalurCheckout = `Video Affiliate (@${creatorHandle.replace(/^@/, '')})`;
-          } else if (ocLow.includes('live')) {
-            jalurCheckout = `LIVE Affiliate (@${creatorHandle.replace(/^@/, '')})`;
-          } else {
-            jalurCheckout = `Creator / Endorsement (@${creatorHandle.replace(/^@/, '')})`;
-          }
-        } else if (/\bKOL\b/i.test(col1Val) || c1Upper.includes('SAMPLE') || c1Upper.includes('ENDORSE') || isSampleProd) {
-          jalurCheckout = 'KOL / Sample Gratis';
-        } else if (/\bAFFILIATE\b/i.test(col1Val)) {
-          jalurCheckout = 'Video Affiliate';
-        } else if (c1Upper.includes('FO') || /\bFO\b/i.test(col1Val)) {
-          jalurCheckout = 'Fake Order (FO)';
-        } else if (/\bSALES\b/i.test(col1Val)) {
-          jalurCheckout = `Sales Real (${col1Val})`;
-        } else if (ocLow === 'videos' || ocLow.includes('video')) {
-          jalurCheckout = 'Video Toko FTL';
-        } else if (ocLow === 'live') {
-          jalurCheckout = 'LIVE Toko FTL';
-        } else if (ocLow.includes('card') || ocLow.includes('product') || ocLow.includes('produk')) {
-          jalurCheckout = 'Product Cards (Etalase)';
-        } else if (totalBayar === 0) {
-          jalurCheckout = 'Promo / Gratis (Rp 0)';
+        // JALUR CHECKOUT: strictly from checkout channel (Dari Video / Dari LIVE / Dari Toko / Video Affiliate)
+        let jalurCheckout = 'Dari Toko';
+        if (chanLow.includes('video')) {
+          jalurCheckout = hasCreator ? `Video Affiliate (@${creatorHandle.replace(/^@/, '')})` : 'Dari Video';
+        } else if (chanLow.includes('live')) {
+          jalurCheckout = hasCreator ? `LIVE Affiliate (@${creatorHandle.replace(/^@/, '')})` : 'Dari LIVE';
+        } else if (chanLow.includes('card') || chanLow.includes('product') || chanLow.includes('produk') || chanLow.includes('etalase') || chanLow.includes('shop')) {
+          jalurCheckout = 'Dari Toko';
+        } else if (hasCreator) {
+          jalurCheckout = `Video Affiliate (@${creatorHandle.replace(/^@/, '')})`;
         } else if (isRealText(orderChannel)) {
           jalurCheckout = orderChannel;
         } else if (isRealText(purchaseChannel)) {
@@ -2244,13 +2325,13 @@
 
       // Update Kategori & Operasional Cards
       setTxt('statTotalOrder', totalOrders.toLocaleString('id-ID'));
-      setTxt('statTotalBreakdown', `🎬 Video: ${kolCount} • 🏪 Toko: ${salesCount} • 📦 FO: ${foCount} (${totalPcs} pcs)`);
+      setTxt('statTotalBreakdown', `KOL: ${kolCount} • Sales: ${salesCount} • FO: ${foCount} (${totalPcs} pcs)`);
 
       setTxt('statAffiliateKOL', kolCount.toLocaleString('id-ID'));
-      setTxt('statKOLSubtext', `${kolPcs} Pcs • Video & Creator Affiliate`);
+      setTxt('statKOLSubtext', `${kolPcs} Pcs • KOL / Affiliate`);
 
       setTxt('statSalesReal', salesCount.toLocaleString('id-ID'));
-      setTxt('statSalesSubtext', `${salesPcs} Pcs • Checkout Langsung Toko`);
+      setTxt('statSalesSubtext', `${salesPcs} Pcs • Pesanan Sales Real`);
 
       setTxt('statFOCount', foCount.toLocaleString('id-ID'));
       setTxt('statFOSubtext', `${foPcs} Pcs • Fake Order (Tembak)`);
@@ -2269,8 +2350,8 @@
       }
 
       setTxt('pillTotalCount', totalOrders);
-      setTxt('pillKOL', `Video Affiliate: ${kolCount} (${kolPcs} pcs)`);
-      setTxt('pillSales', `Toko Resmi: ${salesCount} (${salesPcs} pcs)`);
+      setTxt('pillKOL', `KOL: ${kolCount} (${kolPcs} pcs)`);
+      setTxt('pillSales', `Sales: ${salesCount} (${salesPcs} pcs)`);
       setTxt('pillFO', `FO: ${foCount} (${foPcs} pcs)`);
 
       const currentCatVal = document.getElementById('filterCategory') ? document.getElementById('filterCategory').value : 'ALL';
@@ -3365,31 +3446,25 @@
                     o.kategori.includes('FO') ? 'bg-[#fce9a1] text-[#544406] border-[#ebd273] font-brand' :
                     'bg-[#abcbb2]/30 text-[#35433a] border-[#abcbb2] font-brand'
                   }">
-            <option value="AFFILIATE / KOL" ${o.kategori.includes('KOL') || o.kategori.includes('AFFILIATE') ? 'selected' : ''}>🎬 Video Affiliate</option>
-            <option value="SALES (Real)" ${o.kategori.includes('Real') || o.kategori.includes('SALES') ? 'selected' : ''}>🏪 Toko Resmi FTL</option>
-            <option value="FO (Fake Order)" ${o.kategori.includes('FO') ? 'selected' : ''}>📦 Fake Order (FO)</option>
+            <option value="AFFILIATE / KOL" ${o.kategori.includes('KOL') || o.kategori.includes('AFFILIATE') ? 'selected' : ''}>KOL</option>
+            <option value="SALES (Real)" ${o.kategori.includes('Real') || o.kategori.includes('SALES') ? 'selected' : ''}>Sales</option>
+            <option value="FO (Fake Order)" ${o.kategori.includes('FO') ? 'selected' : ''}>FO</option>
           </select>
         `;
 
         // Badge Jalur Checkout (Distinction between Video Affiliate and Toko Resmi per Kak Mia)
-        const jc = (o.jalurCheckout || o.kategori || '').toLowerCase();
+        const jc = (o.jalurCheckout || '').toLowerCase();
         let checkoutBadge = '';
-        if (jc.includes('kol') || jc.includes('sample') || jc.includes('endorse')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[10px] whitespace-nowrap">🎁 KOL / Sample</span>`;
-        } else if (jc.includes('video toko')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-[#35433a] bg-[#abcbb2]/30 px-2 py-0.5 rounded-lg border border-[#abcbb2] text-[10px] whitespace-nowrap font-brand">🏪 Video Toko FTL</span>`;
-        } else if (jc.includes('live toko')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-[#35433a] bg-[#abcbb2]/30 px-2 py-0.5 rounded-lg border border-[#abcbb2] text-[10px] whitespace-nowrap font-brand">🔴 LIVE Toko FTL</span>`;
-        } else if (jc.includes('creator') || jc.includes('affiliate') || jc.includes('@')) {
+        if (jc.includes('live') && (jc.includes('affiliate') || jc.includes('@'))) {
+          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200 text-[10px] whitespace-nowrap">🔴 LIVE Affiliate</span>`;
+        } else if (jc.includes('affiliate') || jc.includes('creator') || jc.includes('@')) {
           checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 text-[10px] whitespace-nowrap">🎬 Video Affiliate</span>`;
         } else if (jc.includes('video')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 text-[10px] whitespace-nowrap">🎬 Video Affiliate</span>`;
+          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200 text-[10px] whitespace-nowrap">🎬 Dari Video</span>`;
         } else if (jc.includes('live')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200 text-[10px] whitespace-nowrap">🔴 LIVE Affiliate</span>`;
-        } else if (jc.includes('fo') || jc.includes('fake')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-[#544406] bg-[#fce9a1] px-2 py-0.5 rounded-lg border border-[#ebd273] text-[10px] whitespace-nowrap font-brand">📦 Fake Order (FO)</span>`;
+          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 text-[10px] whitespace-nowrap">🔴 Dari LIVE</span>`;
         } else {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-[#35433a] bg-[#abcbb2]/30 px-2 py-0.5 rounded-lg border border-[#abcbb2] text-[10px] whitespace-nowrap font-brand">🏪 Toko Resmi FTL</span>`;
+          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-[#35433a] bg-[#abcbb2]/30 px-2 py-0.5 rounded-lg border border-[#abcbb2] text-[10px] whitespace-nowrap font-brand">🏪 Dari Toko</span>`;
         }
 
         const statusSelect = `
@@ -4217,8 +4292,8 @@
 
         chartGroups = [
           {
-            label: '🏪 Toko Resmi FTL',
-            shortLabel: 'Toko Resmi',
+            label: '🛒 Sales',
+            shortLabel: 'Sales',
             filterKey: 'SALES (Real)',
             color: '#10B981',
             bgLight: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -4226,8 +4301,8 @@
             orders: salesOrders
           },
           {
-            label: '🎬 Video Affiliate & KOL',
-            shortLabel: 'Video Affiliate',
+            label: '🏷️ KOL',
+            shortLabel: 'KOL',
             filterKey: 'AFFILIATE / KOL',
             color: '#8B5CF6',
             bgLight: 'bg-purple-50 text-purple-800 border-purple-200',
@@ -4235,8 +4310,8 @@
             orders: kolOrders
           },
           {
-            label: '📦 Fake Order (FO)',
-            shortLabel: 'Fake Order',
+            label: '📦 FO',
+            shortLabel: 'FO',
             filterKey: 'FO (Fake Order)',
             color: '#F59E0B',
             bgLight: 'bg-amber-50 text-amber-800 border-amber-200',
@@ -4247,15 +4322,15 @@
       } else {
         // Menurut Jenis Konten: Video FYP vs TikTok LIVE vs Etalase Produk
         const videoOrders = currentData.filter(o => {
-          const jc = (o.jalurCheckout || o.kategori || '').toLowerCase();
+          const jc = (o.jalurCheckout || '').toLowerCase();
           return jc.includes('video') || jc.includes('creator') || jc.includes('@') || jc.includes('kol') || jc.includes('affiliate');
         });
         const liveOrders = currentData.filter(o => {
-          const jc = (o.jalurCheckout || o.kategori || '').toLowerCase();
+          const jc = (o.jalurCheckout || '').toLowerCase();
           return jc.includes('live');
         });
         const etalaseOrders = currentData.filter(o => {
-          const jc = (o.jalurCheckout || o.kategori || '').toLowerCase();
+          const jc = (o.jalurCheckout || '').toLowerCase();
           return !jc.includes('video') && !jc.includes('creator') && !jc.includes('@') && !jc.includes('kol') && !jc.includes('affiliate') && !jc.includes('live');
         });
 
