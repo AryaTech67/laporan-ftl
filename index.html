@@ -634,13 +634,13 @@
             </button>
 
             <!-- 2. Download ke Excel (Renamed per request) -->
-            <button onclick="exportToExcel()" class="px-3 py-1.5 text-xs font-bold text-white bg-[#738a7a] hover:bg-[#5e7264] rounded-xl shadow-2xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 font-brand" title="Download file Excel resmi FTL lengkap 26 kolom terisi 100%">
+            <button onclick="exportToExcel()" class="px-3 py-1.5 text-xs font-bold text-white bg-[#738a7a] hover:bg-[#5e7264] rounded-xl shadow-2xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 font-brand" title="Download file Excel resmi FTL lengkap 23 kolom terisi 100%">
               <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
               <span id="lblBtnExport">Download ke Excel</span>
             </button>
 
             <!-- 3. Copy ke Sheets (Google Sheets) -->
-            <button onclick="openGoogleSheetsHelper()" class="px-2.5 py-1.5 text-xs font-bold text-[#35433a] bg-[#abcbb2]/30 hover:bg-[#abcbb2]/50 rounded-xl transition border border-[#abcbb2] active:scale-95 shadow-2xs cursor-pointer flex items-center gap-1.5 font-brand" title="Buka di Google Sheets (Data 26 kolom otomatis disalin)">
+            <button onclick="openGoogleSheetsHelper()" class="px-2.5 py-1.5 text-xs font-bold text-[#35433a] bg-[#abcbb2]/30 hover:bg-[#abcbb2]/50 rounded-xl transition border border-[#abcbb2] active:scale-95 shadow-2xs cursor-pointer flex items-center gap-1.5 font-brand" title="Buka di Google Sheets (Data 23 kolom otomatis disalin)">
               <i data-lucide="clipboard-copy" class="w-3.5 h-3.5 text-emerald-600"></i>
               <span>Copy ke Sheets</span>
             </button>
@@ -740,9 +740,7 @@
                 <th class="px-2.5 py-3 text-right bg-emerald-50/60 text-emerald-800 min-w-[130px]" title="Total uang yang dibayarkan pembeli">Total Pembayaran Customer</th>
                 <th class="px-2.5 py-3 text-right bg-rose-50/40 text-rose-700 min-w-[110px]" title="Nominal pesanan yang dibatalkan">Total Dibatalkan</th>
                 <th class="px-2.5 py-3 text-center bg-rose-50/60 text-rose-800 border-r border-rose-200/60 min-w-[95px]" title="Jumlah pcs pesanan yang dibatalkan">Pcs Dibatalkan</th>
-                <th class="px-2.5 py-3">No. Resi</th>
-                <th class="px-2.5 py-3">Kurir</th>
-                <th class="px-2.5 py-3">Pembeli</th>
+
                 <th class="px-2.5 py-3">Penerima</th>
                 <th class="px-2.5 py-3 min-w-[120px]">Kota / Kab</th>
                 <th class="px-2.5 py-3">Provinsi</th>
@@ -2315,7 +2313,7 @@
       if (o.biayaLayananRaw && o.biayaLayananRaw > 0) {
         return o.status === 'Batal' ? 0 : o.biayaLayananRaw;
       }
-      if (o.status !== 'Selesai') return 0;
+      if (o.status === 'Batal') return 0;
       const rate = o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100);
       return (o.totalBayar || 0) * rate;
     }
@@ -2843,8 +2841,8 @@
       const batalPcs = batalOrders.reduce((acc, o) => acc + (o.qty || 1), 0);
       const batalNominal = batalOrders.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
 
-      // Financials (Omset Kotor, Total Diskon, Omset Bersih, Total HPP, Laba)
-      const suksesOrders = currentData.filter(o => o.status === 'Selesai');
+      // Financials (Omset Kotor, Total Diskon, Omset Bersih, Total HPP, Laba — Selesai + Dikirim)
+      const suksesOrders = currentData.filter(o => o.status !== 'Batal');
       const omsetKotor = suksesOrders.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
       const totalPotongan = suksesOrders.reduce((acc, o) => acc + (o.potongan || 0), 0);
       const totalDiskonPenjual = suksesOrders.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
@@ -3303,7 +3301,7 @@
         if (o.status === 'Batal') {
           mObj.batalOrders += 1;
           mObj.batalPcs += qty;
-        } else if (o.status === 'Selesai') {
+        } else {
           const sellerDisc = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
           const platformDisc = o.diskonPlatform || 0;
           mObj.suksesOrders += 1;
@@ -3450,7 +3448,7 @@
 
         if (o.status === 'Batal') {
           row.batalPcs += qty;
-        } else if (o.status === 'Selesai') {
+        } else {
           const kotor = o.hargaKotor || o.totalBayar || 0;
           const sellerDisc = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
           const platformDisc = o.diskonPlatform || 0;
@@ -3491,7 +3489,7 @@
       const foPcs = foList.reduce((acc, o) => acc + (o.qty || 1), 0);
       const batalOrders = batalList.length;
       const totalBatalPcs = batalList.reduce((acc, o) => acc + (o.qty || 1), 0);
-      const suksesOrdersList = list.filter(o => o.status === 'Selesai');
+      const suksesOrdersList = list.filter(o => o.status !== 'Batal');
       const suksesOrders = suksesOrdersList.length;
       const suksesPcs = suksesOrdersList.reduce((acc, o) => acc + (o.qty || 1), 0);
       const totalKotor = suksesOrdersList.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
@@ -4181,7 +4179,7 @@
         if (rawLen > 0) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="25" class="py-12 text-center text-slate-500">
+              <td colspan="22" class="py-12 text-center text-slate-500">
                 <i data-lucide="filter-x" class="w-8 h-8 mx-auto mb-2 text-slate-400"></i>
                 <div class="font-semibold text-slate-700">Tidak ada pesanan yang sesuai filter aktif di tab <b>${activePlatformTab}</b></div>
                 <p class="text-xs text-slate-400 mt-1">Coba reset filter kategori, status, atau rentang tanggal.</p>
@@ -4195,7 +4193,7 @@
         } else {
           tbody.innerHTML = `
             <tr>
-              <td colspan="25" class="py-12 text-center text-slate-400">
+              <td colspan="22" class="py-12 text-center text-slate-400">
                 <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
                 <div>Tidak ada data di tab <b>${activePlatformTab}</b>. Silakan upload file atau muat data demo.</div>
               </td>
@@ -4318,9 +4316,7 @@
             <td class="px-2.5 py-2 text-right font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/30 tabular-nums" title="Total Pembayaran Customer">Rp ${Math.round(rowCustomerPaid).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-bold ${rowCancelledAmt > 0 ? 'text-rose-600' : 'text-slate-300'} whitespace-nowrap bg-rose-50/20 tabular-nums" title="Total Dibatalkan">${rowCancelledAmt > 0 ? 'Rp ' + Math.round(rowCancelledAmt).toLocaleString('id-ID') : '-'}</td>
             <td class="px-2.5 py-2 text-center font-bold ${rowCancelledPcs > 0 ? 'text-rose-700' : 'text-slate-300'} whitespace-nowrap bg-rose-50/30 border-r border-rose-100 tabular-nums" title="Pcs Dibatalkan">${rowCancelledPcs > 0 ? rowCancelledPcs + ' pcs' : '-'}</td>
-            <td class="px-3 py-2.5 font-semibold text-slate-700 whitespace-nowrap text-xs tracking-normal tabular-nums">${o.resi || '-'}</td>
-            <td class="px-2.5 py-2 text-slate-500 whitespace-nowrap">${o.kurir || '-'}</td>
-            <td class="px-2.5 py-2 text-slate-600 whitespace-nowrap">${o.pembeli || '-'}</td>
+
             <td class="px-2.5 py-2 text-slate-600 whitespace-nowrap">${o.penerima || '-'}</td>
             <td class="px-2.5 py-2 text-slate-600 whitespace-nowrap">${o.kota || '-'}</td>
             <td class="px-2.5 py-2 text-slate-600 whitespace-nowrap">${o.provinsi || '-'}</td>
@@ -4457,7 +4453,7 @@
           'Harga Satuan (Rp)', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)',
           'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)',
           'Total Dibatalkan (Rp)', 'Pcs Dibatalkan',
-          'No. Resi', 'Kurir / Ekspedisi', 'Username Pembeli', 'Nama Penerima',
+          'Nama Penerima',
           'Kota / Kabupaten', 'Provinsi', 'Metode Pembayaran', 'Status Retur Fisik'
         ]
       ];
@@ -4476,7 +4472,6 @@
           o.orderId, o.waktuPesan, o.waktuBatal || '', o.produk, o.variasi || '-', o.qty,
           Math.round(rowUnitPrice), Math.round(rowDiskonToko), Math.round(rowDiskonPlatform),
           Math.round(rowFee), Math.round(rowCustomerPaid), Math.round(rowCancelledAmt), rowCancelledPcs,
-          o.resi || '-', o.kurir || '-', o.pembeli || '-',
           o.penerima || '-', o.kota || '-', o.provinsi || '-', o.metodeBayar || '-', o.statusReturFisik || '-'
         ]);
       });
@@ -4485,11 +4480,11 @@
         'TOTAL', '', '', '', '', '', '', '', 'TOTAL KESELURUHAN', '', stats.totalQty,
         '', Math.round(stats.totalDiskonToko), Math.round(stats.totalDiskonPlatform),
         Math.round(stats.totalFeeAdmin), Math.round(stats.totalBersih), Math.round(stats.totalBatalNom), stats.totalBatalPcs,
-        '', '', '', '', '', '', '', ''
+        '', '', '', '', ''
       ]);
 
       const ws = XLSX.utils.aoa_to_sheet(aoa);
-      applySummaryHeaderSheetSetup(ws, 25, [
+      applySummaryHeaderSheetSetup(ws, 22, [
         { s: { r: aoa.length - 1, c: 0 }, e: { r: aoa.length - 1, c: 9 } }
       ]);
       ws['!cols'] = [
@@ -4497,8 +4492,7 @@
         { wch: 20 }, { wch: 20 }, { wch: 42 }, { wch: 12 }, { wch: 8 },
         { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 28 }, { wch: 26 },
         { wch: 20 }, { wch: 15 },
-        { wch: 22 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 22 },
-        { wch: 18 }, { wch: 18 }, { wch: 18 }
+        { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 18 }, { wch: 18 }
       ];
       applyNumFormat(ws, [10, 11, 12, 13, 14, 15, 16, 17], detailHeaderRowIdx + 1);
       XLSX.utils.book_append_sheet(wb, ws, 'Rekap_FTL');
@@ -4531,7 +4525,7 @@
       }
 
       const totalQty = exportData.reduce((acc, o) => acc + (o.qty || 1), 0);
-      const suksesExport = exportData.filter(o => o.status === 'Selesai');
+      const suksesExport = exportData.filter(o => o.status !== 'Batal');
       const totalDiskonSeller = suksesExport.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
       const totalDiskonPlatform = suksesExport.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
       const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
@@ -4545,7 +4539,7 @@
         'Harga Satuan (Rp)', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)',
         'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)',
         'Total Dibatalkan (Rp)', 'Pcs Dibatalkan',
-        'No. Resi', 'Kurir / Ekspedisi', 'Pembeli', 'Penerima', 'Kota / Kab', 'Provinsi', 'Metode Bayar', 'Status Retur Fisik'
+        'Penerima', 'Kota / Kab', 'Provinsi', 'Metode Bayar', 'Status Retur Fisik'
       ];
 
       const cleanCell = (val) => String(val !== undefined && val !== null ? val : '-').replace(/[\t\r\n]+/g, ' ').trim();
@@ -4577,9 +4571,6 @@
           Math.round(rowCustomerPaid),
           Math.round(rowCancelledAmt),
           rowCancelledPcs,
-          cleanCell(o.resi || '-'),
-          cleanCell(o.kurir || '-'),
-          cleanCell(o.pembeli || '-'),
           cleanCell(o.penerima || '-'),
           cleanCell(o.kota || '-'),
           cleanCell(o.provinsi || '-'),
@@ -4598,7 +4589,7 @@
         Math.round(totalBersih),
         Math.round(totalBatalNom),
         totalBatalPcs,
-        '', '', '', '', '', '', '', ''
+        '', '', '', '', ''
       ];
 
       const tsvContent = [
@@ -4609,7 +4600,7 @@
 
       navigator.clipboard.writeText(tsvContent).then(() => {
         if (!silent) {
-          showToast(`Tabel 26 kolom (${exportData.length} baris) berhasil disalin ke clipboard!`);
+          showToast(`Tabel 23 kolom (${exportData.length} baris) berhasil disalin ke clipboard!`);
         }
       }).catch(err => {
         if (!silent) showToast('Gagal menyalin: ' + err.message, false);
@@ -4680,11 +4671,11 @@
 
         const totalOrders = exportData.length;
         const totalQty = exportData.reduce((acc, o) => acc + (o.qty || 1), 0);
-      const suksesExport = exportData.filter(o => o.status === 'Selesai');
+      const suksesExport = exportData.filter(o => o.status !== 'Batal');
         const totalKotor = suksesExport.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
         const totalDiskon = suksesExport.reduce((acc, o) => acc + (o.potongan || 0), 0);
         const totalBersih = suksesExport.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
-        const suksesPcs = exportData.filter(o => o.status === 'Selesai').reduce((acc, o) => acc + (o.qty || 1), 0);
+        const suksesPcs = exportData.filter(o => o.status !== 'Batal').reduce((acc, o) => acc + (o.qty || 1), 0);
         const totalHpp = suksesPcs * defaultHppPerPcs;
         const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
       const totalKasMasuk = Math.max(0, totalBersih - totalFeeAdmin);
@@ -4741,14 +4732,14 @@
         const tableHeaders = [
           'No', 'Platform', 'Kategori', 'Jalur Checkout', 'Status', 'No. Pesanan', 
           'Waktu Pesanan', 'Nama Produk', 'Qty', 'Bersih (Rp)', 'HPP (Rp)', 'Laba (Rp)', 
-          'Resi & Kurir', 'Kota / Kab'
+          'Kota / Kab'
         ];
 
         const tableBody = exportData.map((o, idx) => {
-          const estHpp = (o.status === 'Selesai' ? (o.qty || 1) : 0) * defaultHppPerPcs;
+          const estHpp = (o.status !== 'Batal' ? (o.qty || 1) : 0) * defaultHppPerPcs;
           const rowFee = getOrderServiceFee(o);
         const rowNetCash = Math.max(0, (o.totalBayar || 0) - rowFee);
-        const laba = o.status === 'Selesai' ? (rowNetCash - estHpp) : 0;
+        const laba = o.status !== 'Batal' ? (rowNetCash - estHpp) : 0;
           return [
             String(idx + 1),
             o.platform,
@@ -4762,7 +4753,6 @@
             Math.round(o.totalBayar || 0).toLocaleString('id-ID'),
             Math.round(estHpp).toLocaleString('id-ID'),
             Math.round(laba).toLocaleString('id-ID'),
-            (o.resi || '-') + ' (' + (o.kurir || '-') + ')',
             o.kota || o.provinsi || '-'
           ];
         });
@@ -4773,7 +4763,7 @@
           Math.round(totalBersih).toLocaleString('id-ID'),
           Math.round(totalHpp).toLocaleString('id-ID'),
           Math.round(totalLaba).toLocaleString('id-ID'),
-          '', ''
+          ''
         ]];
 
         doc.autoTable({
@@ -4815,8 +4805,7 @@
             9: { cellWidth: 18, halign: 'right' },
             10: { cellWidth: 16, halign: 'right' },
             11: { cellWidth: 16, halign: 'right' },
-            12: { cellWidth: 25 },
-            13: { cellWidth: 22 }
+            12: { cellWidth: 24 }
           },
           margin: { left: 14, right: 14, top: 22, bottom: 14 },
           didDrawPage: function(dataHook) {
@@ -4853,7 +4842,7 @@
       window.open(targetUrl, '_blank');
 
       // 4. Notifikasi panduan instan
-      showToast('Data 26 kolom siap! Di Google Sheets, klik kotak A1 lalu tekan Ctrl+V (Paste).', true);
+      showToast('Data 23 kolom siap! Di Google Sheets, klik kotak A1 lalu tekan Ctrl+V (Paste).', true);
 
       // 5. Tampilkan juga modal panduan jika kembali ke tab ini
       const modal = document.getElementById('sheetsModal');
@@ -5170,7 +5159,7 @@
       }
 
       chartGroups.forEach(g => {
-        const suksesOnly = g.orders.filter(o => o.status === 'Selesai');
+        const suksesOnly = g.orders.filter(o => o.status !== 'Batal');
         g.omset = suksesOnly.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
         g.pcs = g.orders.reduce((acc, o) => acc + (o.qty || 1), 0);
         g.orderCount = g.orders.length;
@@ -5488,9 +5477,9 @@
           <i data-lucide="check" class="w-3.5 h-3.5"></i>
         </div>
         <div class="text-xs">
-          <span class="font-bold text-emerald-900 block text-xs sm:text-sm">Data Tabel 26 Kolom Berhasil Disalin!</span>
+          <span class="font-bold text-emerald-900 block text-xs sm:text-sm">Data Tabel 23 Kolom Berhasil Disalin!</span>
           <span class="text-emerald-800 text-[11px] leading-relaxed block mt-0.5">
-            Semua 26 kolom transaksi & baris total sudah tersimpan rapi di clipboard. Ikuti 2 langkah mudah di bawah:
+            Semua 23 kolom transaksi & baris total sudah tersimpan rapi di clipboard. Ikuti 2 langkah mudah di bawah:
           </span>
         </div>
       </div>
@@ -5533,7 +5522,7 @@
               <span class="font-sans font-normal text-slate-500 text-[10px] ml-1.5">(atau Klik Kanan &gt; Tempel / Paste)</span>
             </div>
             <p class="text-[10px] text-emerald-700 font-medium mt-1.5">
-              ✨ Semua 26 kolom nama produk, omset, diskon, HPP, laba, dan total langsung tertata rapi otomatis!
+              ✨ Semua 23 kolom nama produk, omset, diskon, HPP, laba, dan total langsung tertata rapi otomatis!
             </p>
           </div>
         </div>
@@ -5543,7 +5532,7 @@
       <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2.5">
         <div class="text-xs">
           <span class="font-bold text-amber-900 block text-[11px]">Mau file Excel yang LANGSUNG TERISI 100%?</span>
-          <span class="text-amber-800 text-[10px] block">Tanpa perlu paste, semua 26 kolom & total langsung terisi.</span>
+          <span class="text-amber-800 text-[10px] block">Tanpa perlu paste, semua 23 kolom & total langsung terisi.</span>
         </div>
         <button onclick="exportToExcel(); closeGoogleSheetsModal();" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg shadow-2xs shrink-0 active:scale-95 transition cursor-pointer flex items-center gap-1">
           <i data-lucide="download" class="w-3 h-3"></i>
