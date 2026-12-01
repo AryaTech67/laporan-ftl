@@ -232,7 +232,7 @@
         <button id="navBtnReport" onclick="switchView('report')" 
                 class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-brand font-medium text-xs transition text-[#666a6c] hover:text-[#35433a] hover:bg-[#e9f1ec] cursor-pointer">
           <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
-          <span>Laporan Harian & Mingguan</span>
+          <span>Rekap Harian, Mingguan & Bulanan</span>
         </button>
       </nav>
     </div>
@@ -426,50 +426,68 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
-              <div class="flex items-center justify-between text-[10px] font-semibold text-rose-800 uppercase tracking-wider">
-                <span>1. Potongan Biaya</span>
-                <span class="text-[9px] text-rose-600" id="statHomeFeeRate">Shopee / TikTok</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/90">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-slate-700 uppercase tracking-wider">
+                <span>1. Harga Satuan</span>
+                <span class="text-[9px] text-slate-500">Rata2</span>
               </div>
-              <div class="text-sm sm:text-base font-bold text-rose-600 mt-0.5 tabular-nums" id="statHomeFeeAdmin">Rp 0</div>
-              <p class="text-[10px] text-rose-600/80 truncate">Biaya-biaya & layanan</p>
-            </div>
-
-            <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200/80">
-              <div class="flex items-center justify-between text-[10px] font-semibold text-purple-800 uppercase tracking-wider">
-                <span>2. Diskon Platform</span>
-                <span class="text-[9px] text-purple-600">Subsidi</span>
-              </div>
-              <div class="text-sm sm:text-base font-bold text-purple-700 mt-0.5 tabular-nums" id="statHomeDiskonPlatform">Rp 0</div>
-              <p class="text-[10px] text-purple-600/80 truncate">Diskon promo platform</p>
+              <div class="text-sm sm:text-base font-bold text-slate-800 mt-0.5 tabular-nums" id="statHomeHargaSatuan">Rp 0</div>
+              <p class="text-[10px] text-slate-500 truncate">Harga satuan / pcs</p>
             </div>
 
             <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200/80">
               <div class="flex items-center justify-between text-[10px] font-semibold text-orange-800 uppercase tracking-wider">
-                <span>3. Diskon Seller</span>
+                <span>2. Diskon Seller</span>
                 <span class="text-[9px] text-orange-600">Penjual</span>
               </div>
               <div class="text-sm sm:text-base font-bold text-orange-700 mt-0.5 tabular-nums" id="statHomeDiskonToko">Rp 0</div>
               <p class="text-[10px] text-orange-600/80 truncate">Voucher diskon seller</p>
             </div>
 
+            <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200/80">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-purple-800 uppercase tracking-wider">
+                <span>3. Diskon Platform</span>
+                <span class="text-[9px] text-purple-600">Subsidi</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-purple-700 mt-0.5 tabular-nums" id="statHomeDiskonPlatform">Rp 0</div>
+              <p class="text-[10px] text-purple-600/80 truncate">Diskon promo platform</p>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-rose-800 uppercase tracking-wider">
+                <span>4. Biaya/Layanan</span>
+                <span class="text-[9px] text-rose-600" id="statHomeFeeRate">Fee</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-rose-600 mt-0.5 tabular-nums" id="statHomeFeeAdmin">Rp 0</div>
+              <p class="text-[10px] text-rose-600/80 truncate">Potongan biaya/layanan</p>
+            </div>
+
             <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
               <div class="flex items-center justify-between text-[10px] font-bold text-emerald-800 uppercase tracking-wider">
-                <span>4. Pembayaran Customer</span>
+                <span>5. Bayar Customer</span>
                 <span class="text-[9px] text-emerald-700">Masuk</span>
               </div>
               <div class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5 tabular-nums" id="statHomePembayaranCustomer">Rp 0</div>
               <p class="text-[10px] text-emerald-600 truncate">Total dibayar pembeli</p>
             </div>
 
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 col-span-2 sm:col-span-1">
+            <div class="p-2.5 rounded-xl bg-rose-50/40 border border-rose-200/80">
               <div class="flex items-center justify-between text-[10px] font-bold text-rose-700 uppercase tracking-wider">
-                <span>5. Total Dibatalkan</span>
-                <span class="text-[9px] text-rose-600">Batal</span>
+                <span>6. Total Batal</span>
+                <span class="text-[9px] text-rose-600">Rp</span>
               </div>
               <div class="text-sm sm:text-base font-bold text-rose-600 mt-0.5 tabular-nums" id="statHomeTotalBatal">Rp 0</div>
-              <p class="text-[10px] text-slate-500 truncate">Nominal pesanan batal</p>
+              <p class="text-[10px] text-rose-500 truncate">Nominal dibatalkan</p>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 col-span-2 sm:col-span-1">
+              <div class="flex items-center justify-between text-[10px] font-bold text-rose-800 uppercase tracking-wider">
+                <span>7. Pcs Dibatalkan</span>
+                <span class="text-[9px] text-rose-600">Fisik</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-rose-700 mt-0.5 tabular-nums" id="statHomePcsBatal">0 Pcs</div>
+              <p class="text-[10px] text-slate-500 truncate">Jumlah pcs batal</p>
             </div>
           </div>
         </div>
@@ -536,14 +554,14 @@
           </div>
         </div>
 
-        <!-- Baris Tombol Export Kecil / Compact TEPAT DI ATAS STATUS & FILTER SESUAI REQUEST KAK MIA -->
+        <!-- Baris Tombol Export Kecil / Compact TEPAT DI ATAS STATUS & FILTER SESUAI REQUEST TIM FTL -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-1">
           <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
             <i data-lucide="filter" class="w-3.5 h-3.5 text-[#738a7a]"></i>
             <span>Filter Pesanan & Status:</span>
           </div>
 
-          <!-- 3 Tombol Kecil Rapi Sesuai Mau Kak Mia -->
+          <!-- 3 Tombol Kecil Rapi Sesuai Mau Tim FTL -->
           <div class="flex items-center gap-1.5 flex-wrap">
             <!-- 1. Download PDF -->
             <button onclick="downloadDirectPDF()" class="px-2.5 py-1.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl transition border border-rose-200 active:scale-95 shadow-2xs cursor-pointer flex items-center gap-1.5 font-brand" title="Download laporan PDF resmi (format lanskap A4)">
@@ -552,13 +570,13 @@
             </button>
 
             <!-- 2. Download ke Excel (Renamed per request) -->
-            <button onclick="exportToExcel()" class="px-3 py-1.5 text-xs font-bold text-white bg-[#738a7a] hover:bg-[#5e7264] rounded-xl shadow-2xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 font-brand" title="Download file Excel resmi FTL lengkap 24 kolom terisi 100%">
+            <button onclick="exportToExcel()" class="px-3 py-1.5 text-xs font-bold text-white bg-[#738a7a] hover:bg-[#5e7264] rounded-xl shadow-2xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 font-brand" title="Download file Excel resmi FTL lengkap 26 kolom terisi 100%">
               <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
               <span id="lblBtnExport">Download ke Excel</span>
             </button>
 
             <!-- 3. Copy ke Sheets (Google Sheets) -->
-            <button onclick="openGoogleSheetsHelper()" class="px-2.5 py-1.5 text-xs font-bold text-[#35433a] bg-[#abcbb2]/30 hover:bg-[#abcbb2]/50 rounded-xl transition border border-[#abcbb2] active:scale-95 shadow-2xs cursor-pointer flex items-center gap-1.5 font-brand" title="Buka di Google Sheets (Data 24 kolom otomatis disalin)">
+            <button onclick="openGoogleSheetsHelper()" class="px-2.5 py-1.5 text-xs font-bold text-[#35433a] bg-[#abcbb2]/30 hover:bg-[#abcbb2]/50 rounded-xl transition border border-[#abcbb2] active:scale-95 shadow-2xs cursor-pointer flex items-center gap-1.5 font-brand" title="Buka di Google Sheets (Data 26 kolom otomatis disalin)">
               <i data-lucide="clipboard-copy" class="w-3.5 h-3.5 text-emerald-600"></i>
               <span>Copy ke Sheets</span>
             </button>
@@ -618,7 +636,7 @@
       <!-- Mobile Scroll Hint -->
       <div class="flex sm:hidden items-center justify-center gap-1 text-[10px] text-slate-400 bg-slate-100 py-1.5 rounded-xl">
         <i data-lucide="arrow-left-right" class="w-3 h-3 text-slate-400"></i>
-        <span>Geser tabel ke samping untuk melihat Potongan Biaya, Diskon & Pembayaran</span>
+        <span>Geser tabel ke samping untuk melihat Harga Satuan, Diskon, Biaya & Pembatalan</span>
       </div>
 
       <!-- Table Section (Full Financial & Operational Columns) -->
@@ -641,11 +659,13 @@
                 <th class="px-2.5 py-3 min-w-[140px]">Retur Sortiran</th>
                 <th class="px-3 py-3 min-w-[200px]">Nama Produk</th>
                 <th class="px-2 py-3 text-center">Qty</th>
-                <th class="px-2.5 py-3 text-right bg-rose-50/70 text-rose-800 border-l border-rose-200/60 min-w-[115px]" title="Biaya-biaya admin & layanan platform">Total Potongan Biaya</th>
-                <th class="px-2.5 py-3 text-right bg-purple-50/80 text-purple-800 min-w-[105px]" title="Diskon subsidi dari TikTok / Shopee">Diskon Platform</th>
+                <th class="px-2.5 py-3 text-right bg-slate-100/70 text-slate-800 border-l border-slate-200 min-w-[105px]" title="Harga satuan per pcs sebelum diskon">Harga Satuan</th>
                 <th class="px-2.5 py-3 text-right bg-orange-50/80 text-orange-800 min-w-[105px]" title="Diskon voucher yang ditanggung penjual / toko">Diskon Seller</th>
+                <th class="px-2.5 py-3 text-right bg-purple-50/80 text-purple-800 min-w-[105px]" title="Diskon subsidi dari TikTok / Shopee">Diskon Platform</th>
+                <th class="px-2.5 py-3 text-right bg-rose-50/70 text-rose-800 min-w-[130px]" title="Biaya-biaya admin & layanan platform">Total Potongan Biaya/Layanan</th>
                 <th class="px-2.5 py-3 text-right bg-emerald-50/60 text-emerald-800 min-w-[130px]" title="Total uang yang dibayarkan pembeli">Total Pembayaran Customer</th>
-                <th class="px-2.5 py-3 text-right bg-rose-50/40 text-rose-700 border-r border-rose-200/60 min-w-[110px]" title="Nominal pesanan yang dibatalkan">Total Dibatalkan</th>
+                <th class="px-2.5 py-3 text-right bg-rose-50/40 text-rose-700 min-w-[110px]" title="Nominal pesanan yang dibatalkan">Total Dibatalkan</th>
+                <th class="px-2.5 py-3 text-center bg-rose-50/60 text-rose-800 border-r border-rose-200/60 min-w-[95px]" title="Jumlah pcs pesanan yang dibatalkan">Pcs Dibatalkan</th>
                 <th class="px-2.5 py-3">No. Resi</th>
                 <th class="px-2.5 py-3">Kurir</th>
                 <th class="px-2.5 py-3">Pembeli</th>
@@ -682,7 +702,7 @@
           </span>
         </div>
 
-        <!-- Toolbar Kontrol Grafik Interaktif (Fitur persis Analitik TikTok Shop di Foto Kak Mia) -->
+        <!-- Toolbar Kontrol Grafik Interaktif (Fitur persis Analitik TikTok Shop Referensi TikTok Shop) -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-50/90 p-2 sm:p-2.5 rounded-xl border border-slate-200 text-xs">
           <!-- Toggle Dimensi: Menurut Sumber Pesanan vs Menurut Jenis Konten -->
           <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200 shadow-2xs">
@@ -1190,7 +1210,7 @@
       </section>
 
 
-        <!-- VIEW 6: LAPORAN HARIAN & MINGGUAN (FORMAT EKSEKUTIF) -->
+        <!-- VIEW 6: LAPORAN HARIAN, MINGGUAN & BULANAN (FORMAT EKSEKUTIF) -->
         <section id="viewReport" class="page-view hidden space-y-4">
           <div class="bg-white rounded-2xl border border-[#d2ded6] p-3.5 sm:p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5 bg-[#f4f7f5] p-1 rounded-xl border border-[#d2ded6]">
@@ -1199,6 +1219,9 @@
               </button>
               <button id="btnSubReportDaily" onclick="switchReportSubTab('daily')" class="px-3 py-1.5 rounded-lg text-xs font-medium font-brand transition text-[#666a6c] hover:text-[#35433a] cursor-pointer">
                 🧾 Laporan Harian (Per Invoice)
+              </button>
+              <button id="btnSubReportMonthly" onclick="switchReportSubTab('monthly')" class="px-3 py-1.5 rounded-lg text-xs font-medium font-brand transition text-[#666a6c] hover:text-[#35433a] cursor-pointer">
+                🗓️ Laporan Bulanan (Per Bulan)
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -1210,7 +1233,7 @@
               </div>
               <button onclick="exportToExcel()" class="px-3 py-1.5 bg-[#738a7a] hover:bg-[#5e7264] text-white rounded-xl text-xs font-bold font-brand transition shadow-xs flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                <span>Download Excel Multi-Sheet (Ringkasan + Data Asli)</span>
+                <span>Download Excel Multi-Sheet (Rekap + Data Asli)</span>
               </button>
               <button onclick="downloadDirectPDF()" class="px-3 py-1.5 bg-white hover:bg-[#e9f1ec] text-[#35433a] border border-[#d2ded6] rounded-xl text-xs font-bold font-brand transition shadow-2xs flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="file-down" class="w-3.5 h-3.5 text-rose-600"></i>
@@ -1219,27 +1242,80 @@
             </div>
           </div>
 
-          <!-- PANEL 1: LAPORAN PENJUALAN MINGGUAN (PER HARI) -->
-          <div id="panelReportWeekly" class="bg-white rounded-2xl border border-[#d2ded6] p-4 sm:p-6 shadow-xs space-y-4">
-            <div class="border-b border-slate-200 pb-3 space-y-1">
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight uppercase">LAPORAN PENJUALAN MINGGUAN</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-slate-700">
-                <div><span class="font-semibold text-slate-500 inline-block w-28">Periode</span>: <span id="repWeeklyPeriode" class="font-bold text-slate-900">-</span></div>
-                <div><span class="font-semibold text-slate-500 inline-block w-28">Toko / Platform</span>: <span id="repWeeklyPlatform" class="font-bold text-slate-900">Shopee</span></div>
+          <!-- SHARED EXECUTIVE SUMMARY HEADER CARD -->
+          <div class="bg-white rounded-2xl border border-[#d2ded6] p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#d2ded6] pb-3">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-[#738a7a]">FOR THE LITTLE INDONESIA</div>
+                <h2 id="repExecTitle" class="text-sm sm:text-base font-extrabold text-[#35433a] tracking-tight uppercase mt-0.5">LAPORAN PENJUALAN MINGGUAN (REKAP PER HARI)</h2>
               </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-700 bg-[#f4f7f5] px-3 py-1.5 rounded-xl border border-[#d2ded6]">
+                <div><span class="font-semibold text-slate-500">Platform:</span> <span id="repExecPlatform" class="font-bold text-[#35433a]">Shopee</span></div>
+                <div><span class="font-semibold text-slate-500">Periode Transaksi:</span> <span id="repExecPeriode" class="font-bold text-[#35433a]">-</span></div>
+                <div><span class="font-semibold text-slate-500">Tanggal Cetak:</span> <span id="repExecPrintDate" class="font-bold text-[#35433a]">-</span></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-[#f4f7f5] border border-[#d2ded6]">
+                <span class="text-[10px] font-semibold text-slate-500 block">Total Pesanan</span>
+                <span id="repExecTotalOrders" class="font-extrabold text-[#35433a] tabular-nums">0 Pesanan (0 Pcs)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#f4f7f5] border border-[#d2ded6]">
+                <span class="text-[10px] font-semibold text-slate-500 block">Pesanan Selesai</span>
+                <span id="repExecSuksesOrders" class="font-extrabold text-[#35433a] tabular-nums">0 Order (0 Pcs)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <span class="text-[10px] font-semibold text-emerald-800 block">Kas Masuk Riil (Net)</span>
+                <span id="repExecNetCash" class="font-extrabold text-emerald-700 tabular-nums">Rp 0</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200">
+                <span class="text-[10px] font-semibold text-orange-800 block">Diskon Seller (FTL)</span>
+                <span id="repExecDiskonSeller" class="font-extrabold text-orange-700 tabular-nums">Rp 0</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200">
+                <span class="text-[10px] font-semibold text-purple-800 block">Diskon Platform</span>
+                <span id="repExecDiskonPlatform" class="font-extrabold text-purple-700 tabular-nums">Rp 0</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">
+                <span class="text-[10px] font-semibold text-rose-800 block">Potongan Biaya/Layanan</span>
+                <span id="repExecFeeAdmin" class="font-extrabold text-rose-700 tabular-nums">Rp 0</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-300">
+                <span class="text-[10px] font-semibold text-emerald-900 block">Total Pembayaran Customer</span>
+                <span id="repExecBersih" class="font-extrabold text-emerald-800 tabular-nums">Rp 0</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-200">
+                <span class="text-[10px] font-semibold text-red-800 block">Total Dibatalkan (Rp)</span>
+                <span id="repExecBatalRp" class="font-extrabold text-red-700 tabular-nums">Rp 0</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-200">
+                <span class="text-[10px] font-semibold text-red-800 block">Pcs Dibatalkan</span>
+                <span id="repExecBatalPcs" class="font-extrabold text-red-700 tabular-nums">0 Pcs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 1: LAPORAN PENJUALAN MINGGUAN (PER HARI) -->
+          <div id="panelReportWeekly" class="bg-white rounded-2xl border border-[#d2ded6] p-4 sm:p-6 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 border-b border-slate-100 pb-2">
+              <span>Rincian Per Hari • Platform: <strong id="repWeeklyPlatform" class="text-[#35433a]">Shopee</strong></span>
+              <span>Periode: <strong id="repWeeklyPeriode" class="text-[#35433a]">-</strong></span>
             </div>
             <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
               <table class="w-full text-left text-xs border-collapse">
-                <thead class="bg-[#35433a] text-white font-bold uppercase text-[11px] tracking-wide">
+                <thead class="bg-[#e9f1ec] text-[#1e293b] font-bold uppercase text-[11px] tracking-wide border-b border-[#d2ded6]">
                   <tr>
-                    <th class="px-3 py-2.5 border-r border-white/15">Hari</th>
-                    <th class="px-3 py-2.5 border-r border-white/15">Tanggal</th>
-                    <th class="px-3 py-2.5 text-center border-r border-white/15">Jumlah Transaksi</th>
-                    <th class="px-3 py-2.5 text-center border-r border-white/15">Total Qty</th>
-                    <th class="px-3 py-2.5 text-right border-r border-white/15">Total Penjualan (Rp)</th>
-                    <th class="px-3 py-2.5 text-right border-r border-white/15">Total Diskon (Rp)</th>
-                    <th class="px-3 py-2.5 text-right border-r border-white/15">Total Penjualan Bersih (Rp)</th>
-                    <th class="px-3 py-2.5 text-right">Rata-rata per Transaksi (Rp)</th>
+                    <th class="px-3 py-2.5 border-r border-[#d2ded6]">Hari</th>
+                    <th class="px-3 py-2.5 border-r border-[#d2ded6]">Tanggal</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Jml Pesanan</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Qty Selesai</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Seller</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Platform</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Pembayaran Customer</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Dibatalkan</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Dibatalkan</th>
+                    <th class="px-3 py-2.5 text-right">Kas Masuk Net</th>
                   </tr>
                 </thead>
                 <tbody id="repWeeklyBody" class="divide-y divide-slate-200"></tbody>
@@ -1249,31 +1325,62 @@
           </div>
 
           <!-- PANEL 2: LAPORAN PENJUALAN HARIAN (PER INVOICE) -->
-          <div id="panelReportDaily" class="hidden bg-white rounded-2xl border border-[#d2ded6] p-4 sm:p-6 shadow-xs space-y-4">
-            <div class="border-b border-slate-200 pb-3 space-y-1">
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight uppercase">LAPORAN PENJUALAN HARIAN</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-slate-700">
-                <div><span class="font-semibold text-slate-500 inline-block w-28">Tanggal</span>: <span id="repDailyDateLabel" class="font-bold text-slate-900">-</span></div>
-                <div><span class="font-semibold text-slate-500 inline-block w-28">Toko / Outlet</span>: <span id="repDailyPlatform" class="font-bold text-slate-900">Shopee</span></div>
-              </div>
+          <div id="panelReportDaily" class="hidden bg-white rounded-2xl border border-[#d2ded6] p-4 sm:p-6 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 border-b border-slate-100 pb-2">
+              <span>Rincian Per Pesanan / Invoice • Toko / Outlet: <strong id="repDailyPlatform" class="text-[#35433a]">Shopee</strong></span>
+              <span>Tanggal: <strong id="repDailyDateLabel" class="text-[#35433a]">-</strong></span>
             </div>
             <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
               <table class="w-full text-left text-xs border-collapse">
-                <thead class="bg-[#35433a] text-white font-bold uppercase text-[11px] tracking-wide">
+                <thead class="bg-[#e9f1ec] text-[#1e293b] font-bold uppercase text-[11px] tracking-wide border-b border-[#d2ded6]">
                   <tr>
-                    <th class="px-2.5 py-2.5 text-center border-r border-white/15">No</th>
-                    <th class="px-3 py-2.5 border-r border-white/15">Tanggal</th>
-                    <th class="px-3 py-2.5 border-r border-white/15">No. Invoice</th>
-                    <th class="px-3 py-2.5 border-r border-white/15 min-w-[200px]">Produk</th>
-                    <th class="px-2.5 py-2.5 text-center border-r border-white/15">Qty</th>
-                    <th class="px-3 py-2.5 text-right border-r border-white/15">Harga Satuan</th>
-                    <th class="px-3 py-2.5 text-right border-r border-white/15">Diskon</th>
-                    <th class="px-3 py-2.5 text-right border-r border-white/15">Total</th>
+                    <th class="px-2.5 py-2.5 text-center border-r border-[#d2ded6]">No</th>
+                    <th class="px-3 py-2.5 border-r border-[#d2ded6]">Tanggal</th>
+                    <th class="px-3 py-2.5 border-r border-[#d2ded6]">No. Invoice</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Status</th>
+                    <th class="px-3 py-2.5 border-r border-[#d2ded6] min-w-[200px]">Produk</th>
+                    <th class="px-2.5 py-2.5 text-center border-r border-[#d2ded6]">Qty</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Harga Satuan</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Seller</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Platform</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Pembayaran Customer</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Dibatalkan</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Dibatalkan</th>
                     <th class="px-3 py-2.5">Metode Bayar</th>
                   </tr>
                 </thead>
                 <tbody id="repDailyBody" class="divide-y divide-slate-200"></tbody>
                 <tfoot id="repDailyFoot" class="bg-[#e9f1ec] text-[#35433a] font-extrabold border-t-2 border-[#738a7a]"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL 3: LAPORAN PENJUALAN BULANAN (PER BULAN) -->
+          <div id="panelReportMonthly" class="hidden bg-white rounded-2xl border border-[#d2ded6] p-4 sm:p-6 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 border-b border-slate-100 pb-2">
+              <span>Rekap Akumulasi Per Bulan • Platform: <strong id="repMonthlyPlatform" class="text-[#35433a]">Shopee</strong></span>
+              <span>Periode: <strong id="repMonthlyPeriode" class="text-[#35433a]">-</strong></span>
+            </div>
+            <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-[#e9f1ec] text-[#1e293b] font-bold uppercase text-[11px] tracking-wide border-b border-[#d2ded6]">
+                  <tr>
+                    <th class="px-3 py-2.5 border-r border-[#d2ded6]">Bulan</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Total Pesanan</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pesanan Selesai</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Selesai</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Seller</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Platform</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Pembayaran Customer</th>
+                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Dibatalkan</th>
+                    <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Dibatalkan</th>
+                    <th class="px-3 py-2.5 text-right">Kas Masuk Net</th>
+                  </tr>
+                </thead>
+                <tbody id="repMonthlyBody" class="divide-y divide-slate-200"></tbody>
+                <tfoot id="repMonthlyFoot" class="bg-[#e9f1ec] text-[#35433a] font-extrabold border-t-2 border-[#738a7a]"></tfoot>
               </table>
             </div>
           </div>
@@ -1651,8 +1758,12 @@
           try {
             const data = new Uint8Array(e.target.result);
             const workbook = XLSX.read(data, { type: 'array', cellDates: true, dateNF: 'yyyy-mm-dd hh:mm:ss' });
-            const skipSheets = ['ringkasan_mingguan', 'laporan_harian'];
-            const orderSheets = workbook.SheetNames.filter(name => !skipSheets.includes(name.trim().toLowerCase()));
+            const rekapOnlySheets = ['ringkasan_mingguan', 'laporan_harian', 'rekap_mingguan', 'rekap_harian', 'rekap_bulanan'];
+            const allRekapSheets = [...rekapOnlySheets, 'detail_keuangan_ftl'];
+            const rawCandidateSheets = workbook.SheetNames.filter(name => !allRekapSheets.includes(name.trim().toLowerCase()));
+            const orderSheets = rawCandidateSheets.length > 0
+              ? rawCandidateSheets
+              : workbook.SheetNames.filter(name => !rekapOnlySheets.includes(name.trim().toLowerCase()));
             const sheetsToRead = orderSheets.length > 0 ? orderSheets : workbook.SheetNames;
             sheetsToRead.forEach(sheetName => {
               const worksheet = workbook.Sheets[sheetName];
@@ -1672,7 +1783,7 @@
       }
     }
 
-    // 🔄 SMART ACCUMULATIVE MERGE (Simpan data lama & pertahankan perubahan manual Kak Mia)
+    // 🔄 SMART ACCUMULATIVE MERGE (Simpan data lama & pertahankan perubahan manual tim admin FTL)
     function mergeOrdersPreservingEdits(existingOrders, incomingOrders) {
       if (!existingOrders || existingOrders.length === 0) {
         return { merged: incomingOrders, addedCount: incomingOrders.length, updatedCount: 0 };
@@ -1907,6 +2018,13 @@
       return o.hargaKotor || o.totalBayar || 0;
     }
 
+    function getOrderUnitPrice(o) {
+      if (!o) return 0;
+      if (o.hargaSatuan && o.hargaSatuan > 0) return o.hargaSatuan;
+      const base = o.hargaKotor || o.totalBayar || 0;
+      return Math.round(base / Math.max(1, o.qty || 1));
+    }
+
     function detectTagColumnIndex(headers, rows) {
       const normalizeKey = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
       const primaryAliases = ['keterangan', 'ket', 'kategori / channel', 'kategori', 'tipe', 'tipe pesanan', 'jenis', 'jenis pesanan', 'real / kol'];
@@ -2040,6 +2158,7 @@
         const provinsi = getVal(row, ['Provinsi', 'Province'], 51);
         const alasanBatal = getVal(row, ['Alasan Pembatalan', 'Alasan Batal', 'Cancel Reason'], 5);
         const biayaLayananRaw = extractServiceFees(headers, row);
+        const hargaSatuanRaw = parseMoney(getVal(row, ['Harga Awal', 'Harga Satuan', 'Original Price', 'Unit Price'], -1));
         const refundAmount = parseMoney(getVal(row, ['Order Refund Amount', 'Jumlah Pengembalian Dana Pesanan', 'Pengembalian Dana', 'Total Pengembalian Dana'], -1));
 
         let category = 'SALES (Real)';
@@ -2081,6 +2200,7 @@
           produk: namaProduk,
           variasi: variasi || '-',
           qty: qty,
+          hargaSatuan: hargaSatuanRaw > 0 ? hargaSatuanRaw : Math.round((subtotalKotor > 0 ? subtotalKotor : totalBayar) / Math.max(1, qty)),
           hargaKotor: subtotalKotor > 0 ? subtotalKotor : totalBayar,
           diskonPenjual: diskonPenjualVal,
           diskonPlatform: diskonPlatformVal,
@@ -2294,6 +2414,7 @@
           produk: namaProduk,
           variasi: variasi || '-',
           qty: qty,
+          hargaSatuan: unitPrice > 0 ? unitPrice : Math.round((hargaKotor > 0 ? hargaKotor : totalBayar) / Math.max(1, qty)),
           hargaKotor: hargaKotor,
           diskonPenjual: finalSellerDisc,
           diskonPlatform: finalPlatformDisc,
@@ -2606,7 +2727,12 @@
       setTxt('statHomeFeeAdmin', fmtRp(estFee));
       setTxt('statHomeFeeRate', activeFeeRateLabel);
       setTxt('statHomePembayaranCustomer', strBersih);
+      const avgUnitPrice = suksesPcs > 0
+        ? Math.round(omsetKotor / suksesPcs)
+        : (currentData.length > 0 ? Math.round(currentData.reduce((a, o) => a + getOrderUnitPrice(o), 0) / currentData.length) : 0);
+      setTxt('statHomeHargaSatuan', fmtRp(avgUnitPrice));
       setTxt('statHomeTotalBatal', strBatalNom);
+      setTxt('statHomePcsBatal', `${batalPcs.toLocaleString('id-ID')} Pcs`);
 
       // Sinkronkan input fee & target ke input box jika elemen ada
       const inpShopee = document.getElementById('inputShopeeFee');
@@ -2710,7 +2836,7 @@
         'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
       ];
 
-      data.forEach(o => {
+      (data || []).forEach(o => {
         const ym = extractYearMonth(o.waktuPesan);
         if (!ym) return;
         if (!monthMap[ym]) {
@@ -2728,9 +2854,12 @@
             suksesPcs: 0,
             batalPcs: 0,
             omsetKotor: 0,
+            diskonSeller: 0,
+            diskonPlatform: 0,
             totalDiskon: 0,
             omsetBersih: 0,
             feeAdmin: 0,
+            batalNominal: 0,
             netCash: 0,
             totalHpp: 0,
             laba: 0
@@ -2741,30 +2870,33 @@
         const qty = o.qty || 1;
         mObj.totalOrders += 1;
         mObj.totalPcs += qty;
+        mObj.feeAdmin += getOrderServiceFee(o);
+        mObj.batalNominal += getOrderCancelledAmount(o);
 
         if (o.status === 'Batal') {
           mObj.batalOrders += 1;
           mObj.batalPcs += qty;
-        } else {
-          if (o.status === 'Selesai') {
-            mObj.suksesOrders += 1;
+        } else if (o.status === 'Selesai') {
+          const sellerDisc = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+          const platformDisc = o.diskonPlatform || 0;
+          mObj.suksesOrders += 1;
           mObj.suksesPcs += qty;
           mObj.omsetKotor += (o.hargaKotor || o.totalBayar || 0);
-          mObj.totalDiskon += (o.potongan || 0);
+          mObj.diskonSeller += sellerDisc;
+          mObj.diskonPlatform += platformDisc;
+          mObj.totalDiskon += (o.potongan || (sellerDisc + platformDisc) || 0);
           mObj.omsetBersih += (o.totalBayar || 0);
-          const hpp = qty * defaultHppPerPcs;
-          mObj.totalHpp += hpp;
-          const mFee = getOrderServiceFee(o);
-          const mNet = Math.max(0, (o.totalBayar || 0) - mFee);
-          mObj.feeAdmin += mFee;
-          mObj.netCash += mNet;
-          mObj.laba += (mNet - hpp);
-          }
+          mObj.totalHpp += qty * defaultHppPerPcs;
         }
       });
 
       const sortedKeys = Object.keys(monthMap).sort();
-      return sortedKeys.map(k => monthMap[k]);
+      return sortedKeys.map(k => {
+        const mObj = monthMap[k];
+        mObj.netCash = Math.max(0, mObj.omsetBersih - mObj.feeAdmin);
+        mObj.laba = mObj.netCash - mObj.totalHpp;
+        return mObj;
+      });
     }
 
     function renderMonthlyBreakdown(data) {
@@ -2825,26 +2957,28 @@
     let activeReportSubTab = 'weekly';
 
     function switchReportSubTab(tab) {
-      activeReportSubTab = tab === 'daily' ? 'daily' : 'weekly';
-      const pWeekly = document.getElementById('panelReportWeekly');
-      const pDaily = document.getElementById('panelReportDaily');
-      const bWeekly = document.getElementById('btnSubReportWeekly');
-      const bDaily = document.getElementById('btnSubReportDaily');
+      activeReportSubTab = (tab === 'daily' || tab === 'monthly') ? tab : 'weekly';
+      const panels = {
+        weekly: document.getElementById('panelReportWeekly'),
+        daily: document.getElementById('panelReportDaily'),
+        monthly: document.getElementById('panelReportMonthly')
+      };
+      const buttons = {
+        weekly: document.getElementById('btnSubReportWeekly'),
+        daily: document.getElementById('btnSubReportDaily'),
+        monthly: document.getElementById('btnSubReportMonthly')
+      };
       const dWrap = document.getElementById('reportDatePickerWrap');
 
-      if (activeReportSubTab === 'weekly') {
-        if (pWeekly) pWeekly.classList.remove('hidden');
-        if (pDaily) pDaily.classList.add('hidden');
-        if (dWrap) dWrap.classList.add('hidden');
-        if (bWeekly) bWeekly.className = 'px-3 py-1.5 rounded-lg text-xs font-bold font-brand transition bg-[#738a7a] text-white shadow-2xs cursor-pointer';
-        if (bDaily) bDaily.className = 'px-3 py-1.5 rounded-lg text-xs font-medium font-brand transition text-[#666a6c] hover:text-[#35433a] cursor-pointer';
-      } else {
-        if (pWeekly) pWeekly.classList.add('hidden');
-        if (pDaily) pDaily.classList.remove('hidden');
-        if (dWrap) dWrap.classList.remove('hidden');
-        if (bDaily) bDaily.className = 'px-3 py-1.5 rounded-lg text-xs font-bold font-brand transition bg-[#738a7a] text-white shadow-2xs cursor-pointer';
-        if (bWeekly) bWeekly.className = 'px-3 py-1.5 rounded-lg text-xs font-medium font-brand transition text-[#666a6c] hover:text-[#35433a] cursor-pointer';
-      }
+      const activeBtnCls = 'px-3 py-1.5 rounded-lg text-xs font-bold font-brand transition bg-[#738a7a] text-white shadow-2xs cursor-pointer';
+      const inactiveBtnCls = 'px-3 py-1.5 rounded-lg text-xs font-medium font-brand transition text-[#666a6c] hover:text-[#35433a] cursor-pointer';
+
+      Object.keys(panels).forEach(key => {
+        const isCurrent = key === activeReportSubTab;
+        if (panels[key]) panels[key].classList.toggle('hidden', !isCurrent);
+        if (buttons[key]) buttons[key].className = isCurrent ? activeBtnCls : inactiveBtnCls;
+      });
+      if (dWrap) dWrap.classList.toggle('hidden', activeReportSubTab !== 'daily');
       renderExecutiveReports();
     }
 
@@ -2864,40 +2998,79 @@
             tanggalLabel: `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`,
             hari: dayName,
             txCount: 0,
+            suksesCount: 0,
             totalQty: 0,
+            suksesQty: 0,
             totalPenjualan: 0,
+            diskonSeller: 0,
+            diskonPlatform: 0,
             totalDiskon: 0,
-            totalBersih: 0,
             feeAdmin: 0,
+            totalBersih: 0,
+            batalNominal: 0,
+            batalPcs: 0,
             netCash: 0,
             avgPerTx: 0
           };
         }
 
-        if (o.status === 'Selesai') {
-          const row = dayMap[iso];
-          const qty = o.qty || 1;
-          const kotor = o.hargaKotor || o.totalBayar || 0;
-          const disc = o.potongan || 0;
-          const bersih = o.totalBayar || 0;
-          const fee = getOrderServiceFee(o);
-          const net = Math.max(0, bersih - fee);
+        const row = dayMap[iso];
+        const qty = o.qty || 1;
+        row.txCount += 1;
+        row.totalQty += qty;
+        row.feeAdmin += getOrderServiceFee(o);
+        row.batalNominal += getOrderCancelledAmount(o);
 
-          row.txCount += 1;
-          row.totalQty += qty;
+        if (o.status === 'Batal') {
+          row.batalPcs += qty;
+        } else if (o.status === 'Selesai') {
+          const kotor = o.hargaKotor || o.totalBayar || 0;
+          const sellerDisc = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+          const platformDisc = o.diskonPlatform || 0;
+          const disc = o.potongan || (sellerDisc + platformDisc) || 0;
+          const bersih = o.totalBayar || 0;
+
+          row.suksesCount += 1;
+          row.suksesQty += qty;
           row.totalPenjualan += kotor;
+          row.diskonSeller += sellerDisc;
+          row.diskonPlatform += platformDisc;
           row.totalDiskon += disc;
           row.totalBersih += bersih;
-          row.feeAdmin += fee;
-          row.netCash += net;
         }
       });
 
       return Object.keys(dayMap).sort().map(k => {
         const r = dayMap[k];
-        r.avgPerTx = r.txCount > 0 ? Math.round(r.totalBersih / r.txCount) : 0;
+        r.netCash = Math.max(0, r.totalBersih - r.feeAdmin);
+        r.avgPerTx = r.suksesCount > 0 ? Math.round(r.totalBersih / r.suksesCount) : 0;
         return r;
       });
+    }
+
+    function computeSummaryStats(dataset) {
+      const list = Array.isArray(dataset) ? dataset : [];
+      const totalOrders = list.length;
+      const totalQty = list.reduce((acc, o) => acc + (o.qty || 1), 0);
+      const suksesOrdersList = list.filter(o => o.status === 'Selesai');
+      const suksesOrders = suksesOrdersList.length;
+      const suksesPcs = suksesOrdersList.reduce((acc, o) => acc + (o.qty || 1), 0);
+      const totalKotor = suksesOrdersList.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
+      const totalDiskonToko = suksesOrdersList.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
+      const totalDiskonPlatform = suksesOrdersList.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
+      const totalBersih = suksesOrdersList.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
+      const totalFeeAdmin = list.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
+      const totalBatalNom = list.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
+      const totalBatalPcs = list.filter(o => o.status === 'Batal').reduce((acc, o) => acc + (o.qty || 1), 0);
+      const totalKasMasuk = Math.max(0, totalBersih - totalFeeAdmin);
+      const totalHpp = suksesOrdersList.reduce((acc, o) => acc + ((o.qty || 1) * defaultHppPerPcs), 0);
+      const totalLaba = totalKasMasuk - totalHpp;
+      return {
+        totalOrders, totalQty, suksesOrders, suksesPcs,
+        totalKotor, totalDiskonToko, totalDiskonPlatform, totalBersih,
+        totalFeeAdmin, totalBatalNom, totalBatalPcs,
+        totalKasMasuk, totalHpp, totalLaba
+      };
     }
 
     function renderExecutiveReports() {
@@ -2905,61 +3078,74 @@
       const weeklyFoot = document.getElementById('repWeeklyFoot');
       const dailyBody = document.getElementById('repDailyBody');
       const dailyFoot = document.getElementById('repDailyFoot');
-      if (!weeklyBody || !dailyBody) return;
+      const monthlyBody = document.getElementById('repMonthlyBody');
+      const monthlyFoot = document.getElementById('repMonthlyFoot');
+      if (!weeklyBody || !dailyBody || !monthlyBody) return;
 
       const currentData = getActiveDataset();
       const rangeInfo = getDatasetDateRange(currentData);
       setTxt('repWeeklyPeriode', rangeInfo.label);
       setTxt('repWeeklyPlatform', activePlatformTab);
       setTxt('repDailyPlatform', activePlatformTab);
+      setTxt('repMonthlyPeriode', rangeInfo.label);
+      setTxt('repMonthlyPlatform', activePlatformTab);
 
       const fmtRp = (n) => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
       const fmtNum = (n) => Math.round(n || 0).toLocaleString('id-ID');
 
-      // 1. Render Weekly / Per-Day Summary (Photo 3 style)
+      // 1. Render Weekly / Per-Day Summary
       const dailyRows = getDailySummaryRows(currentData);
       const validDailyRows = dailyRows.filter(r => r.txCount > 0 || r.totalQty > 0);
       if (validDailyRows.length === 0) {
-        weeklyBody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">Belum ada transaksi selesai di tab <b>${activePlatformTab}</b>.</td></tr>`;
+        weeklyBody.innerHTML = `<tr><td colspan="11" class="py-10 text-center text-slate-400">Belum ada data transaksi di tab <b>${activePlatformTab}</b>.</td></tr>`;
         if (weeklyFoot) weeklyFoot.innerHTML = '';
       } else {
-        let sumTx = 0, sumQty = 0, sumKotor = 0, sumDisc = 0, sumBersih = 0;
+        let wTx = 0, wSuksesQty = 0, wSeller = 0, wPlat = 0, wFee = 0, wBersih = 0, wBatalRp = 0, wBatalPcs = 0, wNet = 0;
         weeklyBody.innerHTML = validDailyRows.map(r => {
-          sumTx += r.txCount;
-          sumQty += r.totalQty;
-          sumKotor += r.totalPenjualan;
-          sumDisc += r.totalDiskon;
-          sumBersih += r.totalBersih;
+          wTx += r.txCount;
+          wSuksesQty += r.suksesQty;
+          wSeller += r.diskonSeller;
+          wPlat += r.diskonPlatform;
+          wFee += r.feeAdmin;
+          wBersih += r.totalBersih;
+          wBatalRp += r.batalNominal;
+          wBatalPcs += r.batalPcs;
+          wNet += r.netCash;
           return `
             <tr class="hover:bg-slate-50 transition-colors">
-              <td class="px-3 py-2 font-semibold text-slate-800 border-r border-slate-100">${r.hari}</td>
-              <td class="px-3 py-2 text-slate-700 border-r border-slate-100 tabular-nums">${r.tanggalLabel}</td>
+              <td class="px-3 py-2 font-semibold text-slate-800 border-r border-slate-100 whitespace-nowrap">${r.hari}</td>
+              <td class="px-3 py-2 text-slate-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${r.tanggalLabel}</td>
               <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(r.txCount)}</td>
-              <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(r.totalQty)}</td>
-              <td class="px-3 py-2 text-right font-medium text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(r.totalPenjualan)}</td>
-              <td class="px-3 py-2 text-right font-medium text-rose-600 border-r border-slate-100 tabular-nums">${fmtNum(r.totalDiskon)}</td>
-              <td class="px-3 py-2 text-right font-bold text-emerald-700 border-r border-slate-100 tabular-nums">${fmtNum(r.totalBersih)}</td>
-              <td class="px-3 py-2 text-right font-medium text-slate-700 tabular-nums">${fmtNum(r.avgPerTx)}</td>
+              <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(r.suksesQty)}</td>
+              <td class="px-3 py-2 text-right font-medium text-orange-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.diskonSeller)}</td>
+              <td class="px-3 py-2 text-right font-medium text-purple-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.diskonPlatform)}</td>
+              <td class="px-3 py-2 text-right font-medium text-rose-600 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.feeAdmin)}</td>
+              <td class="px-3 py-2 text-right font-bold text-emerald-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.totalBersih)}</td>
+              <td class="px-3 py-2 text-right font-medium text-red-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.batalNominal)}</td>
+              <td class="px-3 py-2 text-center font-medium text-red-700 border-r border-slate-100 tabular-nums">${fmtNum(r.batalPcs)}</td>
+              <td class="px-3 py-2 text-right font-bold text-[#35433a] tabular-nums whitespace-nowrap">${fmtRp(r.netCash)}</td>
             </tr>
           `;
         }).join('');
-        const grandAvg = sumTx > 0 ? Math.round(sumBersih / sumTx) : 0;
         if (weeklyFoot) {
           weeklyFoot.innerHTML = `
             <tr>
               <td colspan="2" class="px-3 py-2.5 text-center uppercase tracking-wider border-r border-[#738a7a]/30">TOTAL</td>
-              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(sumTx)}</td>
-              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(sumQty)}</td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums">${fmtNum(sumKotor)}</td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums">${fmtNum(sumDisc)}</td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums">${fmtNum(sumBersih)}</td>
-              <td class="px-3 py-2.5 text-right tabular-nums">${fmtNum(grandAvg)}</td>
+              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(wTx)}</td>
+              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(wSuksesQty)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wSeller)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wPlat)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wFee)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wBersih)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wBatalRp)}</td>
+              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(wBatalPcs)}</td>
+              <td class="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">${fmtRp(wNet)}</td>
             </tr>
           `;
         }
       }
 
-      // 2. Sync Date Picker for Daily Invoice Report (Photo 4 style)
+      // 2. Sync Date Picker for Daily Invoice Report
       const dateSel = document.getElementById('reportDateFilter');
       let selectedIso = dateSel ? dateSel.value : 'ALL';
       if (dateSel) {
@@ -2971,36 +3157,44 @@
       setTxt('repDailyDateLabel', selectedIso === 'ALL' ? rangeInfo.label : formatIndoDate(selectedIso));
 
       const invoiceSource = currentData.filter(o => {
-        if (o.status !== 'Selesai') return false;
         if (selectedIso !== 'ALL' && extractISODate(o.waktuPesan) !== selectedIso) return false;
         return true;
       });
 
       if (invoiceSource.length === 0) {
-        dailyBody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-400">Tidak ada invoice selesai pada tanggal/tab ini.</td></tr>`;
+        dailyBody.innerHTML = `<tr><td colspan="14" class="py-10 text-center text-slate-400">Tidak ada pesanan pada tanggal/tab ini.</td></tr>`;
         if (dailyFoot) dailyFoot.innerHTML = '';
       } else {
-        let dQty = 0, dDisc = 0, dTotal = 0;
+        const dailyStats = computeSummaryStats(invoiceSource);
         dailyBody.innerHTML = invoiceSource.map((o, idx) => {
           const iso = extractISODate(o.waktuPesan);
           const tglStr = iso ? iso.split('-').reverse().join('/') : (o.waktuPesan || '-');
           const qty = o.qty || 1;
-          const unitP = Math.round((o.hargaKotor || o.totalBayar || 0) / Math.max(1, qty));
-          const disc = o.potongan || 0;
+          const unitP = getOrderUnitPrice(o);
+          const sellerDisc = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+          const platformDisc = o.diskonPlatform || 0;
+          const fee = getOrderServiceFee(o);
           const total = o.totalBayar || 0;
-          dQty += qty;
-          dDisc += disc;
-          dTotal += total;
+          const batalRp = getOrderCancelledAmount(o);
+          const batalPcs = o.status === 'Batal' ? qty : 0;
+          const statusCls = o.status === 'Batal'
+            ? 'bg-red-100 text-red-700'
+            : (o.status === 'Selesai' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
           return `
             <tr class="hover:bg-slate-50 transition-colors">
               <td class="px-2.5 py-2 text-center text-slate-500 border-r border-slate-100 tabular-nums">${idx + 1}</td>
               <td class="px-3 py-2 text-slate-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${tglStr}</td>
               <td class="px-3 py-2 font-semibold text-slate-900 whitespace-nowrap border-r border-slate-100 tabular-nums">${o.orderId}</td>
-              <td class="px-3 py-2 text-slate-800 max-w-[260px] truncate border-r border-slate-100" title="${o.produk}">${o.produk}</td>
+              <td class="px-2.5 py-2 text-center border-r border-slate-100 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusCls}">${o.status || '-'}</span></td>
+              <td class="px-3 py-2 text-slate-800 max-w-[240px] truncate border-r border-slate-100" title="${o.produk}">${o.produk}</td>
               <td class="px-2.5 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${qty}</td>
               <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(unitP)}</td>
-              <td class="px-3 py-2 text-right text-rose-600 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(disc)}</td>
+              <td class="px-3 py-2 text-right text-orange-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(sellerDisc)}</td>
+              <td class="px-3 py-2 text-right text-purple-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(platformDisc)}</td>
+              <td class="px-3 py-2 text-right text-rose-600 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(fee)}</td>
               <td class="px-3 py-2 text-right font-bold text-emerald-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(total)}</td>
+              <td class="px-3 py-2 text-right text-red-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(batalRp)}</td>
+              <td class="px-2.5 py-2 text-center text-red-700 border-r border-slate-100 tabular-nums">${batalPcs}</td>
               <td class="px-3 py-2 text-slate-600 whitespace-nowrap">${o.metodeBayar || '-'}</td>
             </tr>
           `;
@@ -3008,16 +3202,96 @@
         if (dailyFoot) {
           dailyFoot.innerHTML = `
             <tr>
-              <td colspan="4" class="px-3 py-2.5 text-center uppercase tracking-wider border-r border-[#738a7a]/30">TOTAL</td>
-              <td class="px-2.5 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(dQty)}</td>
+              <td colspan="5" class="px-3 py-2.5 text-center uppercase tracking-wider border-r border-[#738a7a]/30">TOTAL</td>
+              <td class="px-2.5 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(dailyStats.totalQty)}</td>
               <td class="px-3 py-2.5 border-r border-[#738a7a]/30"></td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums">${fmtRp(dDisc)}</td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums">${fmtRp(dTotal)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalDiskonToko)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalDiskonPlatform)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalFeeAdmin)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalBersih)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalBatalNom)}</td>
+              <td class="px-2.5 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(dailyStats.totalBatalPcs)}</td>
               <td class="px-3 py-2.5"></td>
             </tr>
           `;
         }
       }
+
+      // 3. Render Monthly Summary
+      const monthlyRows = getMonthlyBreakdown(currentData);
+      if (monthlyRows.length === 0) {
+        monthlyBody.innerHTML = `<tr><td colspan="11" class="py-10 text-center text-slate-400">Belum ada data transaksi bulanan di tab <b>${activePlatformTab}</b>.</td></tr>`;
+        if (monthlyFoot) monthlyFoot.innerHTML = '';
+      } else {
+        let mOrd = 0, mSukses = 0, mPcs = 0, mSeller = 0, mPlat = 0, mFee = 0, mBersih = 0, mBatalRp = 0, mBatalPcs = 0, mNet = 0;
+        monthlyBody.innerHTML = monthlyRows.map(m => {
+          mOrd += m.totalOrders;
+          mSukses += m.suksesOrders;
+          mPcs += m.suksesPcs;
+          mSeller += m.diskonSeller;
+          mPlat += m.diskonPlatform;
+          mFee += m.feeAdmin;
+          mBersih += m.omsetBersih;
+          mBatalRp += m.batalNominal;
+          mBatalPcs += m.batalPcs;
+          mNet += m.netCash;
+          return `
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="px-3 py-2 font-bold text-slate-900 border-r border-slate-100 whitespace-nowrap">${m.label}</td>
+              <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(m.totalOrders)}</td>
+              <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(m.suksesOrders)}</td>
+              <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(m.suksesPcs)}</td>
+              <td class="px-3 py-2 text-right font-medium text-orange-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.diskonSeller)}</td>
+              <td class="px-3 py-2 text-right font-medium text-purple-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.diskonPlatform)}</td>
+              <td class="px-3 py-2 text-right font-medium text-rose-600 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.feeAdmin)}</td>
+              <td class="px-3 py-2 text-right font-bold text-emerald-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.omsetBersih)}</td>
+              <td class="px-3 py-2 text-right font-medium text-red-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.batalNominal)}</td>
+              <td class="px-3 py-2 text-center font-medium text-red-700 border-r border-slate-100 tabular-nums">${fmtNum(m.batalPcs)}</td>
+              <td class="px-3 py-2 text-right font-bold text-[#35433a] tabular-nums whitespace-nowrap">${fmtRp(m.netCash)}</td>
+            </tr>
+          `;
+        }).join('');
+        if (monthlyFoot) {
+          monthlyFoot.innerHTML = `
+            <tr>
+              <td class="px-3 py-2.5 text-center uppercase tracking-wider border-r border-[#738a7a]/30">TOTAL</td>
+              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(mOrd)}</td>
+              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(mSukses)}</td>
+              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(mPcs)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mSeller)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mPlat)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mFee)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mBersih)}</td>
+              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mBatalRp)}</td>
+              <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(mBatalPcs)}</td>
+              <td class="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">${fmtRp(mNet)}</td>
+            </tr>
+          `;
+        }
+      }
+
+      // 4. Populate Shared Executive Summary Header Card
+      const execSource = (activeReportSubTab === 'daily' && selectedIso !== 'ALL') ? invoiceSource : currentData;
+      const execStats = computeSummaryStats(execSource);
+      const execPeriode = (activeReportSubTab === 'daily' && selectedIso !== 'ALL') ? formatIndoDate(selectedIso) : rangeInfo.label;
+      const execTitles = {
+        weekly: 'LAPORAN PENJUALAN MINGGUAN (REKAP PER HARI)',
+        daily: 'LAPORAN PENJUALAN HARIAN (PER PESANAN)',
+        monthly: 'LAPORAN PENJUALAN BULANAN (REKAP PER BULAN)'
+      };
+      setTxt('repExecTitle', execTitles[activeReportSubTab] || execTitles.weekly);
+      setTxt('repExecPlatform', activePlatformTab);
+      setTxt('repExecPeriode', execPeriode);
+      setTxt('repExecPrintDate', new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }));
+      setTxt('repExecTotalOrders', `${execStats.totalOrders} Pesanan (${execStats.totalQty} Pcs)`);
+      setTxt('repExecSuksesOrders', `${execStats.suksesOrders} Order (${execStats.suksesPcs} Pcs)`);
+      setTxt('repExecNetCash', fmtRp(execStats.totalKasMasuk));
+      setTxt('repExecDiskonSeller', fmtRp(execStats.totalDiskonToko));
+      setTxt('repExecDiskonPlatform', fmtRp(execStats.totalDiskonPlatform));
+      setTxt('repExecFeeAdmin', fmtRp(execStats.totalFeeAdmin));
+      setTxt('repExecBersih', fmtRp(execStats.totalBersih));
+      setTxt('repExecBatalRp', fmtRp(execStats.totalBatalNom));
+      setTxt('repExecBatalPcs', `${fmtNum(execStats.totalBatalPcs)} Pcs`);
     }
 
     function filterByMonth(ym) {
@@ -3447,7 +3721,7 @@
         if (rawLen > 0) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="23" class="py-12 text-center text-slate-500">
+              <td colspan="25" class="py-12 text-center text-slate-500">
                 <i data-lucide="filter-x" class="w-8 h-8 mx-auto mb-2 text-slate-400"></i>
                 <div class="font-semibold text-slate-700">Tidak ada pesanan yang sesuai filter aktif di tab <b>${activePlatformTab}</b></div>
                 <p class="text-xs text-slate-400 mt-1">Coba reset filter kategori, status, atau rentang tanggal.</p>
@@ -3461,7 +3735,7 @@
         } else {
           tbody.innerHTML = `
             <tr>
-              <td colspan="23" class="py-12 text-center text-slate-400">
+              <td colspan="25" class="py-12 text-center text-slate-400">
                 <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
                 <div>Tidak ada data di tab <b>${activePlatformTab}</b>. Silakan upload file atau muat data demo.</div>
               </td>
@@ -3492,7 +3766,7 @@
           </select>
         `;
 
-        // Badge Jalur Checkout (Distinction between Video Affiliate and Toko Resmi per Kak Mia)
+        // Badge Jalur Checkout (Distinction between Video Affiliate and Toko Resmi per kebutuhan tim FTL)
         const jc = (o.jalurCheckout || '').toLowerCase();
         let checkoutBadge = '';
         if (jc.includes('live') && (jc.includes('affiliate') || jc.includes('@'))) {
@@ -3535,11 +3809,13 @@
           `;
         }
 
-        const rowFee = getOrderServiceFee(o);
-        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowUnitPrice = getOrderUnitPrice(o);
         const rowDiskonSeller = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowFee = getOrderServiceFee(o);
         const rowCustomerPaid = o.totalBayar || 0;
         const rowCancelledAmt = getOrderCancelledAmount(o);
+        const rowCancelledPcs = o.status === 'Batal' ? (o.qty || 1) : 0;
 
         return `
           <tr class="hover:bg-slate-50/80 transition-colors ${o.status === 'Batal' ? 'bg-rose-50/30' : ''}">
@@ -3564,11 +3840,13 @@
             <td class="px-2.5 py-2 whitespace-nowrap">${returCell}</td>
             <td class="px-3 py-2 font-medium text-slate-800 max-w-[200px] truncate" title="${o.produk}">${o.produk}</td>
             <td class="px-2 py-2 text-center font-bold text-slate-900 tabular-nums">${o.qty}</td>
-            <td class="px-2.5 py-2 text-right font-bold text-rose-600 whitespace-nowrap bg-rose-50/30 border-l border-rose-100 tabular-nums" title="Biaya Admin & Layanan">Rp ${Math.round(rowFee).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-medium text-purple-700 whitespace-nowrap bg-purple-50/30 tabular-nums" title="Diskon Subsidi Platform">Rp ${Math.round(rowDiskonPlatform).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-medium text-slate-700 whitespace-nowrap bg-slate-50/50 border-l border-slate-200 tabular-nums" title="Harga Satuan">Rp ${Math.round(rowUnitPrice).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-medium text-orange-700 whitespace-nowrap bg-orange-50/30 tabular-nums" title="Diskon Seller / Penjual">Rp ${Math.round(rowDiskonSeller).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-medium text-purple-700 whitespace-nowrap bg-purple-50/30 tabular-nums" title="Diskon Subsidi Platform">Rp ${Math.round(rowDiskonPlatform).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-bold text-rose-600 whitespace-nowrap bg-rose-50/30 tabular-nums" title="Biaya Admin & Layanan">Rp ${Math.round(rowFee).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/30 tabular-nums" title="Total Pembayaran Customer">Rp ${Math.round(rowCustomerPaid).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-bold ${rowCancelledAmt > 0 ? 'text-rose-600' : 'text-slate-300'} whitespace-nowrap bg-rose-50/20 border-r border-rose-100 tabular-nums" title="Total Dibatalkan">${rowCancelledAmt > 0 ? 'Rp ' + Math.round(rowCancelledAmt).toLocaleString('id-ID') : '-'}</td>
+            <td class="px-2.5 py-2 text-right font-bold ${rowCancelledAmt > 0 ? 'text-rose-600' : 'text-slate-300'} whitespace-nowrap bg-rose-50/20 tabular-nums" title="Total Dibatalkan">${rowCancelledAmt > 0 ? 'Rp ' + Math.round(rowCancelledAmt).toLocaleString('id-ID') : '-'}</td>
+            <td class="px-2.5 py-2 text-center font-bold ${rowCancelledPcs > 0 ? 'text-rose-700' : 'text-slate-300'} whitespace-nowrap bg-rose-50/30 border-r border-rose-100 tabular-nums" title="Pcs Dibatalkan">${rowCancelledPcs > 0 ? rowCancelledPcs + ' pcs' : '-'}</td>
             <td class="px-3 py-2.5 font-semibold text-slate-700 whitespace-nowrap text-xs tracking-normal tabular-nums">${o.resi || '-'}</td>
             <td class="px-2.5 py-2 text-slate-500 whitespace-nowrap">${o.kurir || '-'}</td>
             <td class="px-2.5 py-2 text-slate-600 whitespace-nowrap">${o.pembeli || '-'}</td>
@@ -3637,6 +3915,38 @@
       }
     }
 
+    function buildExcelSummaryHeaderAOA(reportTitle, stats, rangeInfo) {
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+      return [
+        ['FOR THE LITTLE INDONESIA'],
+        [reportTitle],
+        ['Platform:', activePlatformTab, '', 'Periode Transaksi:', rangeInfo.label, '', 'Tanggal Unduh:', todayStr],
+        ['Total Pesanan:', `${stats.totalOrders} Pesanan (${stats.totalQty} Pcs)`, '', 'Pesanan Selesai:', `${stats.suksesOrders} Order (${stats.suksesPcs} Pcs)`, '', 'Kas Masuk Riil (Net):', Math.round(stats.totalKasMasuk)],
+        ['Diskon Seller (FTL):', Math.round(stats.totalDiskonToko), '', 'Diskon Platform:', Math.round(stats.totalDiskonPlatform), '', 'Potongan Biaya/Layanan:', Math.round(stats.totalFeeAdmin)],
+        ['Total Pembayaran Customer:', Math.round(stats.totalBersih), '', 'Total Dibatalkan (Rp):', Math.round(stats.totalBatalNom), '', 'Pcs Dibatalkan:', stats.totalBatalPcs],
+        []
+      ];
+    }
+
+    function applySummaryHeaderSheetSetup(ws, maxColIndex, extraMerges = []) {
+      const bannerEndCol = Math.min(maxColIndex, 9);
+      ws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: bannerEndCol } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: bannerEndCol } },
+        ...extraMerges
+      ];
+      for (let r = 3; r <= 5; r++) {
+        for (const c of [1, 4, 7]) {
+          const addr = XLSX.utils.encode_cell({ r, c });
+          const cell = ws[addr];
+          if (cell && typeof cell.v === 'number') {
+            cell.t = 'n';
+            cell.z = '#,##0';
+          }
+        }
+      }
+    }
+
     function exportToExcel() {
       const exportData = getExportDataset();
       if (exportData.length === 0) {
@@ -3644,175 +3954,192 @@
         return;
       }
 
-      const totalOrders = exportData.length;
-      const totalQty = exportData.reduce((acc, o) => acc + (o.qty || 1), 0);
-      const suksesExport = exportData.filter(o => o.status === 'Selesai');
-      const totalKotor = suksesExport.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
-      const totalDiskonToko = suksesExport.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
-      const totalDiskonPlatform = suksesExport.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
-      const totalPotongan = suksesExport.reduce((acc, o) => acc + (o.potongan || 0), 0);
-      const totalBersih = suksesExport.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
-      const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
-      const totalBatalNom = exportData.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
-      const totalKasMasuk = Math.max(0, totalBersih - totalFeeAdmin);
-      const totalHpp = suksesExport.reduce((acc, o) => acc + ((o.qty || 1) * defaultHppPerPcs), 0);
-      const totalLaba = totalKasMasuk - totalHpp;
+      const stats = computeSummaryStats(exportData);
       const rangeInfo = getDatasetDateRange(exportData);
-
       const wb = XLSX.utils.book_new();
 
       // ================================================================
-      // SHEET 1: RINGKASAN MINGGUAN / PER HARI (Photo 3 Layout)
+      // SHEET 1: REKAP MINGGUAN (DENGAN HEADER RINGKASAN DI ATAS)
       // ================================================================
-      const dailySummary = getDailySummaryRows(exportData);
-      const weeklyRows = dailySummary.filter(r => r.txCount > 0 || r.totalQty > 0);
+      const weeklyRows = getDailySummaryRows(exportData).filter(r => r.txCount > 0 || r.totalQty > 0);
       const aoaWeekly = [
-        ['LAPORAN PENJUALAN MINGGUAN - FOR THE LITTLE INDONESIA'],
-        ['Periode', ': ' + rangeInfo.label, '', 'Toko / Platform', ': ' + activePlatformTab],
-        [],
-        ['Hari', 'Tanggal', 'Jumlah Transaksi', 'Total Qty', 'Total Penjualan (Rp)', 'Total Diskon (Rp)', 'Total Penjualan Bersih (Rp)', 'Est. Fee Admin (Rp)', 'Kas Masuk Riil (Rp)', 'Rata-rata per Transaksi (Rp)']
+        ...buildExcelSummaryHeaderAOA('LAPORAN PENJUALAN MINGGUAN (REKAP PER HARI)', stats, rangeInfo),
+        ['Hari', 'Tanggal', 'Jumlah Pesanan', 'Qty Selesai', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)', 'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)', 'Pcs Dibatalkan', 'Kas Masuk Riil (Rp)']
       ];
-      let wTx = 0, wQty = 0, wKotor = 0, wDisc = 0, wBersih = 0, wFee = 0, wNet = 0;
+      let wTx = 0, wSuksesQty = 0, wSeller = 0, wPlat = 0, wFee = 0, wBersih = 0, wBatalRp = 0, wBatalPcs = 0, wNet = 0;
       weeklyRows.forEach(r => {
-        wTx += r.txCount; wQty += r.totalQty; wKotor += r.totalPenjualan;
-        wDisc += r.totalDiskon; wBersih += r.totalBersih; wFee += r.feeAdmin; wNet += r.netCash;
+        wTx += r.txCount;
+        wSuksesQty += r.suksesQty;
+        wSeller += r.diskonSeller;
+        wPlat += r.diskonPlatform;
+        wFee += r.feeAdmin;
+        wBersih += r.totalBersih;
+        wBatalRp += r.batalNominal;
+        wBatalPcs += r.batalPcs;
+        wNet += r.netCash;
         aoaWeekly.push([
-          r.hari, r.tanggalLabel, r.txCount, r.totalQty,
-          Math.round(r.totalPenjualan), Math.round(r.totalDiskon), Math.round(r.totalBersih),
-          Math.round(r.feeAdmin), Math.round(r.netCash), Math.round(r.avgPerTx)
+          r.hari, r.tanggalLabel, r.txCount, r.suksesQty,
+          Math.round(r.diskonSeller), Math.round(r.diskonPlatform), Math.round(r.feeAdmin),
+          Math.round(r.totalBersih), Math.round(r.batalNominal), r.batalPcs, Math.round(r.netCash)
         ]);
       });
       aoaWeekly.push([
-        'TOTAL', '', wTx, wQty, Math.round(wKotor), Math.round(wDisc), Math.round(wBersih),
-        Math.round(wFee), Math.round(wNet), wTx > 0 ? Math.round(wBersih / wTx) : 0
+        'TOTAL', '', wTx, wSuksesQty,
+        Math.round(wSeller), Math.round(wPlat), Math.round(wFee),
+        Math.round(wBersih), Math.round(wBatalRp), wBatalPcs, Math.round(wNet)
       ]);
       const wsWeekly = XLSX.utils.aoa_to_sheet(aoaWeekly);
-      wsWeekly['!merges'] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } },
+      applySummaryHeaderSheetSetup(wsWeekly, 10, [
         { s: { r: aoaWeekly.length - 1, c: 0 }, e: { r: aoaWeekly.length - 1, c: 1 } }
-      ];
+      ]);
       wsWeekly['!cols'] = [
-        { wch: 12 }, { wch: 14 }, { wch: 18 }, { wch: 12 }, { wch: 22 },
-        { wch: 19 }, { wch: 25 }, { wch: 20 }, { wch: 22 }, { wch: 26 }
+        { wch: 16 }, { wch: 18 }, { wch: 16 }, { wch: 14 }, { wch: 18 },
+        { wch: 20 }, { wch: 28 }, { wch: 26 }, { wch: 20 }, { wch: 15 }, { wch: 22 }
       ];
-      applyNumFormat(wsWeekly, [2, 3, 4, 5, 6, 7, 8, 9], 4);
-      XLSX.utils.book_append_sheet(wb, wsWeekly, 'Ringkasan_Mingguan');
+      applyNumFormat(wsWeekly, [2, 3, 4, 5, 6, 7, 8, 9, 10], 8);
+      XLSX.utils.book_append_sheet(wb, wsWeekly, 'Rekap_Mingguan');
 
       // ================================================================
-      // SHEET 2: LAPORAN HARIAN / PER INVOICE (Photo 4 Layout)
+      // SHEET 2: REKAP HARIAN (DENGAN HEADER RINGKASAN DI ATAS)
       // ================================================================
-      const dailySource = suksesExport.length > 0 ? suksesExport : exportData;
       const aoaDaily = [
-        ['LAPORAN PENJUALAN HARIAN - FOR THE LITTLE INDONESIA'],
-        ['Tanggal / Periode', ': ' + rangeInfo.label, '', 'Toko / Outlet', ': ' + activePlatformTab],
-        [],
-        ['No', 'Tanggal', 'No. Invoice', 'Produk', 'Qty', 'Harga Satuan (Rp)', 'Diskon (Rp)', 'Total (Rp)', 'Metode Bayar']
+        ...buildExcelSummaryHeaderAOA('LAPORAN PENJUALAN HARIAN (RINCIAN PER PESANAN)', stats, rangeInfo),
+        ['No', 'Tanggal', 'No. Invoice / Pesanan', 'Status Pesanan', 'Produk', 'Qty', 'Harga Satuan (Rp)', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)', 'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)', 'Pcs Dibatalkan', 'Metode Bayar']
       ];
-      let dQty = 0, dDisc = 0, dTotal = 0;
-      dailySource.forEach((o, idx) => {
+      exportData.forEach((o, idx) => {
         const iso = extractISODate(o.waktuPesan);
         const tgl = iso ? iso.split('-').reverse().join('/') : (o.waktuPesan || '-');
         const qty = o.qty || 1;
-        const unitP = Math.round((o.hargaKotor || o.totalBayar || 0) / Math.max(1, qty));
-        const disc = Math.round(o.potongan || 0);
-        const tot = Math.round(o.totalBayar || 0);
-        dQty += qty; dDisc += disc; dTotal += tot;
-        aoaDaily.push([idx + 1, tgl, o.orderId, o.produk, qty, unitP, disc, tot, o.metodeBayar || '-']);
+        const unitP = getOrderUnitPrice(o);
+        const sellerDisc = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const platformDisc = o.diskonPlatform || 0;
+        const fee = getOrderServiceFee(o);
+        const tot = o.totalBayar || 0;
+        const batalRp = getOrderCancelledAmount(o);
+        const batalPcs = o.status === 'Batal' ? qty : 0;
+        aoaDaily.push([
+          idx + 1, tgl, o.orderId, o.status || '-', o.produk, qty,
+          Math.round(unitP), Math.round(sellerDisc), Math.round(platformDisc),
+          Math.round(fee), Math.round(tot), Math.round(batalRp), batalPcs, o.metodeBayar || '-'
+        ]);
       });
-      aoaDaily.push(['TOTAL', '', '', '', dQty, '', dDisc, dTotal, '']);
+      aoaDaily.push([
+        'TOTAL', '', '', '', '', stats.totalQty, '',
+        Math.round(stats.totalDiskonToko), Math.round(stats.totalDiskonPlatform),
+        Math.round(stats.totalFeeAdmin), Math.round(stats.totalBersih),
+        Math.round(stats.totalBatalNom), stats.totalBatalPcs, ''
+      ]);
       const wsDaily = XLSX.utils.aoa_to_sheet(aoaDaily);
-      wsDaily['!merges'] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
-        { s: { r: aoaDaily.length - 1, c: 0 }, e: { r: aoaDaily.length - 1, c: 3 } }
-      ];
+      applySummaryHeaderSheetSetup(wsDaily, 13, [
+        { s: { r: aoaDaily.length - 1, c: 0 }, e: { r: aoaDaily.length - 1, c: 4 } }
+      ]);
       wsDaily['!cols'] = [
-        { wch: 6 }, { wch: 14 }, { wch: 24 }, { wch: 42 }, { wch: 8 },
-        { wch: 18 }, { wch: 16 }, { wch: 18 }, { wch: 20 }
+        { wch: 14 }, { wch: 18 }, { wch: 24 }, { wch: 15 }, { wch: 38 }, { wch: 8 },
+        { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 28 }, { wch: 26 },
+        { wch: 20 }, { wch: 15 }, { wch: 20 }
       ];
-      applyNumFormat(wsDaily, [4, 5, 6, 7], 4);
-      XLSX.utils.book_append_sheet(wb, wsDaily, 'Laporan_Harian');
+      applyNumFormat(wsDaily, [5, 6, 7, 8, 9, 10, 11, 12], 8);
+      XLSX.utils.book_append_sheet(wb, wsDaily, 'Rekap_Harian');
 
       // ================================================================
-      // SHEET 3: DETAIL KEUANGAN & OPERASIONAL FTL (28 Kolom Lengkap)
+      // SHEET 3: REKAP BULANAN (DENGAN HEADER RINGKASAN DI ATAS)
+      // ================================================================
+      const monthlyData = getMonthlyBreakdown(exportData);
+      const aoaMonthly = [
+        ...buildExcelSummaryHeaderAOA('LAPORAN PENJUALAN BULANAN (REKAP PER BULAN)', stats, rangeInfo),
+        ['Bulan', 'Total Pesanan', 'Pesanan Selesai', 'Pcs Selesai', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)', 'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)', 'Pcs Dibatalkan', 'Kas Masuk Riil (Rp)']
+      ];
+      let mOrd = 0, mSukses = 0, mPcs = 0, mSeller = 0, mPlat = 0, mFee = 0, mBersih = 0, mBatalRp = 0, mBatalPcs = 0, mNet = 0;
+      monthlyData.forEach(m => {
+        mOrd += m.totalOrders;
+        mSukses += m.suksesOrders;
+        mPcs += m.suksesPcs;
+        mSeller += m.diskonSeller;
+        mPlat += m.diskonPlatform;
+        mFee += m.feeAdmin;
+        mBersih += m.omsetBersih;
+        mBatalRp += m.batalNominal;
+        mBatalPcs += m.batalPcs;
+        mNet += m.netCash;
+        aoaMonthly.push([
+          m.label, m.totalOrders, m.suksesOrders, m.suksesPcs,
+          Math.round(m.diskonSeller), Math.round(m.diskonPlatform), Math.round(m.feeAdmin),
+          Math.round(m.omsetBersih), Math.round(m.batalNominal), m.batalPcs, Math.round(m.netCash)
+        ]);
+      });
+      aoaMonthly.push([
+        'TOTAL', mOrd, mSukses, mPcs,
+        Math.round(mSeller), Math.round(mPlat), Math.round(mFee),
+        Math.round(mBersih), Math.round(mBatalRp), mBatalPcs, Math.round(mNet)
+      ]);
+      const wsMonthly = XLSX.utils.aoa_to_sheet(aoaMonthly);
+      applySummaryHeaderSheetSetup(wsMonthly, 10);
+      wsMonthly['!cols'] = [
+        { wch: 20 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 18 },
+        { wch: 20 }, { wch: 28 }, { wch: 26 }, { wch: 20 }, { wch: 15 }, { wch: 22 }
+      ];
+      applyNumFormat(wsMonthly, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 8);
+      XLSX.utils.book_append_sheet(wb, wsMonthly, 'Rekap_Bulanan');
+
+      // ================================================================
+      // SHEET 4: DETAIL KEUANGAN & OPERASIONAL FTL (26 KOLOM LENGKAP)
       // ================================================================
       const aoa = [
-        ['FOR THE LITTLE INDONESIA'],
-        ['REKAP LAPORAN TRANSAKSI PENJUALAN & RINCIAN POTONGAN BIAYA'],
-        ['Platform:', activePlatformTab, '', 'Periode Transaksi:', rangeInfo.label, '', 'Tanggal Unduh:', new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })],
-        ['Total Pesanan:', `${totalOrders} Pesanan (${totalQty} Pcs)`, '', 'Kas Masuk Riil (Net):', Math.round(totalKasMasuk), '', 'Estimasi Laba Kas:', Math.round(totalLaba)],
-        ['Omset Kotor:', Math.round(totalKotor), '', 'Diskon Toko (FTL):', Math.round(totalDiskonToko), '', 'Subsidi Platform:', Math.round(totalDiskonPlatform)],
-        ['Omset Bersih:', Math.round(totalBersih), '', 'Est. Fee Admin:', Math.round(totalFeeAdmin), '', 'Total HPP Modal:', Math.round(totalHpp)],
-        []
+        ...buildExcelSummaryHeaderAOA('REKAP DETAIL TRANSAKSI PENJUALAN & RINCIAN POTONGAN BIAYA', stats, rangeInfo),
+        [
+          'No', 'Platform', 'Tipe / Kategori', 'Jalur Checkout', 'Status Pesanan', 'No. Pesanan',
+          'Waktu Pesanan (Sistem)', 'Tgl Batal', 'Nama Produk', 'Variasi', 'Qty',
+          'Harga Satuan (Rp)', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)',
+          'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)',
+          'Total Dibatalkan (Rp)', 'Pcs Dibatalkan',
+          'No. Resi', 'Kurir / Ekspedisi', 'Username Pembeli', 'Nama Penerima',
+          'Kota / Kabupaten', 'Provinsi', 'Metode Pembayaran', 'Status Retur Fisik'
+        ]
       ];
 
-      const monthlyData = getMonthlyBreakdown(exportData);
-      if (monthlyData.length > 0) {
-        aoa.push(['RINGKASAN VOLUME PRODUK KELUAR PER BULAN:']);
-        aoa.push(['Bulan', 'Total Pesanan', 'Pcs Selesai', 'Pcs Batal', 'Omset Bersih (Rp)', 'Fee Admin (Rp)', 'Kas Masuk Net (Rp)', 'Laba Riil (Rp)']);
-        monthlyData.forEach(m => {
-          const mFee = m.feeAdmin || 0;
-          const mNetCash = m.netCash !== undefined ? m.netCash : Math.max(0, (m.omsetBersih || 0) - mFee);
-          const mLaba = m.laba || 0;
-          aoa.push([
-            m.label, m.totalOrders, m.suksesPcs, m.batalPcs,
-            Math.round(m.omsetBersih), Math.round(mFee), Math.round(mNetCash), Math.round(mLaba)
-          ]);
-        });
-        aoa.push([]);
-      }
-
-      const detailHeaderRowIdx = aoa.length;
-      aoa.push([
-        'No', 'Platform', 'Tipe / Kategori', 'Jalur Checkout', 'Status Pesanan', 'No. Pesanan',
-        'Waktu Pesanan (Sistem)', 'Tgl Batal', 'Nama Produk', 'Variasi', 'Qty',
-        'Total Potongan Biaya (Rp)', 'Diskon Platform (Rp)', 'Diskon Seller (Rp)',
-        'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)',
-        'No. Resi', 'Kurir / Ekspedisi', 'Username Pembeli', 'Nama Penerima',
-        'Kota / Kabupaten', 'Provinsi', 'Metode Pembayaran', 'Status Retur Fisik'
-      ]);
-
       exportData.forEach((o, idx) => {
-        const rowFee = getOrderServiceFee(o);
-        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowUnitPrice = getOrderUnitPrice(o);
         const rowDiskonToko = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowFee = getOrderServiceFee(o);
         const rowCustomerPaid = o.totalBayar || 0;
         const rowCancelledAmt = getOrderCancelledAmount(o);
+        const rowCancelledPcs = o.status === 'Batal' ? (o.qty || 1) : 0;
 
         aoa.push([
           idx + 1, o.platform, o.kategori, o.jalurCheckout || o.kategori || '-', o.status,
           o.orderId, o.waktuPesan, o.waktuBatal || '', o.produk, o.variasi || '-', o.qty,
-          Math.round(rowFee), Math.round(rowDiskonPlatform), Math.round(rowDiskonToko),
-          Math.round(rowCustomerPaid), Math.round(rowCancelledAmt),
+          Math.round(rowUnitPrice), Math.round(rowDiskonToko), Math.round(rowDiskonPlatform),
+          Math.round(rowFee), Math.round(rowCustomerPaid), Math.round(rowCancelledAmt), rowCancelledPcs,
           o.resi || '-', o.kurir || '-', o.pembeli || '-',
           o.penerima || '-', o.kota || '-', o.provinsi || '-', o.metodeBayar || '-', o.statusReturFisik || '-'
         ]);
       });
 
       aoa.push([
-        'TOTAL', '', '', '', '', '', '', '', 'TOTAL KESELURUHAN', '', totalQty,
-        Math.round(totalFeeAdmin), Math.round(totalDiskonPlatform), Math.round(totalDiskonToko),
-        Math.round(totalBersih), Math.round(totalBatalNom),
+        'TOTAL', '', '', '', '', '', '', '', 'TOTAL KESELURUHAN', '', stats.totalQty,
+        '', Math.round(stats.totalDiskonToko), Math.round(stats.totalDiskonPlatform),
+        Math.round(stats.totalFeeAdmin), Math.round(stats.totalBersih), Math.round(stats.totalBatalNom), stats.totalBatalPcs,
         '', '', '', '', '', '', '', ''
       ]);
 
       const ws = XLSX.utils.aoa_to_sheet(aoa);
-      ws['!merges'] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } },
-        { s: { r: 1, c: 0 }, e: { r: 1, c: 9 } },
+      applySummaryHeaderSheetSetup(ws, 25, [
         { s: { r: aoa.length - 1, c: 0 }, e: { r: aoa.length - 1, c: 9 } }
-      ];
+      ]);
       ws['!cols'] = [
-        { wch: 6 }, { wch: 11 }, { wch: 17 }, { wch: 23 }, { wch: 14 }, { wch: 22 },
-        { wch: 20 }, { wch: 19 }, { wch: 42 }, { wch: 12 }, { wch: 8 },
-        { wch: 24 }, { wch: 20 }, { wch: 18 }, { wch: 26 }, { wch: 20 },
+        { wch: 14 }, { wch: 15 }, { wch: 17 }, { wch: 23 }, { wch: 16 }, { wch: 22 },
+        { wch: 20 }, { wch: 22 }, { wch: 42 }, { wch: 12 }, { wch: 8 },
+        { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 28 }, { wch: 26 },
+        { wch: 20 }, { wch: 15 },
         { wch: 22 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 22 },
         { wch: 18 }, { wch: 18 }, { wch: 18 }
       ];
-      applyNumFormat(ws, [10, 11, 12, 13, 14, 15], detailHeaderRowIdx + 1);
+      applyNumFormat(ws, [10, 11, 12, 13, 14, 15, 16, 17], 8);
       XLSX.utils.book_append_sheet(wb, ws, 'Detail_Keuangan_FTL');
 
       // ================================================================
-      // SHEET 4+: DATA ASLI MENTAH DARI SISTEM (Verbatim Raw Upload Rows)
+      // SHEET 5+: DATA ASLI MENTAH DARI SISTEM (TANPA HEADER RINGKASAN)
       // ================================================================
       if ((activePlatformTab === 'Shopee' || activePlatformTab === 'Gabungan') && rawUploadStore.Shopee && rawUploadStore.Shopee.rows.length > 0) {
         const wsRawShopee = XLSX.utils.aoa_to_sheet([rawUploadStore.Shopee.headers, ...rawUploadStore.Shopee.rows]);
@@ -3840,28 +4167,32 @@
 
       const totalQty = exportData.reduce((acc, o) => acc + (o.qty || 1), 0);
       const suksesExport = exportData.filter(o => o.status === 'Selesai');
-      const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
-      const totalDiskonPlatform = suksesExport.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
       const totalDiskonSeller = suksesExport.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
+      const totalDiskonPlatform = suksesExport.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
+      const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
       const totalBersih = suksesExport.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
       const totalBatalNom = exportData.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
+      const totalBatalPcs = exportData.filter(o => o.status === 'Batal').reduce((acc, o) => acc + (o.qty || 1), 0);
 
       const headers = [
         'No', 'Platform', 'Tipe / Kategori', 'Jalur Checkout', 'Status Pesanan', 'No. Pesanan',
         'Waktu Pesanan', 'Tgl Batal', 'Nama Produk', 'Variasi', 'Qty',
-        'Total Potongan Biaya (Rp)', 'Diskon Platform (Rp)', 'Diskon Seller (Rp)',
-        'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)',
+        'Harga Satuan (Rp)', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)',
+        'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)',
+        'Total Dibatalkan (Rp)', 'Pcs Dibatalkan',
         'No. Resi', 'Kurir / Ekspedisi', 'Pembeli', 'Penerima', 'Kota / Kab', 'Provinsi', 'Metode Bayar', 'Status Retur Fisik'
       ];
 
       const cleanCell = (val) => String(val !== undefined && val !== null ? val : '-').replace(/[\t\r\n]+/g, ' ').trim();
 
       const rows = exportData.map((o, idx) => {
-        const rowFee = getOrderServiceFee(o);
-        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowUnitPrice = getOrderUnitPrice(o);
         const rowDiskonSeller = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowFee = getOrderServiceFee(o);
         const rowCustomerPaid = o.totalBayar || 0;
         const rowCancelledAmt = getOrderCancelledAmount(o);
+        const rowCancelledPcs = o.status === 'Batal' ? (o.qty || 1) : 0;
         return [
           idx + 1,
           cleanCell(o.platform),
@@ -3874,11 +4205,13 @@
           cleanCell(o.produk),
           cleanCell(o.variasi || '-'),
           o.qty || 1,
-          Math.round(rowFee),
-          Math.round(rowDiskonPlatform),
+          Math.round(rowUnitPrice),
           Math.round(rowDiskonSeller),
+          Math.round(rowDiskonPlatform),
+          Math.round(rowFee),
           Math.round(rowCustomerPaid),
           Math.round(rowCancelledAmt),
+          rowCancelledPcs,
           cleanCell(o.resi || '-'),
           cleanCell(o.kurir || '-'),
           cleanCell(o.pembeli || '-'),
@@ -3893,11 +4226,13 @@
       const totalRow = [
         'TOTAL', '', '', '', '', '', '', '', 'TOTAL KESELURUHAN', '',
         totalQty,
-        Math.round(totalFeeAdmin),
-        Math.round(totalDiskonPlatform),
+        '',
         Math.round(totalDiskonSeller),
+        Math.round(totalDiskonPlatform),
+        Math.round(totalFeeAdmin),
         Math.round(totalBersih),
         Math.round(totalBatalNom),
+        totalBatalPcs,
         '', '', '', '', '', '', '', ''
       ];
 
@@ -3909,7 +4244,7 @@
 
       navigator.clipboard.writeText(tsvContent).then(() => {
         if (!silent) {
-          showToast(`Tabel 24 kolom (${exportData.length} baris) berhasil disalin ke clipboard!`);
+          showToast(`Tabel 26 kolom (${exportData.length} baris) berhasil disalin ke clipboard!`);
         }
       }).catch(err => {
         if (!silent) showToast('Gagal menyalin: ' + err.message, false);
@@ -4148,12 +4483,12 @@
       // 2. Synchronize saved URL state
       refreshCustomSheetUI();
 
-      // 3. Langsung buka tab Google Sheets (link kantor tersimpan atau sheets.new) per permintaan Kak Mia
+      // 3. Langsung buka tab Google Sheets (link kantor tersimpan atau sheets.new) per permintaan tim FTL
       const targetUrl = localStorage.getItem('ftl_custom_sheets_url') || DEFAULT_FTL_SHEETS_URL;
       window.open(targetUrl, '_blank');
 
       // 4. Notifikasi panduan instan
-      showToast('Data 24 kolom siap! Di Google Sheets, klik kotak A1 lalu tekan Ctrl+V (Paste).', true);
+      showToast('Data 26 kolom siap! Di Google Sheets, klik kotak A1 lalu tekan Ctrl+V (Paste).', true);
 
       // 5. Tampilkan juga modal panduan jika kembali ke tab ini
       const modal = document.getElementById('sheetsModal');
@@ -4607,7 +4942,7 @@
         analytics: { id: 'viewAnalytics', navId: 'navBtnAnalytics', title: 'Analisis Visual & Grafik Bisnis', icon: 'bar-chart-3' },
         products: { id: 'viewProducts', navId: 'navBtnProducts', title: 'Rekapitulasi Produk & SKU Gudang', icon: 'package' },
         finance: { id: 'viewFinance', navId: 'navBtnFinance', title: 'Perhitungan Finansial & Profitabilitas', icon: 'badge-percent' },
-        report: { id: 'viewReport', navId: 'navBtnReport', title: 'Laporan Penjualan Harian & Mingguan', icon: 'file-spreadsheet' }
+        report: { id: 'viewReport', navId: 'navBtnReport', title: 'Laporan Harian, Mingguan & Bulanan', icon: 'file-spreadsheet' }
       };
 
       Object.keys(views).forEach(key => {
@@ -4711,9 +5046,9 @@
           <i data-lucide="check" class="w-3.5 h-3.5"></i>
         </div>
         <div class="text-xs">
-          <span class="font-bold text-emerald-900 block text-xs sm:text-sm">Data Tabel 24 Kolom Berhasil Disalin!</span>
+          <span class="font-bold text-emerald-900 block text-xs sm:text-sm">Data Tabel 26 Kolom Berhasil Disalin!</span>
           <span class="text-emerald-800 text-[11px] leading-relaxed block mt-0.5">
-            Semua 24 kolom transaksi & baris total sudah tersimpan rapi di clipboard. Ikuti 2 langkah mudah di bawah:
+            Semua 26 kolom transaksi & baris total sudah tersimpan rapi di clipboard. Ikuti 2 langkah mudah di bawah:
           </span>
         </div>
       </div>
@@ -4756,7 +5091,7 @@
               <span class="font-sans font-normal text-slate-500 text-[10px] ml-1.5">(atau Klik Kanan &gt; Tempel / Paste)</span>
             </div>
             <p class="text-[10px] text-emerald-700 font-medium mt-1.5">
-              ✨ Semua 24 kolom nama produk, omset, diskon, HPP, laba, dan total langsung tertata rapi otomatis!
+              ✨ Semua 26 kolom nama produk, omset, diskon, HPP, laba, dan total langsung tertata rapi otomatis!
             </p>
           </div>
         </div>
@@ -4766,7 +5101,7 @@
       <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2.5">
         <div class="text-xs">
           <span class="font-bold text-amber-900 block text-[11px]">Mau file Excel yang LANGSUNG TERISI 100%?</span>
-          <span class="text-amber-800 text-[10px] block">Tanpa perlu paste, semua 24 kolom & total langsung terisi.</span>
+          <span class="text-amber-800 text-[10px] block">Tanpa perlu paste, semua 26 kolom & total langsung terisi.</span>
         </div>
         <button onclick="exportToExcel(); closeGoogleSheetsModal();" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg shadow-2xs shrink-0 active:scale-95 transition cursor-pointer flex items-center gap-1">
           <i data-lucide="download" class="w-3 h-3"></i>
@@ -4792,7 +5127,7 @@
           </button>
         </div>
         <p class="text-[10px] text-slate-400">
-          *Jika disimpan, Kak Mia bisa langsung membuka spreadsheet kantor FTL dengan 1 tombol di atas.
+          *Jika disimpan, tim admin FTL bisa langsung membuka spreadsheet kantor FTL dengan 1 tombol di atas.
         </p>
       </div>
     </div>
