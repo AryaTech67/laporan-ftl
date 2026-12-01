@@ -346,13 +346,21 @@
           Pilih file <b>.csv</b> atau <b>.xlsx</b> untuk dimasukkan ke tab yang sedang aktif.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 w-full sm:w-auto">
+        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 w-full sm:w-auto">
           <div class="flex items-center gap-1.5 bg-[#f4f7f5] px-2.5 py-1.5 rounded-xl border border-[#d2ded6] text-xs font-medium text-[#666a6c]">
             <span>Target:</span>
             <select id="targetUploadSelect" onchange="syncTargetUploadWithTab(this.value)" class="bg-white border border-[#d2ded6] rounded-lg px-2 py-1 font-semibold text-[#35433a] focus:outline-none">
               <option value="AUTO">🔍 Otomatis Kenali File</option>
               <option value="Shopee">Shopee Tab</option>
               <option value="TikTok">TikTok Tab</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-[#f4f7f5] px-2.5 py-1.5 rounded-xl border border-[#d2ded6] text-xs font-medium text-[#666a6c]">
+            <span>Mode:</span>
+            <select id="uploadModeSelect" class="bg-white border border-[#d2ded6] rounded-lg px-2 py-1 font-semibold text-[#35433a] focus:outline-none">
+              <option value="MERGE">🔄 Gabung &amp; Update Otomatis</option>
+              <option value="REPLACE">🧹 Ganti Bersih Data Lama</option>
             </select>
           </div>
 
@@ -364,6 +372,62 @@
         </div>
       </div>
     </section>
+
+        <!-- 📥 STATUS & RINCIAN DATA MASUK -->
+        <div id="incomingDataBanner" class="bg-white rounded-2xl border border-[#d2ded6] p-3.5 sm:p-4 shadow-xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#35433a] flex items-center gap-1.5">
+                <i data-lucide="file-check-2" class="w-4 h-4 text-[#738a7a] shrink-0"></i>
+                <span>Status &amp; Rincian Data Masuk</span>
+              </div>
+              <p id="incSourceLabel" class="text-[11px] text-[#666a6c] font-medium truncate mt-0.5">Belum ada data di tab ini — upload file .xlsx / .csv di atas.</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="reparseStoredRawData()" class="px-2.5 py-1 rounded-xl bg-[#f4f7f5] hover:bg-[#e9f1ec] text-[#35433a] border border-[#d2ded6] text-[11px] font-bold font-brand transition active:scale-95 flex items-center gap-1 cursor-pointer" title="Baca ulang file mentah yang tersimpan sesuai aturan parser terbaru">
+                <span>🔄 Baca Ulang File</span>
+              </button>
+              <button onclick="resetActiveTabData()" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold font-brand transition active:scale-95 flex items-center gap-1 cursor-pointer" title="Kosongkan semua data pesanan di tab aktif">
+                <span>🗑️ Kosongkan Tab Ini</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-[#f4f7f5] border border-[#d2ded6] space-y-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#666a6c] block">1. Tipe / Kategori Pesanan (KOL / Sales / FO)</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="filterByQuickCat('AFFILIATE / KOL')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-[11px] font-bold transition cursor-pointer">
+                  🏷️ KOL: <span id="incCountKOL" class="tabular-nums">0</span>
+                </button>
+                <button onclick="filterByQuickCat('SALES (Real)')" class="px-2.5 py-1 rounded-lg bg-[#abcbb2]/30 hover:bg-[#abcbb2]/50 text-[#35433a] border border-[#abcbb2] text-[11px] font-bold transition cursor-pointer">
+                  🛒 Sales: <span id="incCountSales" class="tabular-nums">0</span>
+                </button>
+                <button onclick="filterByQuickCat('FO (Fake Order)')" class="px-2.5 py-1 rounded-lg bg-[#fce9a1] hover:bg-[#f6df8b] text-[#544406] border border-[#ebd273] text-[11px] font-bold transition cursor-pointer">
+                  📦 FO: <span id="incCountFO" class="tabular-nums">0</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-[#f4f7f5] border border-[#d2ded6] space-y-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#666a6c] block">2. Jalur Checkout (Klik untuk Saring Tabel)</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="filterByQuickCheckout('DARI_VIDEO')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold transition cursor-pointer">
+                  🎬 Dari Video: <span id="incCountDariVideo" class="tabular-nums">0</span>
+                </button>
+                <button onclick="filterByQuickCheckout('VIDEO_AFFILIATE')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-[11px] font-bold transition cursor-pointer">
+                  🎥 Video Affiliate: <span id="incCountVideoAff" class="tabular-nums">0</span>
+                </button>
+                <button onclick="filterByQuickCheckout('LIVE_ALL')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-[11px] font-bold transition cursor-pointer">
+                  🔴 Dari LIVE: <span id="incCountLive" class="tabular-nums">0</span>
+                </button>
+                <button onclick="filterByQuickCheckout('DARI_TOKO')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#e9f1ec] text-[#35433a] border border-[#d2ded6] text-[11px] font-bold transition cursor-pointer">
+                  🏪 Dari Toko: <span id="incCountToko" class="tabular-nums">0</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- 4 Quick KPI Summary Cards & Pills -->
         <!-- 📊 BARIS 1: RINGKASAN OPERASIONAL & KATEGORI PESANAN (KOL, SALES, FO) -->
@@ -584,7 +648,7 @@
         </div>
 
         <!-- Search & Filter Controls (Tempat Status) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
           <!-- Search Input -->
           <div class="relative sm:col-span-2 lg:col-span-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -599,6 +663,16 @@
             <option value="AFFILIATE / KOL">KOL</option>
             <option value="SALES (Real)">Sales</option>
             <option value="FO (Fake Order)">FO</option>
+          </select>
+
+          <!-- Jalur Checkout Filter -->
+          <select id="filterCheckout" onchange="applyFilters()" class="text-xs py-2 px-2.5 bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-xl focus:outline-none font-bold">
+            <option value="ALL">Semua Jalur Checkout</option>
+            <option value="DARI_VIDEO">🎬 Dari Video (Toko)</option>
+            <option value="VIDEO_AFFILIATE">🎥 Video Affiliate</option>
+            <option value="VIDEO_ALL">🎬 Semua Video (Toko + Affiliate)</option>
+            <option value="LIVE_ALL">🔴 Dari LIVE</option>
+            <option value="DARI_TOKO">🏪 Dari Toko</option>
           </select>
 
           <!-- Status Filter -->
@@ -1501,6 +1575,7 @@
     checkAuth();
 
     // 🗄️ STATE STORE
+    const PARSER_SCHEMA_VERSION = '2026-12-01-v3';
     let shopeeOrders = [];
     let tiktokOrders = [];
     let activePlatformTab = 'Shopee'; // 'Shopee' | 'TikTok' | 'Gabungan'
@@ -1508,6 +1583,48 @@
     let defaultHppPerPcs = 25000;
     let selectedOrderIndices = new Set();
     let rawUploadStore = { Shopee: null, TikTok: null };
+    let uploadDiagnostics = { Shopee: null, TikTok: null };
+    let pendingReplaceOnBatch = false;
+    let replacedPlatformsInCurrentBatch = new Set();
+
+    function formatCategoryShort(kat) {
+      const s = String(kat || '').toUpperCase();
+      if (s.includes('KOL') || s.includes('AFFILIATE')) return 'KOL';
+      if (s.includes('FO') || s.includes('FAKE')) return 'FO';
+      return 'Sales';
+    }
+
+    function normalizeJalurCheckoutLabel(jc) {
+      const raw = String(jc || '').trim();
+      const low = raw.toLowerCase();
+      const isLive = low.includes('live') || low.includes('siaran');
+      const isAff = low.includes('affiliate') || low.includes('creator') || low.includes('@') || low.includes('kol') || low.includes('endorse');
+      const isVideo = low.includes('video') || low.includes('vidio');
+      if (isLive && isAff) {
+        return low.includes('@') ? raw : 'LIVE Affiliate';
+      }
+      if (isAff && isVideo) {
+        return low.includes('@') ? raw : 'Video Affiliate';
+      }
+      if (isLive) return 'Dari LIVE';
+      if (isVideo) return 'Dari Video';
+      if (isAff) {
+        return low.includes('@') ? raw : 'Video Affiliate';
+      }
+      return 'Dari Toko';
+    }
+
+    function extractOrderCategoryTag(val) {
+      const s = String(val || '').trim();
+      if (!s || s.length > 40) return '';
+      if (/fulfillment|seller sku|discount|diskon|aplikasi|pengiriman|standar|hemat|unpaid|completed|selesai|dibatalkan|canceled|cancelled|dikirim|shipping|product cards?/i.test(s)) {
+        return '';
+      }
+      if (/\bFO\b/i.test(s) || /fake\s*order|tembak/i.test(s)) return 'FO (Fake Order)';
+      if (/\b(KOL|AFFILIATE|SAMPLE|SAMPEL|ENDORSE)\b/i.test(s)) return 'AFFILIATE / KOL';
+      if (/\b(SALES|REAL)\b/i.test(s)) return 'SALES (Real)';
+      return '';
+    }
 
     // 🎯 TARGET BULANAN & FEE MARKETPLACE STATE
     let monthlyTargetRp = 250000000;
@@ -1532,6 +1649,8 @@
         localStorage.setItem('ftl_target_mode', targetMode);
         localStorage.setItem('ftl_shopee_fee_pct', shopeeFeePct.toString());
         localStorage.setItem('ftl_tiktok_fee_pct', tiktokFeePct.toString());
+        localStorage.setItem('ftl_parser_version', PARSER_SCHEMA_VERSION);
+        try { localStorage.setItem('ftl_upload_diagnostics', JSON.stringify(uploadDiagnostics)); } catch (de) {}
         try { localStorage.setItem('ftl_raw_uploads', JSON.stringify(rawUploadStore)); } catch (re) {}
       } catch (e) {
         console.warn('Gagal menyimpan ke LocalStorage:', e);
@@ -1624,6 +1743,13 @@
           activePlatformTab = savedTab;
         }
         try {
+          const savedDiag = localStorage.getItem('ftl_upload_diagnostics');
+          if (savedDiag) {
+            const parsedDiag = JSON.parse(savedDiag);
+            if (parsedDiag && typeof parsedDiag === 'object') uploadDiagnostics = parsedDiag;
+          }
+        } catch (de) {}
+        try {
           const savedRaw = localStorage.getItem('ftl_raw_uploads');
           if (savedRaw) {
             const parsedRaw = JSON.parse(savedRaw);
@@ -1666,6 +1792,7 @@
 
     fileInput.addEventListener('change', (e) => {
       handleFiles(e.target.files);
+      e.target.value = '';
     });
 
     function showToast(msg, isSuccess = true) {
@@ -1732,11 +1859,138 @@
       refreshUI();
     }
 
+    function countNonEmptyCols(rows) {
+      let maxCols = 0;
+      const limit = Math.min(Array.isArray(rows) ? rows.length : 0, 30);
+      for (let r = 0; r < limit; r++) {
+        const row = rows[r];
+        if (!Array.isArray(row)) continue;
+        const nonEmpty = row.filter(c => String(c || '').trim() !== '').length;
+        if (nonEmpty > maxCols) maxCols = nonEmpty;
+      }
+      return maxCols;
+    }
+
+    function buildDiagnosticsFromOrders(plat, fileName, ordersList, tagColLabel) {
+      const list = Array.isArray(ordersList) ? ordersList : [];
+      const kolCount = list.filter(o => formatCategoryShort(o.kategori) === 'KOL').length;
+      const salesCount = list.filter(o => formatCategoryShort(o.kategori) === 'Sales').length;
+      const foCount = list.filter(o => formatCategoryShort(o.kategori) === 'FO').length;
+      let videoTokoCount = 0, videoAffCount = 0, liveCount = 0, tokoCount = 0;
+      list.forEach(o => {
+        const jc = String(o.jalurCheckout || '').toLowerCase();
+        if (jc.includes('live')) liveCount++;
+        else if (jc.includes('affiliate') || jc.includes('creator') || jc.includes('@')) videoAffCount++;
+        else if (jc.includes('video') || jc.includes('vidio')) videoTokoCount++;
+        else tokoCount++;
+      });
+      return {
+        platform: plat,
+        fileName: fileName || 'Upload',
+        totalParsed: list.length,
+        tagColLabel: tagColLabel || 'Auto',
+        kolCount,
+        salesCount,
+        foCount,
+        videoTokoCount,
+        videoAffCount,
+        liveCount,
+        tokoCount,
+        timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
     function handleFiles(files) {
       if (!files || files.length === 0) return;
+      replacedPlatformsInCurrentBatch = new Set();
+      const uMode = document.getElementById('uploadModeSelect');
+      pendingReplaceOnBatch = Boolean(uMode && uMode.value === 'REPLACE');
       Array.from(files).forEach(file => {
         parseFile(file);
       });
+    }
+
+    function applyTagMappingSheet(rows, sourceLabel) {
+      if (!Array.isArray(rows) || rows.length === 0) return 0;
+      const compositeMap = new Map();
+      const byOrderId = new Map();
+      const occCounter = new Map();
+      const normalizeOrderId = (rawVal) => {
+        let s = String(rawVal || '').trim();
+        if (!s || /order|pesanan/i.test(s)) return '';
+        if (/^\d+(?:\.\d+)?e\+\d+$/i.test(s)) {
+          try { s = BigInt(Math.round(Number(s))).toString(); } catch (e) {}
+        }
+        return /^[A-Z0-9]{6,}$/i.test(s) ? s : '';
+      };
+
+      rows.forEach(row => {
+        if (!Array.isArray(row)) return;
+        let oid = '';
+        let tagCat = '';
+        let mappedStatus = '';
+        for (let c = 0; c < row.length; c++) {
+          const cell = String(row[c] || '').trim();
+          if (!cell) continue;
+          if (!tagCat) {
+            const cat = extractOrderCategoryTag(cell);
+            if (cat) { tagCat = cat; continue; }
+          }
+          if (!mappedStatus) {
+            const low = cell.toLowerCase();
+            if (/batal|cancel/i.test(low)) { mappedStatus = 'Batal'; continue; }
+            if (/kirim|shipped|transit/i.test(low)) { mappedStatus = 'Dikirim'; continue; }
+            if (/selesai|completed|delivered/i.test(low)) { mappedStatus = 'Selesai'; continue; }
+          }
+          if (!oid && !extractOrderCategoryTag(cell)) {
+            const cand = normalizeOrderId(cell);
+            if (cand) oid = cand;
+          }
+        }
+        if (!oid || (!tagCat && !mappedStatus)) return;
+        const occ = occCounter.get(oid) || 0;
+        occCounter.set(oid, occ + 1);
+        const entry = { tagCat, mappedStatus };
+        compositeMap.set(`${oid}#${occ}`, entry);
+        if (!byOrderId.has(oid)) byOrderId.set(oid, []);
+        byOrderId.get(oid).push(entry);
+      });
+
+      if (compositeMap.size === 0) return 0;
+
+      let updatedCount = 0;
+      const updateDataset = (dataset) => {
+        const dataOcc = new Map();
+        dataset.forEach(o => {
+          const baseKey = String(o.orderId || '').trim();
+          if (!baseKey) return;
+          const occ = dataOcc.get(baseKey) || 0;
+          dataOcc.set(baseKey, occ + 1);
+          const compKey = `${baseKey}#${occ}`;
+          const hit = compositeMap.get(compKey) || (byOrderId.get(baseKey) && byOrderId.get(baseKey).length === 1 ? byOrderId.get(baseKey)[0] : null);
+          if (hit) {
+            if (hit.tagCat && !o._manualKategori) o.kategori = hit.tagCat;
+            if (hit.mappedStatus && !o._manualStatus) o.status = hit.mappedStatus;
+            updatedCount++;
+          }
+        });
+      };
+
+      updateDataset(tiktokOrders);
+      updateDataset(shopeeOrders);
+
+      if (updatedCount > 0) {
+        if (tiktokOrders.length > 0) {
+          uploadDiagnostics.TikTok = buildDiagnosticsFromOrders('TikTok', sourceLabel, tiktokOrders, 'Mapping Sheet');
+        }
+        if (shopeeOrders.length > 0) {
+          uploadDiagnostics.Shopee = buildDiagnosticsFromOrders('Shopee', sourceLabel, shopeeOrders, 'Mapping Sheet');
+        }
+        saveStateToStorage();
+        refreshUI();
+        showToast(`Mapping keterangan berhasil diterapkan ke ${updatedCount} pesanan (${sourceLabel})!`);
+      }
+      return updatedCount;
     }
 
     function parseFile(file) {
@@ -1765,13 +2019,22 @@
               ? rawCandidateSheets
               : workbook.SheetNames.filter(name => !rekapOnlySheets.includes(name.trim().toLowerCase()));
             const sheetsToRead = orderSheets.length > 0 ? orderSheets : workbook.SheetNames;
-            sheetsToRead.forEach(sheetName => {
+            const parsedSheets = sheetsToRead.map(sheetName => {
               const worksheet = workbook.Sheets[sheetName];
-              if (!worksheet) return;
-              const jsonRows = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: false, dateNF: 'yyyy-mm-dd hh:mm:ss' });
-              if (jsonRows && jsonRows.length > 1) {
-                processParsedRawRows(jsonRows, file.name + (sheetsToRead.length > 1 ? ` [${sheetName}]` : ''));
-              }
+              if (!worksheet) return null;
+              const jsonRows = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: false, defval: '', dateNF: 'yyyy-mm-dd hh:mm:ss' });
+              if (!jsonRows || jsonRows.length <= 1) return null;
+              return { sheetName, jsonRows, colCount: countNonEmptyCols(jsonRows) };
+            }).filter(Boolean);
+
+            const fullSheets = parsedSheets.filter(s => s.colCount >= 6);
+            const mappingSheets = parsedSheets.filter(s => s.colCount >= 2 && s.colCount <= 5);
+
+            fullSheets.forEach(s => {
+              processParsedRawRows(s.jsonRows, file.name + (fullSheets.length > 1 || mappingSheets.length > 0 ? ` [${s.sheetName}]` : ''));
+            });
+            mappingSheets.forEach(s => {
+              applyTagMappingSheet(s.jsonRows, file.name + ` [${s.sheetName}]`);
             });
           } catch (err) {
             showToast('Gagal membaca Excel: ' + err.message, false);
@@ -1819,7 +2082,8 @@
             ...incoming,
             kategori: existing._manualKategori ? (existing.kategori || incoming.kategori) : incoming.kategori,
             _manualKategori: Boolean(existing._manualKategori),
-            jalurCheckout: existing._manualKategori ? (existing.jalurCheckout || incoming.jalurCheckout) : incoming.jalurCheckout,
+            jalurCheckout: existing._manualCheckout ? (existing.jalurCheckout || incoming.jalurCheckout) : incoming.jalurCheckout,
+            _manualCheckout: Boolean(existing._manualCheckout),
             status: existing._manualStatus ? (existing.status || incoming.status) : incoming.status,
             _manualStatus: Boolean(existing._manualStatus),
             statusReturFisik: existing.statusReturFisik || incoming.statusReturFisik,
@@ -1837,6 +2101,12 @@
 
     function processParsedRawRows(rows, fileName) {
       if (!rows || rows.length === 0) return;
+
+      const nonEmptyColCount = countNonEmptyCols(rows);
+      if (nonEmptyColCount >= 2 && nonEmptyColCount <= 5) {
+        const mapped = applyTagMappingSheet(rows, fileName);
+        if (mapped > 0) return;
+      }
 
       const manualOverride = document.getElementById('targetUploadSelect').value;
       let detectedPlatform = manualOverride !== 'AUTO' ? manualOverride : 'UNKNOWN';
@@ -1904,11 +2174,18 @@
         rawUploadStore[rawPlatKey] = { fileName, headers, rows: rawDataRows };
       }
 
+      const tagMeta = detectTagColumnMeta(headers, rawDataRows);
+
       if (detectedPlatform === 'Shopee') {
         const newShopee = parseShopeeRows(headers, rawDataRows);
         if (newShopee.length > 0) {
+          if (pendingReplaceOnBatch && !replacedPlatformsInCurrentBatch.has('Shopee')) {
+            shopeeOrders = [];
+            replacedPlatformsInCurrentBatch.add('Shopee');
+          }
           const { merged, addedCount, updatedCount } = mergeOrdersPreservingEdits(shopeeOrders, newShopee);
           shopeeOrders = merged;
+          uploadDiagnostics.Shopee = buildDiagnosticsFromOrders('Shopee', fileName, merged, tagMeta.label);
           saveStateToStorage();
           setActivePlatformTab('Shopee');
           const allDates = merged.map(o => extractISODate(o.waktuPesan)).filter(Boolean).sort();
@@ -1930,8 +2207,13 @@
       } else {
         const newTikTok = parseTikTokRows(headers, rawDataRows);
         if (newTikTok.length > 0) {
+          if (pendingReplaceOnBatch && !replacedPlatformsInCurrentBatch.has('TikTok')) {
+            tiktokOrders = [];
+            replacedPlatformsInCurrentBatch.add('TikTok');
+          }
           const { merged, addedCount, updatedCount } = mergeOrdersPreservingEdits(tiktokOrders, newTikTok);
           tiktokOrders = merged;
+          uploadDiagnostics.TikTok = buildDiagnosticsFromOrders('TikTok', fileName, merged, tagMeta.label);
           saveStateToStorage();
           setActivePlatformTab('TikTok');
           const allDates = merged.map(o => extractISODate(o.waktuPesan)).filter(Boolean).sort();
@@ -2025,64 +2307,94 @@
       return Math.round(base / Math.max(1, o.qty || 1));
     }
 
-    function detectTagColumnIndex(headers, rows) {
+    function detectTagColumnMeta(headers, rows) {
       const normalizeKey = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      const primaryAliases = ['keterangan', 'ket', 'kategori / channel', 'kategori', 'tipe', 'tipe pesanan', 'jenis', 'jenis pesanan', 'real / kol'];
+      const primaryAliases = [
+        'keterangan', 'ket', 'ket.', 'kategori / channel', 'kategori',
+        'kategori pesanan', 'tipe', 'tipe pesanan', 'tipe order',
+        'jenis', 'jenis pesanan', 'real / kol', 'kol / sales', 'sales / kol'
+      ];
       const secondaryAliases = ['seller note', 'note', 'catatan penjual', 'catatan'];
-      const forbiddenHeaders = ['order id', 'id pesanan', 'no. pesanan', 'order status', 'status pesanan', 'status', 'product name', 'nama produk'];
-      const exactTagRegex = /^(KOL|SALES|FO|FAKE ORDER|REAL|AFFILIATE|SAMPLE|ENDORSE)$/i;
-      const sampleLimit = Math.min(Array.isArray(rows) ? rows.length : 0, 80);
+      const forbiddenHeaders = [
+        'order id', 'id pesanan', 'no. pesanan', 'product name', 'nama produk',
+        'order channel', 'saluran pesanan', 'purchase channel', 'metode pembelian'
+      ];
+      const orderIdLikeRegex = /^\d{10,}$|^\d+(?:\.\d+)?e\+\d+$|^2[56]\d{4}[A-Z0-9]{6,}$/i;
+      const statusLikeRegex = /^(selesai|dibatalkan|batal|dikirim|completed|canceled|cancelled|unpaid|in transit|awaiting shipment|awaiting collection)$/i;
+      const rowList = Array.isArray(rows) ? rows : [];
+      const sampleLimit = Math.min(rowList.length, 500);
 
-      // 1. Check primary explicit tag headers if column actually has values
+      // 1. Check primary explicit tag headers
       if (Array.isArray(headers)) {
         for (const alias of primaryAliases) {
           const idx = headers.findIndex(h => normalizeKey(h) === alias);
           if (idx !== -1) {
-            let hasVal = false;
+            let matchCount = 0;
             for (let r = 0; r < sampleLimit; r++) {
-              if (rows[r] && rows[r][idx] !== undefined && String(rows[r][idx]).trim() !== '') {
-                hasVal = true;
-                break;
+              if (rowList[r] && extractOrderCategoryTag(rowList[r][idx]) !== '') {
+                matchCount++;
               }
             }
-            if (hasVal) return idx;
+            if (matchCount >= 1) {
+              return { index: idx, label: headers[idx] || `Kolom #${idx + 1}`, matchCount };
+            }
           }
         }
       }
 
-      // 2. Scan data cells across columns (excluding Order ID / Status / Product Name columns) to auto-detect blank-header KOL/SALES/FO columns
-      const scores = {};
+      // 2. Scan all columns (0..N) across up to 500 rows for explicit KOL/SALES/FO tags
+      const colStats = {};
       for (let r = 0; r < sampleLimit; r++) {
-        const row = rows[r];
+        const row = rowList[r];
         if (!Array.isArray(row)) continue;
-        const maxCols = Math.min(row.length, 20);
-        for (let c = 1; c < maxCols; c++) {
+        for (let c = 0; c < row.length; c++) {
           const hdrNorm = Array.isArray(headers) ? normalizeKey(headers[c]) : '';
           if (hdrNorm && forbiddenHeaders.includes(hdrNorm)) continue;
           const v = String(row[c] || '').trim();
-          if (!v || v.length > 25) continue;
-          if (exactTagRegex.test(v)) {
-            scores[c] = (scores[c] || 0) + 1;
-          }
+          if (!v) continue;
+          if (!colStats[c]) colStats[c] = { tagMatches: 0, orderIdLikes: 0, statusLikes: 0 };
+          if (orderIdLikeRegex.test(v)) colStats[c].orderIdLikes++;
+          if (statusLikeRegex.test(v)) colStats[c].statusLikes++;
+          if (extractOrderCategoryTag(v) !== '') colStats[c].tagMatches++;
         }
       }
       let bestIdx = -1, bestScore = 0;
-      for (const [cStr, sc] of Object.entries(scores)) {
-        if (sc > bestScore) {
-          bestScore = sc;
-          bestIdx = parseInt(cStr, 10);
+      for (const [cStr, st] of Object.entries(colStats)) {
+        if (st.tagMatches >= 1 && st.tagMatches >= st.orderIdLikes && st.tagMatches >= st.statusLikes) {
+          if (st.tagMatches > bestScore) {
+            bestScore = st.tagMatches;
+            bestIdx = parseInt(cStr, 10);
+          }
         }
       }
-      if (bestScore >= 1) return bestIdx;
+      if (bestIdx !== -1) {
+        const lbl = Array.isArray(headers) && headers[bestIdx] ? headers[bestIdx] : `Kolom #${bestIdx + 1} (Auto)`;
+        return { index: bestIdx, label: lbl, matchCount: bestScore };
+      }
 
-      // 3. Secondary note aliases fallback
+      // 3. Secondary note aliases ONLY if at least 1 row matches KOL/SALES/FO
       if (Array.isArray(headers)) {
         for (const alias of secondaryAliases) {
           const idx = headers.findIndex(h => normalizeKey(h) === alias);
-          if (idx !== -1) return idx;
+          if (idx !== -1) {
+            let matchCount = 0;
+            for (let r = 0; r < sampleLimit; r++) {
+              if (rowList[r] && extractOrderCategoryTag(rowList[r][idx]) !== '') {
+                matchCount++;
+              }
+            }
+            if (matchCount >= 1) {
+              return { index: idx, label: headers[idx] || alias, matchCount };
+            }
+          }
         }
       }
-      return -1;
+
+      return { index: -1, label: 'Auto (Creator / Sampel / Default Sales)', matchCount: 0 };
+    }
+
+    function detectTagColumnIndex(headers, rows) {
+      return detectTagColumnMeta(headers, rows).index;
     }
 
     function parseShopeeRows(headers, rows) {
@@ -2093,7 +2405,6 @@
       });
 
       const tagColIdx = detectTagColumnIndex(headers, rows);
-      const exactTagRegex = /^(KOL|SALES|FO|FAKE ORDER|REAL|AFFILIATE|SAMPLE|ENDORSE)$/i;
 
       const getVal = (row, keys, fallbackIdx = -1) => {
         if (!Array.isArray(keys)) keys = [keys];
@@ -2121,13 +2432,15 @@
         let status = getVal(row, ['Status Pesanan', 'Status', 'Order Status'], 2);
 
         let keterangan = tagColIdx >= 0 && row[tagColIdx] !== undefined ? String(row[tagColIdx] || '').trim() : '';
-        if (!keterangan) {
-          keterangan = getVal(row, ['Keterangan', 'Kategori / Channel', 'Kategori', 'Tipe', 'Tipe Pesanan', 'Channel', 'Note', 'Seller Note'], 3);
+        if (!extractOrderCategoryTag(keterangan)) {
+          const candidateKet = getVal(row, ['Keterangan', 'Kategori / Channel', 'Kategori', 'Tipe', 'Tipe Pesanan', 'Channel', 'Note', 'Seller Note'], 3);
+          if (extractOrderCategoryTag(candidateKet)) keterangan = candidateKet;
+          else if (!keterangan) keterangan = candidateKet;
         }
-        if (!exactTagRegex.test(keterangan)) {
-          for (const fallbackCol of [1, 2, 3]) {
-            const fv = String(row[fallbackCol] || '').trim();
-            if (exactTagRegex.test(fv)) {
+        if (!extractOrderCategoryTag(keterangan)) {
+          for (let fc = 0; fc < Math.min(row.length, 10); fc++) {
+            const fv = String(row[fc] || '').trim();
+            if (extractOrderCategoryTag(fv)) {
               keterangan = fv;
               break;
             }
@@ -2161,29 +2474,29 @@
         const hargaSatuanRaw = parseMoney(getVal(row, ['Harga Awal', 'Harga Satuan', 'Original Price', 'Unit Price'], -1));
         const refundAmount = parseMoney(getVal(row, ['Order Refund Amount', 'Jumlah Pengembalian Dana Pesanan', 'Pengembalian Dana', 'Total Pengembalian Dana'], -1));
 
-        let category = 'SALES (Real)';
-        const ketUpper = (keterangan || '').trim().toUpperCase();
-        if (/\bFO\b/i.test(keterangan) || ketUpper === 'FO' || ketUpper.includes('FAKE ORDER')) {
-          category = 'FO (Fake Order)';
-        } else if (/\b(KOL|AFFILIATE)\b/i.test(keterangan) || ketUpper.includes('SAMPLE') || ketUpper.includes('ENDORSE')) {
-          category = 'AFFILIATE / KOL';
-        } else if (/\bSALES\b/i.test(keterangan) || ketUpper.includes('REAL')) {
-          category = 'SALES (Real)';
-        } else if (totalBayar === 0 || namaProduk.toLowerCase().includes('sample') || namaProduk.toLowerCase().includes('sampel')) {
-          category = 'AFFILIATE / KOL';
-        }
-
-        // Jalur Checkout Shopee: strictly Dari Toko / Dari Video / Dari LIVE (tidak ditimpa oleh KOL/SALES/FO)
-        let jalurCheckout = 'Dari Toko';
-        if (ketUpper.includes('LIVE')) {
-          jalurCheckout = 'Dari LIVE';
-        } else if (ketUpper.includes('VIDEO')) {
-          jalurCheckout = 'Dari Video';
-        }
-
         let stdStatus = 'Selesai';
         if (status.toLowerCase().includes('batal') || status.toLowerCase().includes('cancel')) stdStatus = 'Batal';
         else if (status.toLowerCase().includes('kirim') || status.toLowerCase().includes('antar') || status.toLowerCase().includes('shipped')) stdStatus = 'Dikirim';
+
+        const explicitCat = extractOrderCategoryTag(keterangan);
+        let category = 'SALES (Real)';
+        if (explicitCat) {
+          category = explicitCat;
+        } else if (totalBayar === 0 || namaProduk.toLowerCase().includes('sample') || namaProduk.toLowerCase().includes('sampel')) {
+          if (stdStatus !== 'Batal' || namaProduk.toLowerCase().includes('sample') || namaProduk.toLowerCase().includes('sampel')) {
+            category = 'AFFILIATE / KOL';
+          }
+        }
+
+        // Jalur Checkout Shopee: strictly Dari Toko / Dari Video / Dari LIVE
+        const channelHint = getVal(row, ['Jalur Checkout', 'Order Channel', 'Saluran Pesanan', 'Sumber Pesanan', 'Tipe Konten'], -1) || keterangan;
+        const chanUpper = (channelHint || '').trim().toUpperCase();
+        let jalurCheckout = 'Dari Toko';
+        if (chanUpper.includes('LIVE')) {
+          jalurCheckout = 'Dari LIVE';
+        } else if (chanUpper.includes('VIDEO') || chanUpper.includes('VIDIO')) {
+          jalurCheckout = 'Dari Video';
+        }
 
         result.push({
           platform: 'Shopee',
@@ -2227,8 +2540,15 @@
         const t = String(v || '').trim().toLowerCase();
         return Boolean(t && !['-', '--', '0', 'n/a', 'na', 'none', 'null'].includes(t));
       };
-      const exactTagRegex = /^(KOL|SALES|FO|FAKE ORDER|REAL|AFFILIATE|SAMPLE|ENDORSE)$/i;
       const tagColIdx = detectTagColumnIndex(headers, rows);
+      const skipTagScanHeaders = new Set([
+        'order id', 'id pesanan', 'no. pesanan', 'product name', 'nama produk',
+        'variation', 'variasi', 'nama variasi', 'buyer username', 'username pembeli',
+        'recipient', 'nama penerima', 'detail address', 'kota', 'regency and city',
+        'province', 'provinsi', 'shipping provider name', 'kurir', 'tracking id', 'no. resi'
+      ]);
+      const channelCellRegex = /^(short video|video pendek|video|dari video|dari vidio|video affiliate|live|live stream|siaran langsung|dari live|live affiliate|product cards?|kartu produk|shop tab|tab toko|halaman toko|showcase|etalase|dari toko|mall)$/i;
+      const appNoiseRegex = /^(aplikasi tiktok|tiktok shop|tokopedia|ios|android|web)$/i;
 
       const colMap = {};
       if (Array.isArray(headers)) {
@@ -2301,13 +2621,16 @@
         if (orderId.length < 6) return;
 
         let col1Val = tagColIdx >= 0 && row[tagColIdx] !== undefined ? String(row[tagColIdx] || '').trim() : '';
-        if (!col1Val) {
-          col1Val = getVal(row, ['Keterangan', 'Ket', 'Kategori / Channel', 'Kategori', 'Tipe', 'Tipe Pesanan', 'Jenis', 'Jenis Pesanan', 'Real / KOL', 'Seller Note', 'Note', 'Catatan Penjual', 'Catatan'], isLegacyHeaderless ? 1 : -1, false);
+        if (!extractOrderCategoryTag(col1Val)) {
+          const namedTag = getVal(row, ['Keterangan', 'Ket', 'Ket.', 'Kategori / Channel', 'Kategori', 'Tipe', 'Tipe Pesanan', 'Jenis', 'Jenis Pesanan', 'Real / KOL', 'Seller Note', 'Note', 'Catatan Penjual', 'Catatan'], isLegacyHeaderless ? 1 : -1, false);
+          if (extractOrderCategoryTag(namedTag)) col1Val = namedTag;
         }
-        if (!exactTagRegex.test(col1Val)) {
-          for (const fallbackCol of [1, 2, 3]) {
-            const fv = String(row[fallbackCol] || '').trim();
-            if (exactTagRegex.test(fv)) {
+        if (!extractOrderCategoryTag(col1Val)) {
+          for (let c = 0; c < row.length; c++) {
+            const hdrNorm = Array.isArray(headers) ? normalizeKey(headers[c]) : '';
+            if (hdrNorm && skipTagScanHeaders.has(hdrNorm)) continue;
+            const fv = String(row[c] || '').trim();
+            if (extractOrderCategoryTag(fv)) {
               col1Val = fv;
               break;
             }
@@ -2336,11 +2659,24 @@
         const provinsi = getVal(row, ['Province', 'Provinsi'], isLegacyHeaderless ? 50 : -1);
         const kota = getVal(row, ['Regency and City', 'City', 'Kota/Kabupaten', 'Kota / Kabupaten', 'Kota'], isLegacyHeaderless ? 51 : -1);
         const metodeBayar = getVal(row, ['Payment Method', 'Metode Pembayaran'], isLegacyHeaderless ? 56 : -1);
-        const orderChannel = getVal(row, ['Order Channel', 'Saluran Pesanan', 'Purchase Channel'], isLegacyHeaderless ? 64 : -1);
+        let orderChannel = getVal(row, [
+          'Order Channel', 'Saluran Pesanan', 'Kanal Pesanan', 'Channel Pesanan',
+          'Sumber Pesanan', 'Jalur Pesanan', 'Jalur Checkout',
+          'Content Type', 'Tipe Konten', 'Jenis Konten',
+          'Traffic Source', 'Sumber Trafik'
+        ], isLegacyHeaderless ? 64 : -1);
+        if (!isRealText(orderChannel) || appNoiseRegex.test(orderChannel.trim())) {
+          for (let c = 0; c < row.length; c++) {
+            const cellStr = String(row[c] || '').trim();
+            if (channelCellRegex.test(cellStr)) {
+              orderChannel = cellStr;
+              break;
+            }
+          }
+        }
         const biayaLayananRaw = extractServiceFees(headers, row);
         const refundAmount = parseMoney(getVal(row, ['Order Refund Amount', 'Jumlah Pengembalian Dana Pesanan', 'Pengembalian Dana', 'Total Pengembalian Dana'], -1));
         const creatorHandle = getVal(row, ['Creator Handle', 'Creator Username', 'Nama Kreator', 'Nama Pengguna Kreator', 'Affiliate Username'], isLegacyHeaderless ? 65 : -1);
-        const purchaseChannel = getVal(row, ['Purchase Channel', 'Metode Pembelian'], isLegacyHeaderless ? 59 : -1);
 
         let hargaKotor = subtotalBeforeDisc > 0 ? subtotalBeforeDisc : (unitPrice * qty);
         let totalBayar = orderAmount > 0 ? orderAmount : (subtotalAfterDisc > 0 ? subtotalAfterDisc : Math.max(0, hargaKotor - platformDisc - sellerDisc));
@@ -2352,38 +2688,7 @@
         const hasCreator = isRealText(creatorHandle);
         const prodLow = (namaProduk || '').toLowerCase();
         const isSampleProd = prodLow.includes('sample') || prodLow.includes('sampel');
-        const ocLow = (orderChannel || '').trim().toLowerCase();
-        const pcLow = (purchaseChannel || '').trim().toLowerCase();
-        const chanLow = ocLow || pcLow;
-        const c1Upper = (col1Val || '').trim().toUpperCase();
-
-        // TIPE / KATEGORI: strictly faithful to raw KOL / SALES / FO tag
-        let category = 'SALES (Real)';
-        if (/\b(KOL|AFFILIATE)\b/i.test(col1Val) || c1Upper.includes('SAMPLE') || c1Upper.includes('ENDORSE')) {
-          category = 'AFFILIATE / KOL';
-        } else if (/\bFO\b/i.test(col1Val) || c1Upper === 'FO' || c1Upper.includes('FAKE ORDER')) {
-          category = 'FO (Fake Order)';
-        } else if (/\bSALES\b/i.test(col1Val) || c1Upper.includes('REAL')) {
-          category = 'SALES (Real)';
-        } else if (hasCreator || isSampleProd) {
-          category = 'AFFILIATE / KOL';
-        }
-
-        // JALUR CHECKOUT: strictly from checkout channel (Dari Video / Dari LIVE / Dari Toko / Video Affiliate)
-        let jalurCheckout = 'Dari Toko';
-        if (chanLow.includes('video')) {
-          jalurCheckout = hasCreator ? `Video Affiliate (@${creatorHandle.replace(/^@/, '')})` : 'Dari Video';
-        } else if (chanLow.includes('live')) {
-          jalurCheckout = hasCreator ? `LIVE Affiliate (@${creatorHandle.replace(/^@/, '')})` : 'Dari LIVE';
-        } else if (chanLow.includes('card') || chanLow.includes('product') || chanLow.includes('produk') || chanLow.includes('etalase') || chanLow.includes('shop')) {
-          jalurCheckout = 'Dari Toko';
-        } else if (hasCreator) {
-          jalurCheckout = `Video Affiliate (@${creatorHandle.replace(/^@/, '')})`;
-        } else if (isRealText(orderChannel)) {
-          jalurCheckout = orderChannel;
-        } else if (isRealText(purchaseChannel)) {
-          jalurCheckout = purchaseChannel;
-        }
+        const chanLow = (orderChannel || '').trim().toLowerCase();
 
         let stdStatus = 'Selesai';
         const stLow = rawStatus.toLowerCase();
@@ -2397,6 +2702,34 @@
           stdStatus = 'Dikirim';
         } else if (stLow.includes('selesai') || stLow.includes('completed') || stLow.includes('delivered')) {
           stdStatus = 'Selesai';
+        }
+
+        // TIPE / KATEGORI: strictly faithful to raw KOL / SALES / FO tag
+        const explicitCat = extractOrderCategoryTag(col1Val);
+        let category = 'SALES (Real)';
+        if (explicitCat) {
+          category = explicitCat;
+        } else if (hasCreator || isSampleProd || (totalBayar === 0 && hargaKotor === 0 && stdStatus !== 'Batal')) {
+          category = 'AFFILIATE / KOL';
+        }
+
+        // JALUR CHECKOUT: strictly from checkout channel (Dari Video / Video Affiliate / Dari LIVE / Dari Toko)
+        const cleanCreator = hasCreator ? creatorHandle.trim().replace(/^@/, '') : '';
+        let jalurCheckout = 'Dari Toko';
+        if (chanLow.includes('video') || chanLow.includes('vidio')) {
+          if (hasCreator) {
+            jalurCheckout = `Video Affiliate (@${cleanCreator})`;
+          } else if (chanLow.includes('affiliate')) {
+            jalurCheckout = 'Video Affiliate';
+          } else {
+            jalurCheckout = 'Dari Video';
+          }
+        } else if (chanLow.includes('live') || chanLow.includes('siaran')) {
+          jalurCheckout = hasCreator ? `LIVE Affiliate (@${cleanCreator})` : 'Dari LIVE';
+        } else if (/card|product|produk|etalase|shop|toko|showcase|mall|search|pencarian/.test(chanLow)) {
+          jalurCheckout = 'Dari Toko';
+        } else if (hasCreator) {
+          jalurCheckout = `Video Affiliate (@${cleanCreator})`;
         }
 
         result.push({
@@ -2740,6 +3073,37 @@
       const inpTikTok = document.getElementById('inputTikTokFee');
       if (inpTikTok && document.activeElement !== inpTikTok) inpTikTok.value = tiktokFeePct;
 
+      // 📥 Update Banner Rincian Data Masuk (KOL/Sales/FO + Jalur Checkout)
+      let incDariVideo = 0, incVideoAff = 0, incLive = 0, incToko = 0;
+      currentData.forEach(o => {
+        if (matchesCheckoutFilter(o, 'LIVE_ALL')) incLive++;
+        else if (matchesCheckoutFilter(o, 'VIDEO_AFFILIATE')) incVideoAff++;
+        else if (matchesCheckoutFilter(o, 'DARI_VIDEO')) incDariVideo++;
+        else incToko++;
+      });
+      setTxt('incCountKOL', kolCount.toLocaleString('id-ID'));
+      setTxt('incCountSales', salesCount.toLocaleString('id-ID'));
+      setTxt('incCountFO', foCount.toLocaleString('id-ID'));
+      setTxt('incCountDariVideo', incDariVideo.toLocaleString('id-ID'));
+      setTxt('incCountVideoAff', incVideoAff.toLocaleString('id-ID'));
+      setTxt('incCountLive', incLive.toLocaleString('id-ID'));
+      setTxt('incCountToko', incToko.toLocaleString('id-ID'));
+
+      let incSourceText = `Belum ada data di tab ${activePlatformTab} — upload file .xlsx / .csv di atas.`;
+      if (currentData.length > 0) {
+        if (activePlatformTab === 'Gabungan') {
+          const sInfo = uploadDiagnostics.Shopee ? `Shopee: ${uploadDiagnostics.Shopee.fileName}` : `Shopee: ${shopeeOrders.length} order`;
+          const tInfo = uploadDiagnostics.TikTok ? `TikTok: ${uploadDiagnostics.TikTok.fileName} (${uploadDiagnostics.TikTok.tagColLabel})` : `TikTok: ${tiktokOrders.length} order`;
+          incSourceText = `${sInfo} • ${tInfo} • Total: ${currentData.length} pesanan`;
+        } else {
+          const d = uploadDiagnostics[activePlatformTab];
+          incSourceText = d
+            ? `Sumber: ${d.fileName} • Kolom KOL/Sales: ${d.tagColLabel} • Total: ${currentData.length} pesanan`
+            : `Data tersimpan di browser (${currentData.length} pesanan) • Klik Baca Ulang File atau upload ulang dengan mode Ganti Bersih Data Lama jika perlu.`;
+        }
+      }
+      setTxt('incSourceLabel', incSourceText);
+
       renderMonthlyBreakdown(currentData);
       renderProductBreakdown(currentData);
       renderExecutiveReports();
@@ -2754,10 +3118,47 @@
       }
     }
 
+    function matchesCheckoutFilter(o, checkoutFilter) {
+      if (!checkoutFilter || checkoutFilter === 'ALL') return true;
+      const jc = String((o && o.jalurCheckout) || '').toLowerCase();
+      const isLive = jc.includes('live');
+      const isAff = jc.includes('affiliate') || jc.includes('creator') || jc.includes('@');
+      const isVideo = jc.includes('video') || jc.includes('vidio');
+      if (checkoutFilter === 'DARI_VIDEO') return isVideo && !isAff && !isLive;
+      if (checkoutFilter === 'VIDEO_AFFILIATE') return isAff && !isLive;
+      if (checkoutFilter === 'VIDEO_ALL') return isVideo || (isAff && !isLive);
+      if (checkoutFilter === 'LIVE_ALL') return isLive;
+      if (checkoutFilter === 'DARI_TOKO') return !isVideo && !isAff && !isLive;
+      return true;
+    }
+
+    function filterByQuickCheckout(mode) {
+      const catSelect = document.getElementById('filterCategory');
+      const coSelect = document.getElementById('filterCheckout');
+      if (catSelect) catSelect.value = 'ALL';
+      if (coSelect) coSelect.value = mode || 'ALL';
+      switchView('orders');
+      applyFilters();
+      const labelMap = {
+        ALL: 'Semua Jalur Checkout',
+        DARI_VIDEO: 'Dari Video (Toko)',
+        VIDEO_AFFILIATE: 'Video Affiliate',
+        VIDEO_ALL: 'Semua Video',
+        LIVE_ALL: 'Dari LIVE',
+        DARI_TOKO: 'Dari Toko'
+      };
+      showToast('Menampilkan jalur: ' + (labelMap[mode] || mode));
+      scrollToTableSection();
+    }
+
     function filterByQuickCat(cat) {
       const catSelect = document.getElementById('filterCategory');
+      const coSelect = document.getElementById('filterCheckout');
       if (catSelect) {
         catSelect.value = cat;
+      }
+      if (cat === 'ALL' && coSelect) {
+        coSelect.value = 'ALL';
       }
       switchView('orders');
       applyFilters();
@@ -3522,6 +3923,8 @@
     function applyFilters() {
       const search = document.getElementById('searchInput').value.toLowerCase().trim();
       const catFilter = document.getElementById('filterCategory').value;
+      const checkoutFilterEl = document.getElementById('filterCheckout');
+      const checkoutFilter = checkoutFilterEl ? checkoutFilterEl.value : 'ALL';
       const statusFilter = document.getElementById('filterStatus').value;
       const dateMode = document.getElementById('filterDateMode').value;
       const startDate = document.getElementById('filterStartDate') ? document.getElementById('filterStartDate').value : '';
@@ -3553,6 +3956,7 @@
         idxInPlatform: (activePlatformTab === 'Gabungan' && o.platform === 'TikTok') ? (idxInActive - shopeeOrders.length) : idxInActive
       })).filter(o => {
         if (catFilter !== 'ALL' && o.kategori !== catFilter) return false;
+        if (!matchesCheckoutFilter(o, checkoutFilter)) return false;
         if (statusFilter !== 'ALL' && o.status !== statusFilter) return false;
         if (dateMode === 'BATAL_ONLY' && o.status !== 'Batal') return false;
 
@@ -3595,7 +3999,18 @@
         dataset[idx]._manualKategori = true;
         saveStateToStorage();
         refreshUI();
-        showToast(`Kategori diubah ke ${newCategory}`);
+        showToast(`Kategori diubah ke ${formatCategoryShort(newCategory)}`);
+      }
+    }
+
+    function updateRowCheckout(platform, idx, newCheckout) {
+      const dataset = platform === 'Shopee' ? shopeeOrders : tiktokOrders;
+      if (dataset[idx]) {
+        dataset[idx].jalurCheckout = newCheckout;
+        dataset[idx]._manualCheckout = true;
+        saveStateToStorage();
+        refreshUI();
+        showToast(`Jalur checkout diubah ke ${newCheckout}`);
       }
     }
 
@@ -3766,20 +4181,31 @@
           </select>
         `;
 
-        // Badge Jalur Checkout (Distinction between Video Affiliate and Toko Resmi per kebutuhan tim FTL)
-        const jc = (o.jalurCheckout || '').toLowerCase();
-        let checkoutBadge = '';
-        if (jc.includes('live') && (jc.includes('affiliate') || jc.includes('@'))) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200 text-[10px] whitespace-nowrap">🔴 LIVE Affiliate</span>`;
-        } else if (jc.includes('affiliate') || jc.includes('creator') || jc.includes('@')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 text-[10px] whitespace-nowrap">🎬 Video Affiliate</span>`;
-        } else if (jc.includes('video')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200 text-[10px] whitespace-nowrap">🎬 Dari Video</span>`;
-        } else if (jc.includes('live')) {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 text-[10px] whitespace-nowrap">🔴 Dari LIVE</span>`;
-        } else {
-          checkoutBadge = `<span class="inline-flex items-center gap-1 font-bold text-[#35433a] bg-[#abcbb2]/30 px-2 py-0.5 rounded-lg border border-[#abcbb2] text-[10px] whitespace-nowrap font-brand">🏪 Dari Toko</span>`;
-        }
+        // Select Jalur Checkout (Dari Video / Video Affiliate / Dari LIVE / Dari Toko)
+        const rawJc = String(o.jalurCheckout || 'Dari Toko');
+        const jc = rawJc.toLowerCase();
+        const isLiveJc = jc.includes('live');
+        const isAffJc = jc.includes('affiliate') || jc.includes('creator') || jc.includes('@');
+        const isVideoJc = jc.includes('video') || jc.includes('vidio');
+        const escAttr = (s) => String(s || '').replace(/"/g, '&quot;');
+        const affVal = (isAffJc && !isLiveJc && jc.includes('@')) ? rawJc : 'Video Affiliate';
+        const affLbl = (isAffJc && !isLiveJc && jc.includes('@')) ? `🎥 ${rawJc}` : '🎥 Video Affiliate';
+        const liveVal = (isLiveJc && isAffJc) ? rawJc : 'Dari LIVE';
+        const liveLbl = (isLiveJc && isAffJc) ? `🔴 ${rawJc}` : '🔴 Dari LIVE';
+        const checkoutCls = isLiveJc
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : (isAffJc ? 'bg-purple-50 text-purple-700 border-purple-200'
+            : (isVideoJc ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+              : 'bg-[#abcbb2]/30 text-[#35433a] border-[#abcbb2] font-brand'));
+        const checkoutBadge = `
+          <select onchange="updateRowCheckout('${o.platform}', ${o.idxInPlatform}, this.value)"
+                  class="text-[10px] font-bold py-1 px-1.5 rounded-lg border focus:outline-none max-w-[170px] cursor-pointer ${checkoutCls}">
+            <option value="Dari Video" ${isVideoJc && !isAffJc && !isLiveJc ? 'selected' : ''}>🎬 Dari Video</option>
+            <option value="${escAttr(affVal)}" ${isAffJc && !isLiveJc ? 'selected' : ''}>${affLbl}</option>
+            <option value="${escAttr(liveVal)}" ${isLiveJc ? 'selected' : ''}>${liveLbl}</option>
+            <option value="Dari Toko" ${!isVideoJc && !isAffJc && !isLiveJc ? 'selected' : ''}>🏪 Dari Toko</option>
+          </select>
+        `;
 
         const statusSelect = `
           <select onchange="updateRowStatus('${o.platform}', ${o.idxInPlatform}, this.value)"
@@ -3863,6 +4289,8 @@
     function getExportDataset() {
       const search = document.getElementById('searchInput').value.toLowerCase().trim();
       const catFilter = document.getElementById('filterCategory').value;
+      const checkoutFilterEl = document.getElementById('filterCheckout');
+      const checkoutFilter = checkoutFilterEl ? checkoutFilterEl.value : 'ALL';
       const statusFilter = document.getElementById('filterStatus').value;
       const dateMode = document.getElementById('filterDateMode').value;
       const startDate = document.getElementById('filterStartDate') ? document.getElementById('filterStartDate').value : '';
@@ -3872,6 +4300,7 @@
 
       return currentData.filter(o => {
         if (catFilter !== 'ALL' && o.kategori !== catFilter) return false;
+        if (!matchesCheckoutFilter(o, checkoutFilter)) return false;
         if (statusFilter !== 'ALL' && o.status !== statusFilter) return false;
         if (dateMode === 'BATAL_ONLY' && o.status !== 'Batal') return false;
 
@@ -4107,7 +4536,7 @@
         const rowCancelledPcs = o.status === 'Batal' ? (o.qty || 1) : 0;
 
         aoa.push([
-          idx + 1, o.platform, o.kategori, o.jalurCheckout || o.kategori || '-', o.status,
+          idx + 1, o.platform, formatCategoryShort(o.kategori), o.jalurCheckout || 'Dari Toko', o.status,
           o.orderId, o.waktuPesan, o.waktuBatal || '', o.produk, o.variasi || '-', o.qty,
           Math.round(rowUnitPrice), Math.round(rowDiskonToko), Math.round(rowDiskonPlatform),
           Math.round(rowFee), Math.round(rowCustomerPaid), Math.round(rowCancelledAmt), rowCancelledPcs,
@@ -4196,8 +4625,8 @@
         return [
           idx + 1,
           cleanCell(o.platform),
-          cleanCell(o.kategori),
-          cleanCell(o.jalurCheckout || o.kategori),
+          cleanCell(formatCategoryShort(o.kategori)),
+          cleanCell(o.jalurCheckout || 'Dari Toko'),
           cleanCell(o.status),
           cleanCell(o.orderId),
           cleanCell(o.waktuPesan),
@@ -4253,9 +4682,9 @@
 
     function resetActiveTabData() {
       if (confirm(`Yakin ingin mengosongkan data di tab ${activePlatformTab}?`)) {
-        if (activePlatformTab === 'Shopee') { rawUploadStore.Shopee = null; }
-        else if (activePlatformTab === 'TikTok') { rawUploadStore.TikTok = null; }
-        else { rawUploadStore = { Shopee: null, TikTok: null }; localStorage.removeItem('ftl_raw_uploads'); }
+        if (activePlatformTab === 'Shopee') { rawUploadStore.Shopee = null; uploadDiagnostics.Shopee = null; }
+        else if (activePlatformTab === 'TikTok') { rawUploadStore.TikTok = null; uploadDiagnostics.TikTok = null; }
+        else { rawUploadStore = { Shopee: null, TikTok: null }; uploadDiagnostics = { Shopee: null, TikTok: null }; localStorage.removeItem('ftl_raw_uploads'); localStorage.removeItem('ftl_upload_diagnostics'); }
         if (activePlatformTab === 'Shopee') {
           shopeeOrders = [];
           localStorage.removeItem('ftl_shopee_orders');
@@ -4387,8 +4816,8 @@
           return [
             String(idx + 1),
             o.platform,
-            o.kategori,
-            o.jalurCheckout || o.kategori || '-',
+            formatCategoryShort(o.kategori),
+            o.jalurCheckout || 'Dari Toko',
             o.status,
             o.orderId,
             o.waktuPesan,
@@ -4590,7 +5019,84 @@
       showToast('Data demo berhasil dimuat ke Tab Shopee dan Tab TikTok!');
     }
 
-    // Inisialisasi awal UI dengan data yang tersimpan di LocalStorage
+    function normalizeExistingOrders(orders) {
+      return (orders || []).map(o => ({
+        ...o,
+        jalurCheckout: normalizeJalurCheckoutLabel(o.jalurCheckout)
+      }));
+    }
+
+    function runStartupStorageMigration() {
+      shopeeOrders = normalizeExistingOrders(shopeeOrders);
+      tiktokOrders = normalizeExistingOrders(tiktokOrders);
+      let savedVer = null;
+      try { savedVer = localStorage.getItem('ftl_parser_version'); } catch (e) {}
+
+      if (savedVer !== PARSER_SCHEMA_VERSION) {
+        if (rawUploadStore.Shopee && Array.isArray(rawUploadStore.Shopee.rows) && rawUploadStore.Shopee.rows.length > 0) {
+          const sHeaders = rawUploadStore.Shopee.headers || [];
+          const reparsedS = parseShopeeRows(sHeaders, rawUploadStore.Shopee.rows);
+          if (reparsedS.length > 0) {
+            shopeeOrders = mergeOrdersPreservingEdits(shopeeOrders, reparsedS).merged;
+            uploadDiagnostics.Shopee = buildDiagnosticsFromOrders('Shopee', rawUploadStore.Shopee.fileName || 'Data Tersimpan', shopeeOrders, detectTagColumnMeta(sHeaders, rawUploadStore.Shopee.rows).label);
+          }
+        }
+        if (rawUploadStore.TikTok && Array.isArray(rawUploadStore.TikTok.rows) && rawUploadStore.TikTok.rows.length > 0) {
+          const tHeaders = rawUploadStore.TikTok.headers || [];
+          const reparsedT = parseTikTokRows(tHeaders, rawUploadStore.TikTok.rows);
+          if (reparsedT.length > 0) {
+            tiktokOrders = mergeOrdersPreservingEdits(tiktokOrders, reparsedT).merged;
+            uploadDiagnostics.TikTok = buildDiagnosticsFromOrders('TikTok', rawUploadStore.TikTok.fileName || 'Data Tersimpan', tiktokOrders, detectTagColumnMeta(tHeaders, rawUploadStore.TikTok.rows).label);
+          }
+        }
+        saveStateToStorage();
+      } else {
+        if (!uploadDiagnostics.Shopee && shopeeOrders.length > 0) {
+          const sName = (rawUploadStore.Shopee && rawUploadStore.Shopee.fileName) || 'Data Tersimpan';
+          uploadDiagnostics.Shopee = buildDiagnosticsFromOrders('Shopee', sName, shopeeOrders, 'Tersimpan');
+        }
+        if (!uploadDiagnostics.TikTok && tiktokOrders.length > 0) {
+          const tName = (rawUploadStore.TikTok && rawUploadStore.TikTok.fileName) || 'Data Tersimpan';
+          uploadDiagnostics.TikTok = buildDiagnosticsFromOrders('TikTok', tName, tiktokOrders, 'Tersimpan');
+        }
+      }
+    }
+
+    function reparseStoredRawData() {
+      let reparsedAny = false;
+      const targets = activePlatformTab === 'Gabungan' ? ['Shopee', 'TikTok'] : [activePlatformTab];
+      targets.forEach(plat => {
+        const rawEntry = rawUploadStore[plat];
+        if (!rawEntry || !Array.isArray(rawEntry.rows) || rawEntry.rows.length === 0) return;
+        const hdrs = rawEntry.headers || [];
+        const tagLbl = detectTagColumnMeta(hdrs, rawEntry.rows).label;
+        if (plat === 'Shopee') {
+          const fresh = parseShopeeRows(hdrs, rawEntry.rows);
+          if (fresh.length > 0) {
+            shopeeOrders = mergeOrdersPreservingEdits(shopeeOrders, fresh).merged;
+            uploadDiagnostics.Shopee = buildDiagnosticsFromOrders('Shopee', rawEntry.fileName || 'Data Tersimpan', shopeeOrders, tagLbl);
+            reparsedAny = true;
+          }
+        } else {
+          const fresh = parseTikTokRows(hdrs, rawEntry.rows);
+          if (fresh.length > 0) {
+            tiktokOrders = mergeOrdersPreservingEdits(tiktokOrders, fresh).merged;
+            uploadDiagnostics.TikTok = buildDiagnosticsFromOrders('TikTok', rawEntry.fileName || 'Data Tersimpan', tiktokOrders, tagLbl);
+            reparsedAny = true;
+          }
+        }
+      });
+      if (reparsedAny) {
+        saveStateToStorage();
+        refreshUI();
+        showToast('Data mentah berhasil dibaca ulang sesuai aturan parser terbaru!');
+      } else {
+        showToast('Belum ada file mentah tersimpan di tab ini. Pilih mode "Ganti Bersih Data Lama" lalu upload ulang file.', false);
+      }
+    }
+
+    // Jalankan migrasi skema & inisialisasi awal UI
+    runStartupStorageMigration();
     setActivePlatformTab(activePlatformTab);
     switchView(currentActiveView);
 
