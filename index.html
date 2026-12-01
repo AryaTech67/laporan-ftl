@@ -1307,7 +1307,7 @@
               </div>
               <button onclick="exportToExcel()" class="px-3 py-1.5 bg-[#738a7a] hover:bg-[#5e7264] text-white rounded-xl text-xs font-bold font-brand transition shadow-xs flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                <span>Download Excel Multi-Sheet (Rekap + Data Asli)</span>
+                <span>Download Excel (1 Sheet Rekap + Data Asli)</span>
               </button>
               <button onclick="downloadDirectPDF()" class="px-3 py-1.5 bg-white hover:bg-[#e9f1ec] text-[#35433a] border border-[#d2ded6] rounded-xl text-xs font-bold font-brand transition shadow-2xs flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="file-down" class="w-3.5 h-3.5 text-rose-600"></i>
@@ -1316,55 +1316,81 @@
             </div>
           </div>
 
-          <!-- SHARED EXECUTIVE SUMMARY HEADER CARD -->
+          <!-- SHARED EXECUTIVE SUMMARY HEADER CARD (SESUAI SKETSA RINGKASAN) -->
           <div class="bg-white rounded-2xl border border-[#d2ded6] p-4 sm:p-5 shadow-xs space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#d2ded6] pb-3">
               <div>
-                <div class="text-[10px] font-bold uppercase tracking-widest text-[#738a7a]">FOR THE LITTLE INDONESIA</div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-[#738a7a]">FOR THE LITTLE INDONESIA • RINGKASAN</div>
                 <h2 id="repExecTitle" class="text-sm sm:text-base font-extrabold text-[#35433a] tracking-tight uppercase mt-0.5">LAPORAN PENJUALAN MINGGUAN (REKAP PER HARI)</h2>
               </div>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-700 bg-[#f4f7f5] px-3 py-1.5 rounded-xl border border-[#d2ded6]">
                 <div><span class="font-semibold text-slate-500">Platform:</span> <span id="repExecPlatform" class="font-bold text-[#35433a]">Shopee</span></div>
                 <div><span class="font-semibold text-slate-500">Periode Transaksi:</span> <span id="repExecPeriode" class="font-bold text-[#35433a]">-</span></div>
-                <div><span class="font-semibold text-slate-500">Tanggal Cetak:</span> <span id="repExecPrintDate" class="font-bold text-[#35433a]">-</span></div>
+                <div><span class="font-semibold text-slate-500">Tanggal Unduh:</span> <span id="repExecPrintDate" class="font-bold text-[#35433a]">-</span></div>
               </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
-              <div class="p-2.5 rounded-xl bg-[#f4f7f5] border border-[#d2ded6]">
-                <span class="text-[10px] font-semibold text-slate-500 block">Total Pesanan</span>
-                <span id="repExecTotalOrders" class="font-extrabold text-[#35433a] tabular-nums">0 Pesanan (0 Pcs)</span>
-              </div>
-              <div class="p-2.5 rounded-xl bg-[#f4f7f5] border border-[#d2ded6]">
-                <span class="text-[10px] font-semibold text-slate-500 block">Pesanan Selesai</span>
-                <span id="repExecSuksesOrders" class="font-extrabold text-[#35433a] tabular-nums">0 Order (0 Pcs)</span>
-              </div>
-              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                <span class="text-[10px] font-semibold text-emerald-800 block">Kas Masuk Riil (Net)</span>
-                <span id="repExecNetCash" class="font-extrabold text-emerald-700 tabular-nums">Rp 0</span>
-              </div>
-              <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200">
-                <span class="text-[10px] font-semibold text-orange-800 block">Diskon Seller (FTL)</span>
-                <span id="repExecDiskonSeller" class="font-extrabold text-orange-700 tabular-nums">Rp 0</span>
-              </div>
+
+            <!-- Baris 2: Rincian Total Pesanan, Sales, KOL, FO, Batal (Transaksi & Pcs) -->
+            <div class="overflow-x-auto rounded-xl border border-[#d2ded6]">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-[#f4f7f5] text-[#35433a] font-bold uppercase text-[10px] tracking-wider border-b border-[#d2ded6]">
+                  <tr>
+                    <th class="px-3 py-2 border-r border-[#d2ded6]">Rincian Pesanan</th>
+                    <th class="px-3 py-2 text-center border-r border-[#d2ded6]">Jumlah Transaksi</th>
+                    <th class="px-3 py-2 text-center">Total Pcs</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="bg-slate-50/60 font-bold">
+                    <td class="px-3 py-1.5 text-[#35433a] border-r border-slate-200">Total Pesanan</td>
+                    <td id="repExecTotalOrders" class="px-3 py-1.5 text-center text-[#35433a] border-r border-slate-200 tabular-nums">0</td>
+                    <td id="repExecTotalPcs" class="px-3 py-1.5 text-center text-[#35433a] tabular-nums">0</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-1.5 font-semibold text-[#35433a] border-r border-slate-100">🛒 Sales</td>
+                    <td id="repExecSalesOrders" class="px-3 py-1.5 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">0</td>
+                    <td id="repExecSalesPcs" class="px-3 py-1.5 text-center font-semibold text-slate-800 tabular-nums">0</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-1.5 font-semibold text-purple-800 border-r border-slate-100">🏷️ KOL</td>
+                    <td id="repExecKolOrders" class="px-3 py-1.5 text-center font-semibold text-purple-800 border-r border-slate-100 tabular-nums">0</td>
+                    <td id="repExecKolPcs" class="px-3 py-1.5 text-center font-semibold text-purple-800 tabular-nums">0</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-1.5 font-semibold text-amber-800 border-r border-slate-100">📦 FO</td>
+                    <td id="repExecFoOrders" class="px-3 py-1.5 text-center font-semibold text-amber-800 border-r border-slate-100 tabular-nums">0</td>
+                    <td id="repExecFoPcs" class="px-3 py-1.5 text-center font-semibold text-amber-800 tabular-nums">0</td>
+                  </tr>
+                  <tr class="bg-rose-50/40">
+                    <td class="px-3 py-1.5 font-semibold text-rose-700 border-r border-slate-100">❌ Batal</td>
+                    <td id="repExecBatalOrders" class="px-3 py-1.5 text-center font-semibold text-rose-700 border-r border-slate-100 tabular-nums">0</td>
+                    <td id="repExecBatalPcs" class="px-3 py-1.5 text-center font-semibold text-rose-700 tabular-nums">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Baris 3: 5 Kolom Finansial Horizontal Sesuai Urutan Sketsa -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
               <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200">
-                <span class="text-[10px] font-semibold text-purple-800 block">Diskon Platform</span>
+                <span class="text-[10px] font-semibold text-purple-800 block">1. Diskon Platform</span>
                 <span id="repExecDiskonPlatform" class="font-extrabold text-purple-700 tabular-nums">Rp 0</span>
               </div>
+              <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200">
+                <span class="text-[10px] font-semibold text-orange-800 block">2. Diskon Seller (FTL)</span>
+                <span id="repExecDiskonSeller" class="font-extrabold text-orange-700 tabular-nums">Rp 0</span>
+              </div>
               <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">
-                <span class="text-[10px] font-semibold text-rose-800 block">Potongan Biaya/Layanan</span>
+                <span class="text-[10px] font-semibold text-rose-800 block">3. Potongan Biaya/Layanan</span>
                 <span id="repExecFeeAdmin" class="font-extrabold text-rose-700 tabular-nums">Rp 0</span>
               </div>
               <div class="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-300">
-                <span class="text-[10px] font-semibold text-emerald-900 block">Total Pembayaran Customer</span>
+                <span class="text-[10px] font-semibold text-emerald-900 block">4. Pembayaran Customer</span>
                 <span id="repExecBersih" class="font-extrabold text-emerald-800 tabular-nums">Rp 0</span>
               </div>
-              <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-200">
-                <span class="text-[10px] font-semibold text-red-800 block">Total Dibatalkan (Rp)</span>
+              <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-200 col-span-2 sm:col-span-1">
+                <span class="text-[10px] font-semibold text-red-800 block">5. Total Dibatalkan</span>
                 <span id="repExecBatalRp" class="font-extrabold text-red-700 tabular-nums">Rp 0</span>
-              </div>
-              <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-200">
-                <span class="text-[10px] font-semibold text-red-800 block">Pcs Dibatalkan</span>
-                <span id="repExecBatalPcs" class="font-extrabold text-red-700 tabular-nums">0 Pcs</span>
               </div>
             </div>
           </div>
@@ -2012,7 +2038,7 @@
           try {
             const data = new Uint8Array(e.target.result);
             const workbook = XLSX.read(data, { type: 'array', cellDates: true, dateNF: 'yyyy-mm-dd hh:mm:ss' });
-            const rekapOnlySheets = ['ringkasan_mingguan', 'laporan_harian', 'rekap_mingguan', 'rekap_harian', 'rekap_bulanan'];
+            const rekapOnlySheets = ['ringkasan_mingguan', 'laporan_harian', 'rekap_mingguan', 'rekap_harian', 'rekap_bulanan', 'rekap_ftl'];
             const allRekapSheets = [...rekapOnlySheets, 'detail_keuangan_ftl'];
             const rawCandidateSheets = workbook.SheetNames.filter(name => !allRekapSheets.includes(name.trim().toLowerCase()));
             const orderSheets = rawCandidateSheets.length > 0
@@ -3453,6 +3479,18 @@
       const list = Array.isArray(dataset) ? dataset : [];
       const totalOrders = list.length;
       const totalQty = list.reduce((acc, o) => acc + (o.qty || 1), 0);
+      const salesList = list.filter(o => formatCategoryShort(o.kategori) === 'Sales');
+      const kolList = list.filter(o => formatCategoryShort(o.kategori) === 'KOL');
+      const foList = list.filter(o => formatCategoryShort(o.kategori) === 'FO');
+      const batalList = list.filter(o => o.status === 'Batal');
+      const salesOrders = salesList.length;
+      const salesPcs = salesList.reduce((acc, o) => acc + (o.qty || 1), 0);
+      const kolOrders = kolList.length;
+      const kolPcs = kolList.reduce((acc, o) => acc + (o.qty || 1), 0);
+      const foOrders = foList.length;
+      const foPcs = foList.reduce((acc, o) => acc + (o.qty || 1), 0);
+      const batalOrders = batalList.length;
+      const totalBatalPcs = batalList.reduce((acc, o) => acc + (o.qty || 1), 0);
       const suksesOrdersList = list.filter(o => o.status === 'Selesai');
       const suksesOrders = suksesOrdersList.length;
       const suksesPcs = suksesOrdersList.reduce((acc, o) => acc + (o.qty || 1), 0);
@@ -3462,12 +3500,13 @@
       const totalBersih = suksesOrdersList.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
       const totalFeeAdmin = list.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
       const totalBatalNom = list.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
-      const totalBatalPcs = list.filter(o => o.status === 'Batal').reduce((acc, o) => acc + (o.qty || 1), 0);
       const totalKasMasuk = Math.max(0, totalBersih - totalFeeAdmin);
       const totalHpp = suksesOrdersList.reduce((acc, o) => acc + ((o.qty || 1) * defaultHppPerPcs), 0);
       const totalLaba = totalKasMasuk - totalHpp;
       return {
-        totalOrders, totalQty, suksesOrders, suksesPcs,
+        totalOrders, totalQty,
+        salesOrders, salesPcs, kolOrders, kolPcs, foOrders, foPcs, batalOrders,
+        suksesOrders, suksesPcs,
         totalKotor, totalDiskonToko, totalDiskonPlatform, totalBersih,
         totalFeeAdmin, totalBatalNom, totalBatalPcs,
         totalKasMasuk, totalHpp, totalLaba
@@ -3684,15 +3723,21 @@
       setTxt('repExecPlatform', activePlatformTab);
       setTxt('repExecPeriode', execPeriode);
       setTxt('repExecPrintDate', new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }));
-      setTxt('repExecTotalOrders', `${execStats.totalOrders} Pesanan (${execStats.totalQty} Pcs)`);
-      setTxt('repExecSuksesOrders', `${execStats.suksesOrders} Order (${execStats.suksesPcs} Pcs)`);
-      setTxt('repExecNetCash', fmtRp(execStats.totalKasMasuk));
-      setTxt('repExecDiskonSeller', fmtRp(execStats.totalDiskonToko));
+      setTxt('repExecTotalOrders', fmtNum(execStats.totalOrders) + ' Transaksi');
+      setTxt('repExecTotalPcs', fmtNum(execStats.totalQty) + ' Pcs');
+      setTxt('repExecSalesOrders', fmtNum(execStats.salesOrders) + ' Transaksi');
+      setTxt('repExecSalesPcs', fmtNum(execStats.salesPcs) + ' Pcs');
+      setTxt('repExecKolOrders', fmtNum(execStats.kolOrders) + ' Transaksi');
+      setTxt('repExecKolPcs', fmtNum(execStats.kolPcs) + ' Pcs');
+      setTxt('repExecFoOrders', fmtNum(execStats.foOrders) + ' Transaksi');
+      setTxt('repExecFoPcs', fmtNum(execStats.foPcs) + ' Pcs');
+      setTxt('repExecBatalOrders', fmtNum(execStats.batalOrders) + ' Transaksi');
+      setTxt('repExecBatalPcs', fmtNum(execStats.totalBatalPcs) + ' Pcs');
       setTxt('repExecDiskonPlatform', fmtRp(execStats.totalDiskonPlatform));
+      setTxt('repExecDiskonSeller', fmtRp(execStats.totalDiskonToko));
       setTxt('repExecFeeAdmin', fmtRp(execStats.totalFeeAdmin));
       setTxt('repExecBersih', fmtRp(execStats.totalBersih));
       setTxt('repExecBatalRp', fmtRp(execStats.totalBatalNom));
-      setTxt('repExecBatalPcs', `${fmtNum(execStats.totalBatalPcs)} Pcs`);
     }
 
     function filterByMonth(ym) {
@@ -4347,12 +4392,17 @@
     function buildExcelSummaryHeaderAOA(reportTitle, stats, rangeInfo) {
       const todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
       return [
-        ['FOR THE LITTLE INDONESIA'],
-        [reportTitle],
-        ['Platform:', activePlatformTab, '', 'Periode Transaksi:', rangeInfo.label, '', 'Tanggal Unduh:', todayStr],
-        ['Total Pesanan:', `${stats.totalOrders} Pesanan (${stats.totalQty} Pcs)`, '', 'Pesanan Selesai:', `${stats.suksesOrders} Order (${stats.suksesPcs} Pcs)`, '', 'Kas Masuk Riil (Net):', Math.round(stats.totalKasMasuk)],
-        ['Diskon Seller (FTL):', Math.round(stats.totalDiskonToko), '', 'Diskon Platform:', Math.round(stats.totalDiskonPlatform), '', 'Potongan Biaya/Layanan:', Math.round(stats.totalFeeAdmin)],
-        ['Total Pembayaran Customer:', Math.round(stats.totalBersih), '', 'Total Dibatalkan (Rp):', Math.round(stats.totalBatalNom), '', 'Pcs Dibatalkan:', stats.totalBatalPcs],
+        [reportTitle || 'FOR THE LITTLE INDONESIA - RINGKASAN REKAP PENJUALAN'],
+        ['Platform', activePlatformTab, 'Periode Transaksi', rangeInfo.label, 'Tanggal Unduh', todayStr],
+        ['Rincian Pesanan', 'Jumlah Transaksi', 'Total Pcs'],
+        ['Total Pesanan', stats.totalOrders, stats.totalQty],
+        ['Sales', stats.salesOrders, stats.salesPcs],
+        ['KOL', stats.kolOrders, stats.kolPcs],
+        ['FO', stats.foOrders, stats.foPcs],
+        ['Batal', stats.batalOrders, stats.totalBatalPcs],
+        [],
+        ['Diskon Platform (Rp)', 'Diskon Seller (Rp)', 'Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)'],
+        [Math.round(stats.totalDiskonPlatform), Math.round(stats.totalDiskonToko), Math.round(stats.totalFeeAdmin), Math.round(stats.totalBersih), Math.round(stats.totalBatalNom)],
         []
       ];
     }
@@ -4361,17 +4411,24 @@
       const bannerEndCol = Math.min(maxColIndex, 9);
       ws['!merges'] = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: bannerEndCol } },
-        { s: { r: 1, c: 0 }, e: { r: 1, c: bannerEndCol } },
         ...extraMerges
       ];
-      for (let r = 3; r <= 5; r++) {
-        for (const c of [1, 4, 7]) {
+      for (let r = 3; r <= 7; r++) {
+        for (const c of [1, 2]) {
           const addr = XLSX.utils.encode_cell({ r, c });
           const cell = ws[addr];
           if (cell && typeof cell.v === 'number') {
             cell.t = 'n';
             cell.z = '#,##0';
           }
+        }
+      }
+      for (let c = 0; c <= 4; c++) {
+        const addr = XLSX.utils.encode_cell({ r: 10, c });
+        const cell = ws[addr];
+        if (cell && typeof cell.v === 'number') {
+          cell.t = 'n';
+          cell.z = '#,##0';
         }
       }
     }
@@ -4388,133 +4445,12 @@
       const wb = XLSX.utils.book_new();
 
       // ================================================================
-      // SHEET 1: REKAP MINGGUAN (DENGAN HEADER RINGKASAN DI ATAS)
+      // SHEET 1: REKAP_FTL (1 SHEET RINGKASAN + DATA LENGKAP 26 KOLOM)
       // ================================================================
-      const weeklyRows = getDailySummaryRows(exportData).filter(r => r.txCount > 0 || r.totalQty > 0);
-      const aoaWeekly = [
-        ...buildExcelSummaryHeaderAOA('LAPORAN PENJUALAN MINGGUAN (REKAP PER HARI)', stats, rangeInfo),
-        ['Hari', 'Tanggal', 'Jumlah Pesanan', 'Qty Selesai', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)', 'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)', 'Pcs Dibatalkan', 'Kas Masuk Riil (Rp)']
-      ];
-      let wTx = 0, wSuksesQty = 0, wSeller = 0, wPlat = 0, wFee = 0, wBersih = 0, wBatalRp = 0, wBatalPcs = 0, wNet = 0;
-      weeklyRows.forEach(r => {
-        wTx += r.txCount;
-        wSuksesQty += r.suksesQty;
-        wSeller += r.diskonSeller;
-        wPlat += r.diskonPlatform;
-        wFee += r.feeAdmin;
-        wBersih += r.totalBersih;
-        wBatalRp += r.batalNominal;
-        wBatalPcs += r.batalPcs;
-        wNet += r.netCash;
-        aoaWeekly.push([
-          r.hari, r.tanggalLabel, r.txCount, r.suksesQty,
-          Math.round(r.diskonSeller), Math.round(r.diskonPlatform), Math.round(r.feeAdmin),
-          Math.round(r.totalBersih), Math.round(r.batalNominal), r.batalPcs, Math.round(r.netCash)
-        ]);
-      });
-      aoaWeekly.push([
-        'TOTAL', '', wTx, wSuksesQty,
-        Math.round(wSeller), Math.round(wPlat), Math.round(wFee),
-        Math.round(wBersih), Math.round(wBatalRp), wBatalPcs, Math.round(wNet)
-      ]);
-      const wsWeekly = XLSX.utils.aoa_to_sheet(aoaWeekly);
-      applySummaryHeaderSheetSetup(wsWeekly, 10, [
-        { s: { r: aoaWeekly.length - 1, c: 0 }, e: { r: aoaWeekly.length - 1, c: 1 } }
-      ]);
-      wsWeekly['!cols'] = [
-        { wch: 16 }, { wch: 18 }, { wch: 16 }, { wch: 14 }, { wch: 18 },
-        { wch: 20 }, { wch: 28 }, { wch: 26 }, { wch: 20 }, { wch: 15 }, { wch: 22 }
-      ];
-      applyNumFormat(wsWeekly, [2, 3, 4, 5, 6, 7, 8, 9, 10], 8);
-      XLSX.utils.book_append_sheet(wb, wsWeekly, 'Rekap_Mingguan');
-
-      // ================================================================
-      // SHEET 2: REKAP HARIAN (DENGAN HEADER RINGKASAN DI ATAS)
-      // ================================================================
-      const aoaDaily = [
-        ...buildExcelSummaryHeaderAOA('LAPORAN PENJUALAN HARIAN (RINCIAN PER PESANAN)', stats, rangeInfo),
-        ['No', 'Tanggal', 'No. Invoice / Pesanan', 'Status Pesanan', 'Produk', 'Qty', 'Harga Satuan (Rp)', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)', 'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)', 'Pcs Dibatalkan', 'Metode Bayar']
-      ];
-      exportData.forEach((o, idx) => {
-        const iso = extractISODate(o.waktuPesan);
-        const tgl = iso ? iso.split('-').reverse().join('/') : (o.waktuPesan || '-');
-        const qty = o.qty || 1;
-        const unitP = getOrderUnitPrice(o);
-        const sellerDisc = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
-        const platformDisc = o.diskonPlatform || 0;
-        const fee = getOrderServiceFee(o);
-        const tot = o.totalBayar || 0;
-        const batalRp = getOrderCancelledAmount(o);
-        const batalPcs = o.status === 'Batal' ? qty : 0;
-        aoaDaily.push([
-          idx + 1, tgl, o.orderId, o.status || '-', o.produk, qty,
-          Math.round(unitP), Math.round(sellerDisc), Math.round(platformDisc),
-          Math.round(fee), Math.round(tot), Math.round(batalRp), batalPcs, o.metodeBayar || '-'
-        ]);
-      });
-      aoaDaily.push([
-        'TOTAL', '', '', '', '', stats.totalQty, '',
-        Math.round(stats.totalDiskonToko), Math.round(stats.totalDiskonPlatform),
-        Math.round(stats.totalFeeAdmin), Math.round(stats.totalBersih),
-        Math.round(stats.totalBatalNom), stats.totalBatalPcs, ''
-      ]);
-      const wsDaily = XLSX.utils.aoa_to_sheet(aoaDaily);
-      applySummaryHeaderSheetSetup(wsDaily, 13, [
-        { s: { r: aoaDaily.length - 1, c: 0 }, e: { r: aoaDaily.length - 1, c: 4 } }
-      ]);
-      wsDaily['!cols'] = [
-        { wch: 14 }, { wch: 18 }, { wch: 24 }, { wch: 15 }, { wch: 38 }, { wch: 8 },
-        { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 28 }, { wch: 26 },
-        { wch: 20 }, { wch: 15 }, { wch: 20 }
-      ];
-      applyNumFormat(wsDaily, [5, 6, 7, 8, 9, 10, 11, 12], 8);
-      XLSX.utils.book_append_sheet(wb, wsDaily, 'Rekap_Harian');
-
-      // ================================================================
-      // SHEET 3: REKAP BULANAN (DENGAN HEADER RINGKASAN DI ATAS)
-      // ================================================================
-      const monthlyData = getMonthlyBreakdown(exportData);
-      const aoaMonthly = [
-        ...buildExcelSummaryHeaderAOA('LAPORAN PENJUALAN BULANAN (REKAP PER BULAN)', stats, rangeInfo),
-        ['Bulan', 'Total Pesanan', 'Pesanan Selesai', 'Pcs Selesai', 'Diskon Seller (Rp)', 'Diskon Platform (Rp)', 'Total Potongan Biaya/Layanan (Rp)', 'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)', 'Pcs Dibatalkan', 'Kas Masuk Riil (Rp)']
-      ];
-      let mOrd = 0, mSukses = 0, mPcs = 0, mSeller = 0, mPlat = 0, mFee = 0, mBersih = 0, mBatalRp = 0, mBatalPcs = 0, mNet = 0;
-      monthlyData.forEach(m => {
-        mOrd += m.totalOrders;
-        mSukses += m.suksesOrders;
-        mPcs += m.suksesPcs;
-        mSeller += m.diskonSeller;
-        mPlat += m.diskonPlatform;
-        mFee += m.feeAdmin;
-        mBersih += m.omsetBersih;
-        mBatalRp += m.batalNominal;
-        mBatalPcs += m.batalPcs;
-        mNet += m.netCash;
-        aoaMonthly.push([
-          m.label, m.totalOrders, m.suksesOrders, m.suksesPcs,
-          Math.round(m.diskonSeller), Math.round(m.diskonPlatform), Math.round(m.feeAdmin),
-          Math.round(m.omsetBersih), Math.round(m.batalNominal), m.batalPcs, Math.round(m.netCash)
-        ]);
-      });
-      aoaMonthly.push([
-        'TOTAL', mOrd, mSukses, mPcs,
-        Math.round(mSeller), Math.round(mPlat), Math.round(mFee),
-        Math.round(mBersih), Math.round(mBatalRp), mBatalPcs, Math.round(mNet)
-      ]);
-      const wsMonthly = XLSX.utils.aoa_to_sheet(aoaMonthly);
-      applySummaryHeaderSheetSetup(wsMonthly, 10);
-      wsMonthly['!cols'] = [
-        { wch: 20 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 18 },
-        { wch: 20 }, { wch: 28 }, { wch: 26 }, { wch: 20 }, { wch: 15 }, { wch: 22 }
-      ];
-      applyNumFormat(wsMonthly, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 8);
-      XLSX.utils.book_append_sheet(wb, wsMonthly, 'Rekap_Bulanan');
-
-      // ================================================================
-      // SHEET 4: DETAIL KEUANGAN & OPERASIONAL FTL (26 KOLOM LENGKAP)
-      // ================================================================
+      const summaryHeaderRows = buildExcelSummaryHeaderAOA('FOR THE LITTLE INDONESIA - RINGKASAN REKAP PENJUALAN', stats, rangeInfo);
+      const detailHeaderRowIdx = summaryHeaderRows.length; // 12
       const aoa = [
-        ...buildExcelSummaryHeaderAOA('REKAP DETAIL TRANSAKSI PENJUALAN & RINCIAN POTONGAN BIAYA', stats, rangeInfo),
+        ...summaryHeaderRows,
         [
           'No', 'Platform', 'Tipe / Kategori', 'Jalur Checkout', 'Status Pesanan', 'No. Pesanan',
           'Waktu Pesanan (Sistem)', 'Tgl Batal', 'Nama Produk', 'Variasi', 'Qty',
@@ -4557,15 +4493,15 @@
         { s: { r: aoa.length - 1, c: 0 }, e: { r: aoa.length - 1, c: 9 } }
       ]);
       ws['!cols'] = [
-        { wch: 14 }, { wch: 15 }, { wch: 17 }, { wch: 23 }, { wch: 16 }, { wch: 22 },
-        { wch: 20 }, { wch: 22 }, { wch: 42 }, { wch: 12 }, { wch: 8 },
+        { wch: 24 }, { wch: 22 }, { wch: 28 }, { wch: 30 }, { wch: 24 }, { wch: 22 },
+        { wch: 20 }, { wch: 20 }, { wch: 42 }, { wch: 12 }, { wch: 8 },
         { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 28 }, { wch: 26 },
         { wch: 20 }, { wch: 15 },
         { wch: 22 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 22 },
         { wch: 18 }, { wch: 18 }, { wch: 18 }
       ];
-      applyNumFormat(ws, [10, 11, 12, 13, 14, 15, 16, 17], 8);
-      XLSX.utils.book_append_sheet(wb, ws, 'Detail_Keuangan_FTL');
+      applyNumFormat(ws, [10, 11, 12, 13, 14, 15, 16, 17], detailHeaderRowIdx + 1);
+      XLSX.utils.book_append_sheet(wb, ws, 'Rekap_FTL');
 
       // ================================================================
       // SHEET 5+: DATA ASLI MENTAH DARI SISTEM (TANPA HEADER RINGKASAN)
