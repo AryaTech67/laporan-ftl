@@ -418,7 +418,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
               <i data-lucide="receipt" class="w-4 h-4 text-rose-500"></i>
-              <span>Rincian Potongan & Biaya Penjualan (<span id="lblHomePotonganPlatform" class="text-rose-600 font-bold">Tab Shopee</span>):</span>
+              <span>Rincian Potongan & Pembayaran (<span id="lblHomePotonganPlatform" class="text-rose-600 font-bold">Tab Shopee</span>):</span>
             </span>
             <button onclick="switchView('finance')" class="text-xs font-bold text-[#738a7a] hover:text-[#5e7264] flex items-center gap-1 transition cursor-pointer">
               <span>Buka Menu Keuangan Lengkap</span>
@@ -426,41 +426,50 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200/80">
-              <div class="flex items-center justify-between text-[10px] font-semibold text-orange-800 uppercase tracking-wider">
-                <span>1. Diskon Toko</span>
-                <span class="text-[9px] text-orange-600">Beban FTL</span>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-rose-800 uppercase tracking-wider">
+                <span>1. Potongan Biaya</span>
+                <span class="text-[9px] text-rose-600" id="statHomeFeeRate">Shopee / TikTok</span>
               </div>
-              <div class="text-sm sm:text-base font-bold text-orange-700 mt-0.5 tabular-nums" id="statHomeDiskonToko">Rp 0</div>
-              <p class="text-[10px] text-orange-600/80 truncate">Voucher diskon penjual</p>
+              <div class="text-sm sm:text-base font-bold text-rose-600 mt-0.5 tabular-nums" id="statHomeFeeAdmin">Rp 0</div>
+              <p class="text-[10px] text-rose-600/80 truncate">Biaya-biaya & layanan</p>
             </div>
 
             <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200/80">
               <div class="flex items-center justify-between text-[10px] font-semibold text-purple-800 uppercase tracking-wider">
-                <span>2. Subsidi Platform</span>
-                <span class="text-[9px] text-purple-600">Diganti</span>
+                <span>2. Diskon Platform</span>
+                <span class="text-[9px] text-purple-600">Subsidi</span>
               </div>
               <div class="text-sm sm:text-base font-bold text-purple-700 mt-0.5 tabular-nums" id="statHomeDiskonPlatform">Rp 0</div>
-              <p class="text-[10px] text-purple-600/80 truncate">Diskon promo TikTok/Shopee</p>
+              <p class="text-[10px] text-purple-600/80 truncate">Diskon promo platform</p>
             </div>
 
-            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
-              <div class="flex items-center justify-between text-[10px] font-semibold text-rose-800 uppercase tracking-wider">
-                <span>3. Fee Admin</span>
-                <span class="text-[9px] text-rose-600" id="statHomeFeeRate">Shopee / TikTok</span>
+            <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200/80">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-orange-800 uppercase tracking-wider">
+                <span>3. Diskon Seller</span>
+                <span class="text-[9px] text-orange-600">Penjual</span>
               </div>
-              <div class="text-sm sm:text-base font-bold text-rose-600 mt-0.5 tabular-nums" id="statHomeFeeAdmin">Rp 0</div>
-              <p class="text-[10px] text-rose-600/80 truncate">Potongan fee transaksi</p>
+              <div class="text-sm sm:text-base font-bold text-orange-700 mt-0.5 tabular-nums" id="statHomeDiskonToko">Rp 0</div>
+              <p class="text-[10px] text-orange-600/80 truncate">Voucher diskon seller</p>
             </div>
 
             <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
               <div class="flex items-center justify-between text-[10px] font-bold text-emerald-800 uppercase tracking-wider">
-                <span>4. Kas Riil (Net)</span>
-                <span class="text-[9px] text-emerald-700">Masuk Kas</span>
+                <span>4. Pembayaran Customer</span>
+                <span class="text-[9px] text-emerald-700">Masuk</span>
               </div>
-              <div class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5 tabular-nums" id="statHomeNetCashIn">Rp 0</div>
-              <p class="text-[10px] text-emerald-600 truncate">Uang bersih setelah fee</p>
+              <div class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5 tabular-nums" id="statHomePembayaranCustomer">Rp 0</div>
+              <p class="text-[10px] text-emerald-600 truncate">Total dibayar pembeli</p>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 col-span-2 sm:col-span-1">
+              <div class="flex items-center justify-between text-[10px] font-bold text-rose-700 uppercase tracking-wider">
+                <span>5. Total Dibatalkan</span>
+                <span class="text-[9px] text-rose-600">Batal</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-rose-600 mt-0.5 tabular-nums" id="statHomeTotalBatal">Rp 0</div>
+              <p class="text-[10px] text-slate-500 truncate">Nominal pesanan batal</p>
             </div>
           </div>
         </div>
@@ -609,7 +618,7 @@
       <!-- Mobile Scroll Hint -->
       <div class="flex sm:hidden items-center justify-center gap-1 text-[10px] text-slate-400 bg-slate-100 py-1.5 rounded-xl">
         <i data-lucide="arrow-left-right" class="w-3 h-3 text-slate-400"></i>
-        <span>Geser tabel ke samping untuk melihat kolom Diskon, HPP & Margin</span>
+        <span>Geser tabel ke samping untuk melihat Potongan Biaya, Diskon & Pembayaran</span>
       </div>
 
       <!-- Table Section (Full Financial & Operational Columns) -->
@@ -632,15 +641,11 @@
                 <th class="px-2.5 py-3 min-w-[140px]">Retur Sortiran</th>
                 <th class="px-3 py-3 min-w-[200px]">Nama Produk</th>
                 <th class="px-2 py-3 text-center">Qty</th>
-                <th class="px-2.5 py-3 text-right bg-slate-100/50 min-w-[95px]">Omset Kotor</th>
-                <th class="px-2.5 py-3 text-right bg-orange-50/80 text-orange-800 border-l border-orange-200/60 min-w-[100px]" title="Voucher diskon yang ditanggung penjual (FTL)">Diskon Toko</th>
+                <th class="px-2.5 py-3 text-right bg-rose-50/70 text-rose-800 border-l border-rose-200/60 min-w-[115px]" title="Biaya-biaya admin & layanan platform">Total Potongan Biaya</th>
                 <th class="px-2.5 py-3 text-right bg-purple-50/80 text-purple-800 min-w-[105px]" title="Diskon subsidi dari TikTok / Shopee">Diskon Platform</th>
-                <th class="px-2.5 py-3 text-right bg-rose-50/80 text-rose-700 border-r border-rose-200/60 min-w-[105px]" title="Total semua potongan (Diskon Toko + Diskon Platform)">Total Potongan</th>
-                <th class="px-2.5 py-3 text-right bg-emerald-50/50 text-emerald-800 min-w-[100px]">Omset Bersih</th>
-                <th class="px-2.5 py-3 text-right bg-rose-50/70 text-rose-800 min-w-[95px]" title="Estimasi potongan fee komisi admin platform">Fee Admin</th>
-                <th class="px-2.5 py-3 text-right bg-teal-50/70 text-teal-800 min-w-[105px]" title="Uang riil masuk kas toko setelah dipotong fee admin">Kas Masuk (Net)</th>
-                <th class="px-2.5 py-3 text-right bg-indigo-50/50 text-indigo-800">Total HPP</th>
-                <th class="px-2.5 py-3 text-right bg-blue-50/50 text-blue-800">Laba (Est)</th>
+                <th class="px-2.5 py-3 text-right bg-orange-50/80 text-orange-800 min-w-[105px]" title="Diskon voucher yang ditanggung penjual / toko">Diskon Seller</th>
+                <th class="px-2.5 py-3 text-right bg-emerald-50/60 text-emerald-800 min-w-[130px]" title="Total uang yang dibayarkan pembeli">Total Pembayaran Customer</th>
+                <th class="px-2.5 py-3 text-right bg-rose-50/40 text-rose-700 border-r border-rose-200/60 min-w-[110px]" title="Nominal pesanan yang dibatalkan">Total Dibatalkan</th>
                 <th class="px-2.5 py-3">No. Resi</th>
                 <th class="px-2.5 py-3">Kurir</th>
                 <th class="px-2.5 py-3">Pembeli</th>
@@ -1863,6 +1868,45 @@
       return isFinite(num) ? num : 0;
     }
 
+    function extractServiceFees(headers, row) {
+      if (!Array.isArray(headers) || !Array.isArray(row)) return 0;
+      const feeKeywords = [
+        'biaya layanan', 'biaya administrasi', 'biaya admin', 'biaya transaksi',
+        'biaya komisi', 'biaya proses', 'biaya program', 'biaya penanganan',
+        'total biaya', 'service fee', 'admin fee', 'commission fee',
+        'transaction fee', 'handling fee', 'order processing fee',
+        'platform fee', 'payment fee', 'affiliate commission'
+      ];
+      const excludeKeywords = ['ongkir', 'shipping', 'pengiriman', 'freight', 'kirim'];
+      let totalFee = 0;
+      headers.forEach((h, idx) => {
+        const hn = String(h || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        if (!hn) return;
+        if (excludeKeywords.some(ex => hn.includes(ex))) return;
+        if (feeKeywords.some(kw => hn.includes(kw))) {
+          const val = parseMoney(row[idx]);
+          if (val !== 0) totalFee += Math.abs(val);
+        }
+      });
+      return totalFee;
+    }
+
+    function getOrderServiceFee(o) {
+      if (!o) return 0;
+      if (o.biayaLayananRaw && o.biayaLayananRaw > 0) {
+        return o.status === 'Batal' ? 0 : o.biayaLayananRaw;
+      }
+      if (o.status !== 'Selesai') return 0;
+      const rate = o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100);
+      return (o.totalBayar || 0) * rate;
+    }
+
+    function getOrderCancelledAmount(o) {
+      if (!o || o.status !== 'Batal') return 0;
+      if (o.refundAmount && o.refundAmount > 0) return o.refundAmount;
+      return o.hargaKotor || o.totalBayar || 0;
+    }
+
     function detectTagColumnIndex(headers, rows) {
       const normalizeKey = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
       const primaryAliases = ['keterangan', 'ket', 'kategori / channel', 'kategori', 'tipe', 'tipe pesanan', 'jenis', 'jenis pesanan', 'real / kol'];
@@ -1995,6 +2039,8 @@
         const kota = getVal(row, ['Kota/Kabupaten', 'Kota / Kabupaten', 'City'], 50);
         const provinsi = getVal(row, ['Provinsi', 'Province'], 51);
         const alasanBatal = getVal(row, ['Alasan Pembatalan', 'Alasan Batal', 'Cancel Reason'], 5);
+        const biayaLayananRaw = extractServiceFees(headers, row);
+        const refundAmount = parseMoney(getVal(row, ['Order Refund Amount', 'Jumlah Pengembalian Dana Pesanan', 'Pengembalian Dana', 'Total Pengembalian Dana'], -1));
 
         let category = 'SALES (Real)';
         const ketUpper = (keterangan || '').trim().toUpperCase();
@@ -2039,6 +2085,8 @@
           diskonPenjual: diskonPenjualVal,
           diskonPlatform: diskonPlatformVal,
           potongan: totalDiskon,
+          biayaLayananRaw: biayaLayananRaw,
+          refundAmount: refundAmount,
           totalBayar: totalBayar,
           pembeli: username,
           penerima: penerima,
@@ -2169,6 +2217,8 @@
         const kota = getVal(row, ['Regency and City', 'City', 'Kota/Kabupaten', 'Kota / Kabupaten', 'Kota'], isLegacyHeaderless ? 51 : -1);
         const metodeBayar = getVal(row, ['Payment Method', 'Metode Pembayaran'], isLegacyHeaderless ? 56 : -1);
         const orderChannel = getVal(row, ['Order Channel', 'Saluran Pesanan', 'Purchase Channel'], isLegacyHeaderless ? 64 : -1);
+        const biayaLayananRaw = extractServiceFees(headers, row);
+        const refundAmount = parseMoney(getVal(row, ['Order Refund Amount', 'Jumlah Pengembalian Dana Pesanan', 'Pengembalian Dana', 'Total Pengembalian Dana'], -1));
         const creatorHandle = getVal(row, ['Creator Handle', 'Creator Username', 'Nama Kreator', 'Nama Pengguna Kreator', 'Affiliate Username'], isLegacyHeaderless ? 65 : -1);
         const purchaseChannel = getVal(row, ['Purchase Channel', 'Metode Pembelian'], isLegacyHeaderless ? 59 : -1);
 
@@ -2248,6 +2298,8 @@
           diskonPenjual: finalSellerDisc,
           diskonPlatform: finalPlatformDisc,
           potongan: totalPotongan,
+          biayaLayananRaw: biayaLayananRaw,
+          refundAmount: refundAmount,
           totalBayar: totalBayar,
           pembeli: username,
           penerima: penerima,
@@ -2309,7 +2361,7 @@
       const batalOrders = currentData.filter(o => o.status === 'Batal');
       const batalCount = batalOrders.length;
       const batalPcs = batalOrders.reduce((acc, o) => acc + (o.qty || 1), 0);
-      const batalNominal = batalOrders.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
+      const batalNominal = batalOrders.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
 
       // Financials (Omset Kotor, Total Diskon, Omset Bersih, Total HPP, Laba)
       const suksesOrders = currentData.filter(o => o.status === 'Selesai');
@@ -2513,19 +2565,8 @@
         }
       }
 
-      // 🏷️ Kalkulasi Fee Marketplace & Net Cash In
-      let estFee = 0;
-      if (activePlatformTab === 'Shopee') {
-        estFee = omsetBersih * (shopeeFeePct / 100);
-      } else if (activePlatformTab === 'TikTok') {
-        estFee = omsetBersih * (tiktokFeePct / 100);
-      } else {
-        const sSukses = shopeeOrders.filter(o => o.status === 'Selesai');
-        const tSukses = tiktokOrders.filter(o => o.status === 'Selesai');
-        const sBersih = sSukses.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
-        const tBersih = tSukses.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
-        estFee = (sBersih * (shopeeFeePct / 100)) + (tBersih * (tiktokFeePct / 100));
-      }
+      // 🏷️ Kalkulasi Total Potongan Biaya (dari biaya layanan file mentah atau fallback rate)
+      const estFee = currentData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
 
       const netCashIn = Math.max(0, omsetBersih - estFee);
       const realNetProfit = estimasiLaba - estFee;
@@ -2564,7 +2605,8 @@
       setTxt('statHomeDiskonPlatform', strDiskonPlatform);
       setTxt('statHomeFeeAdmin', fmtRp(estFee));
       setTxt('statHomeFeeRate', activeFeeRateLabel);
-      setTxt('statHomeNetCashIn', fmtRp(netCashIn));
+      setTxt('statHomePembayaranCustomer', strBersih);
+      setTxt('statHomeTotalBatal', strBatalNom);
 
       // Sinkronkan input fee & target ke input box jika elemen ada
       const inpShopee = document.getElementById('inputShopeeFee');
@@ -2712,8 +2754,7 @@
           mObj.omsetBersih += (o.totalBayar || 0);
           const hpp = qty * defaultHppPerPcs;
           mObj.totalHpp += hpp;
-          const mRate = o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100);
-          const mFee = (o.totalBayar || 0) * mRate;
+          const mFee = getOrderServiceFee(o);
           const mNet = Math.max(0, (o.totalBayar || 0) - mFee);
           mObj.feeAdmin += mFee;
           mObj.netCash += mNet;
@@ -2839,8 +2880,7 @@
           const kotor = o.hargaKotor || o.totalBayar || 0;
           const disc = o.potongan || 0;
           const bersih = o.totalBayar || 0;
-          const rate = o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100);
-          const fee = bersih * rate;
+          const fee = getOrderServiceFee(o);
           const net = Math.max(0, bersih - fee);
 
           row.txCount += 1;
@@ -3407,7 +3447,7 @@
         if (rawLen > 0) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="25" class="py-12 text-center text-slate-500">
+              <td colspan="23" class="py-12 text-center text-slate-500">
                 <i data-lucide="filter-x" class="w-8 h-8 mx-auto mb-2 text-slate-400"></i>
                 <div class="font-semibold text-slate-700">Tidak ada pesanan yang sesuai filter aktif di tab <b>${activePlatformTab}</b></div>
                 <p class="text-xs text-slate-400 mt-1">Coba reset filter kategori, status, atau rentang tanggal.</p>
@@ -3421,7 +3461,7 @@
         } else {
           tbody.innerHTML = `
             <tr>
-              <td colspan="25" class="py-12 text-center text-slate-400">
+              <td colspan="23" class="py-12 text-center text-slate-400">
                 <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
                 <div>Tidak ada data di tab <b>${activePlatformTab}</b>. Silakan upload file atau muat data demo.</div>
               </td>
@@ -3495,10 +3535,11 @@
           `;
         }
 
-        const rowFee = (o.status === 'Selesai' ? (o.totalBayar || 0) : 0) * (o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100));
-        const rowNetCash = Math.max(0, (o.totalBayar || 0) - rowFee);
-        const estHpp = (o.status === 'Selesai' ? (o.qty || 1) : 0) * defaultHppPerPcs;
-        const rowMargin = o.status === 'Selesai' ? (rowNetCash - estHpp) : 0;
+        const rowFee = getOrderServiceFee(o);
+        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowDiskonSeller = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const rowCustomerPaid = o.totalBayar || 0;
+        const rowCancelledAmt = getOrderCancelledAmount(o);
 
         return `
           <tr class="hover:bg-slate-50/80 transition-colors ${o.status === 'Batal' ? 'bg-rose-50/30' : ''}">
@@ -3523,15 +3564,11 @@
             <td class="px-2.5 py-2 whitespace-nowrap">${returCell}</td>
             <td class="px-3 py-2 font-medium text-slate-800 max-w-[200px] truncate" title="${o.produk}">${o.produk}</td>
             <td class="px-2 py-2 text-center font-bold text-slate-900 tabular-nums">${o.qty}</td>
-            <td class="px-2.5 py-2 text-right font-medium text-slate-700 whitespace-nowrap bg-slate-50/50 tabular-nums">Rp ${Math.round(o.hargaKotor || o.totalBayar).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-medium text-orange-700 whitespace-nowrap bg-orange-50/30 tabular-nums" title="Diskon Toko FTL">Rp ${Math.round(o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-medium text-purple-700 whitespace-nowrap bg-purple-50/30 tabular-nums" title="Diskon Subsidi Platform">Rp ${Math.round(o.diskonPlatform || 0).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-bold text-rose-600 whitespace-nowrap bg-rose-50/40 tabular-nums" title="Total Potongan (Toko + Platform)">Rp ${Math.round(o.potongan || 0).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/30 tabular-nums">Rp ${Math.round(o.totalBayar).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-medium text-rose-600 whitespace-nowrap bg-rose-50/20 tabular-nums" title="Est. Fee Admin: Rp ${Math.round(rowFee).toLocaleString('id-ID')}">- Rp ${Math.round(rowFee).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-bold text-teal-700 whitespace-nowrap bg-teal-50/30 tabular-nums" title="Kas Riil Masuk: Rp ${Math.round(rowNetCash).toLocaleString('id-ID')}">Rp ${Math.round(rowNetCash).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-medium text-indigo-600 whitespace-nowrap bg-indigo-50/30 tabular-nums">Rp ${Math.round(estHpp).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-bold ${rowMargin >= 0 ? 'text-blue-700' : 'text-rose-600'} whitespace-nowrap bg-blue-50/30 tabular-nums">Rp ${Math.round(rowMargin).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-bold text-rose-600 whitespace-nowrap bg-rose-50/30 border-l border-rose-100 tabular-nums" title="Biaya Admin & Layanan">Rp ${Math.round(rowFee).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-medium text-purple-700 whitespace-nowrap bg-purple-50/30 tabular-nums" title="Diskon Subsidi Platform">Rp ${Math.round(rowDiskonPlatform).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-medium text-orange-700 whitespace-nowrap bg-orange-50/30 tabular-nums" title="Diskon Seller / Penjual">Rp ${Math.round(rowDiskonSeller).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/30 tabular-nums" title="Total Pembayaran Customer">Rp ${Math.round(rowCustomerPaid).toLocaleString('id-ID')}</td>
+            <td class="px-2.5 py-2 text-right font-bold ${rowCancelledAmt > 0 ? 'text-rose-600' : 'text-slate-300'} whitespace-nowrap bg-rose-50/20 border-r border-rose-100 tabular-nums" title="Total Dibatalkan">${rowCancelledAmt > 0 ? 'Rp ' + Math.round(rowCancelledAmt).toLocaleString('id-ID') : '-'}</td>
             <td class="px-3 py-2.5 font-semibold text-slate-700 whitespace-nowrap text-xs tracking-normal tabular-nums">${o.resi || '-'}</td>
             <td class="px-2.5 py-2 text-slate-500 whitespace-nowrap">${o.kurir || '-'}</td>
             <td class="px-2.5 py-2 text-slate-600 whitespace-nowrap">${o.pembeli || '-'}</td>
@@ -3615,10 +3652,8 @@
       const totalDiskonPlatform = suksesExport.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
       const totalPotongan = suksesExport.reduce((acc, o) => acc + (o.potongan || 0), 0);
       const totalBersih = suksesExport.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
-      const totalFeeAdmin = suksesExport.reduce((acc, o) => {
-        const rate = o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100);
-        return acc + ((o.totalBayar || 0) * rate);
-      }, 0);
+      const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
+      const totalBatalNom = exportData.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
       const totalKasMasuk = Math.max(0, totalBersih - totalFeeAdmin);
       const totalHpp = suksesExport.reduce((acc, o) => acc + ((o.qty || 1) * defaultHppPerPcs), 0);
       const totalLaba = totalKasMasuk - totalHpp;
@@ -3730,37 +3765,33 @@
       aoa.push([
         'No', 'Platform', 'Tipe / Kategori', 'Jalur Checkout', 'Status Pesanan', 'No. Pesanan',
         'Waktu Pesanan (Sistem)', 'Tgl Batal', 'Nama Produk', 'Variasi', 'Qty',
-        'Omset Kotor (Rp)', 'Diskon Toko / Penjual (Rp)', 'Diskon Subsidi Platform (Rp)',
-        'Total Potongan Diskon (Rp)', 'Omset Bersih (Rp)', 'Est. Fee Admin Platform (Rp)',
-        'Kas Masuk Riil / Net Payout (Rp)', 'Total HPP (Rp)', 'Estimasi Laba Riil (Rp)',
+        'Total Potongan Biaya (Rp)', 'Diskon Platform (Rp)', 'Diskon Seller (Rp)',
+        'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)',
         'No. Resi', 'Kurir / Ekspedisi', 'Username Pembeli', 'Nama Penerima',
         'Kota / Kabupaten', 'Provinsi', 'Metode Pembayaran', 'Status Retur Fisik'
       ]);
 
       exportData.forEach((o, idx) => {
-        const rowDiskonToko = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const rowFee = getOrderServiceFee(o);
         const rowDiskonPlatform = o.diskonPlatform || 0;
-        const rowPotongan = o.potongan || 0;
-        const rowFee = (o.status === 'Selesai' ? (o.totalBayar || 0) : 0) * (o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100));
-        const rowNetCash = Math.max(0, (o.totalBayar || 0) - rowFee);
-        const estHpp = (o.status === 'Selesai' ? (o.qty || 1) : 0) * defaultHppPerPcs;
-        const laba = o.status === 'Selesai' ? (rowNetCash - estHpp) : 0;
+        const rowDiskonToko = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const rowCustomerPaid = o.totalBayar || 0;
+        const rowCancelledAmt = getOrderCancelledAmount(o);
 
         aoa.push([
           idx + 1, o.platform, o.kategori, o.jalurCheckout || o.kategori || '-', o.status,
           o.orderId, o.waktuPesan, o.waktuBatal || '', o.produk, o.variasi || '-', o.qty,
-          Math.round(o.hargaKotor || o.totalBayar), Math.round(rowDiskonToko), Math.round(rowDiskonPlatform),
-          Math.round(rowPotongan), Math.round(o.totalBayar), Math.round(rowFee), Math.round(rowNetCash),
-          Math.round(estHpp), Math.round(laba), o.resi || '-', o.kurir || '-', o.pembeli || '-',
+          Math.round(rowFee), Math.round(rowDiskonPlatform), Math.round(rowDiskonToko),
+          Math.round(rowCustomerPaid), Math.round(rowCancelledAmt),
+          o.resi || '-', o.kurir || '-', o.pembeli || '-',
           o.penerima || '-', o.kota || '-', o.provinsi || '-', o.metodeBayar || '-', o.statusReturFisik || '-'
         ]);
       });
 
       aoa.push([
         'TOTAL', '', '', '', '', '', '', '', 'TOTAL KESELURUHAN', '', totalQty,
-        Math.round(totalKotor), Math.round(totalDiskonToko), Math.round(totalDiskonPlatform),
-        Math.round(totalPotongan), Math.round(totalBersih), Math.round(totalFeeAdmin),
-        Math.round(totalKasMasuk), Math.round(totalHpp), Math.round(totalLaba),
+        Math.round(totalFeeAdmin), Math.round(totalDiskonPlatform), Math.round(totalDiskonToko),
+        Math.round(totalBersih), Math.round(totalBatalNom),
         '', '', '', '', '', '', '', ''
       ]);
 
@@ -3773,12 +3804,11 @@
       ws['!cols'] = [
         { wch: 6 }, { wch: 11 }, { wch: 17 }, { wch: 23 }, { wch: 14 }, { wch: 22 },
         { wch: 20 }, { wch: 19 }, { wch: 42 }, { wch: 12 }, { wch: 8 },
-        { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 },
-        { wch: 18 }, { wch: 19 }, { wch: 16 }, { wch: 18 }, { wch: 22 },
-        { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 22 }, { wch: 18 },
-        { wch: 18 }, { wch: 18 }
+        { wch: 24 }, { wch: 20 }, { wch: 18 }, { wch: 26 }, { wch: 20 },
+        { wch: 22 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 22 },
+        { wch: 18 }, { wch: 18 }, { wch: 18 }
       ];
-      applyNumFormat(ws, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], detailHeaderRowIdx + 1);
+      applyNumFormat(ws, [10, 11, 12, 13, 14, 15], detailHeaderRowIdx + 1);
       XLSX.utils.book_append_sheet(wb, ws, 'Detail_Keuangan_FTL');
 
       // ================================================================
@@ -3808,32 +3838,30 @@
         return;
       }
 
-      const totalOrders = exportData.length;
       const totalQty = exportData.reduce((acc, o) => acc + (o.qty || 1), 0);
       const suksesExport = exportData.filter(o => o.status === 'Selesai');
-      const totalKotor = suksesExport.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
-      const totalDiskon = suksesExport.reduce((acc, o) => acc + (o.potongan || 0), 0);
+      const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
+      const totalDiskonPlatform = suksesExport.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
+      const totalDiskonSeller = suksesExport.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
       const totalBersih = suksesExport.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
-      const totalHpp = exportData.reduce((acc, o) => acc + ((o.status === 'Selesai' ? (o.qty || 1) : 0) * defaultHppPerPcs), 0);
-      const totalFeeAdmin = suksesExport.reduce((acc, o) => acc + ((o.totalBayar || 0) * (o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100))), 0);
-      const totalKasMasuk = Math.max(0, totalBersih - totalFeeAdmin);
-      const totalLaba = totalKasMasuk - totalHpp;
-      const rangeInfo = getDatasetDateRange(exportData);
+      const totalBatalNom = exportData.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
 
       const headers = [
-        'No', 'Platform', 'Tipe / Kategori', 'Jalur Checkout', 'Status Pesanan', 'No. Pesanan', 
-        'Waktu Pesanan', 'Tgl Batal', 'Nama Produk', 'Variasi', 'Qty', 
-        'Omset Kotor (Rp)', 'Total Diskon (Rp)', 'Omset Bersih (Rp)', 'Total HPP (Rp)', 'Estimasi Laba (Rp)', 
+        'No', 'Platform', 'Tipe / Kategori', 'Jalur Checkout', 'Status Pesanan', 'No. Pesanan',
+        'Waktu Pesanan', 'Tgl Batal', 'Nama Produk', 'Variasi', 'Qty',
+        'Total Potongan Biaya (Rp)', 'Diskon Platform (Rp)', 'Diskon Seller (Rp)',
+        'Total Pembayaran Customer (Rp)', 'Total Dibatalkan (Rp)',
         'No. Resi', 'Kurir / Ekspedisi', 'Pembeli', 'Penerima', 'Kota / Kab', 'Provinsi', 'Metode Bayar', 'Status Retur Fisik'
       ];
 
       const cleanCell = (val) => String(val !== undefined && val !== null ? val : '-').replace(/[\t\r\n]+/g, ' ').trim();
 
       const rows = exportData.map((o, idx) => {
-        const estHpp = (o.status === 'Selesai' ? (o.qty || 1) : 0) * defaultHppPerPcs;
-        const rowFee = (o.status === 'Selesai' ? (o.totalBayar || 0) : 0) * (o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100));
-        const rowNetCash = Math.max(0, (o.totalBayar || 0) - rowFee);
-        const laba = o.status === 'Selesai' ? (rowNetCash - estHpp) : 0;
+        const rowFee = getOrderServiceFee(o);
+        const rowDiskonPlatform = o.diskonPlatform || 0;
+        const rowDiskonSeller = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
+        const rowCustomerPaid = o.totalBayar || 0;
+        const rowCancelledAmt = getOrderCancelledAmount(o);
         return [
           idx + 1,
           cleanCell(o.platform),
@@ -3846,11 +3874,11 @@
           cleanCell(o.produk),
           cleanCell(o.variasi || '-'),
           o.qty || 1,
-          Math.round(o.hargaKotor || o.totalBayar || 0),
-          Math.round(o.potongan || 0),
-          Math.round(o.totalBayar || 0),
-          Math.round(estHpp),
-          Math.round(laba),
+          Math.round(rowFee),
+          Math.round(rowDiskonPlatform),
+          Math.round(rowDiskonSeller),
+          Math.round(rowCustomerPaid),
+          Math.round(rowCancelledAmt),
           cleanCell(o.resi || '-'),
           cleanCell(o.kurir || '-'),
           cleanCell(o.pembeli || '-'),
@@ -3862,15 +3890,14 @@
         ];
       });
 
-      // Total Row at bottom
       const totalRow = [
         'TOTAL', '', '', '', '', '', '', '', 'TOTAL KESELURUHAN', '',
         totalQty,
-        Math.round(totalKotor),
-        Math.round(totalDiskon),
+        Math.round(totalFeeAdmin),
+        Math.round(totalDiskonPlatform),
+        Math.round(totalDiskonSeller),
         Math.round(totalBersih),
-        Math.round(totalHpp),
-        Math.round(totalLaba),
+        Math.round(totalBatalNom),
         '', '', '', '', '', '', '', ''
       ];
 
@@ -3959,7 +3986,7 @@
         const totalBersih = suksesExport.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
         const suksesPcs = exportData.filter(o => o.status === 'Selesai').reduce((acc, o) => acc + (o.qty || 1), 0);
         const totalHpp = suksesPcs * defaultHppPerPcs;
-        const totalFeeAdmin = suksesExport.reduce((acc, o) => acc + ((o.totalBayar || 0) * (o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100))), 0);
+        const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
       const totalKasMasuk = Math.max(0, totalBersih - totalFeeAdmin);
       const totalLaba = totalKasMasuk - totalHpp;
         const rangeInfo = getDatasetDateRange(exportData);
@@ -4019,7 +4046,7 @@
 
         const tableBody = exportData.map((o, idx) => {
           const estHpp = (o.status === 'Selesai' ? (o.qty || 1) : 0) * defaultHppPerPcs;
-          const rowFee = (o.status === 'Selesai' ? (o.totalBayar || 0) : 0) * (o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100));
+          const rowFee = getOrderServiceFee(o);
         const rowNetCash = Math.max(0, (o.totalBayar || 0) - rowFee);
         const laba = o.status === 'Selesai' ? (rowNetCash - estHpp) : 0;
           return [
