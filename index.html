@@ -1675,7 +1675,15 @@
         localStorage.setItem('ftl_tiktok_fee_pct', tiktokFeePct.toString());
         localStorage.setItem('ftl_parser_version', PARSER_SCHEMA_VERSION);
         try { localStorage.setItem('ftl_upload_diagnostics', JSON.stringify(uploadDiagnostics)); } catch (de) {}
-        try { localStorage.setItem('ftl_raw_uploads', JSON.stringify(rawUploadStore)); } catch (re) {}
+        try {
+          if (rawUploadStore.Shopee) localStorage.setItem('ftl_raw_upload_shopee', JSON.stringify(rawUploadStore.Shopee));
+          else localStorage.removeItem('ftl_raw_upload_shopee');
+        } catch (re) {}
+        try {
+          if (rawUploadStore.TikTok) localStorage.setItem('ftl_raw_upload_tiktok', JSON.stringify(rawUploadStore.TikTok));
+          else localStorage.removeItem('ftl_raw_upload_tiktok');
+        } catch (re) {}
+        try { localStorage.removeItem('ftl_raw_uploads'); } catch (re) {}
       } catch (e) {
         console.warn('Gagal menyimpan ke LocalStorage:', e);
       }
@@ -1777,7 +1785,24 @@
           const savedRaw = localStorage.getItem('ftl_raw_uploads');
           if (savedRaw) {
             const parsedRaw = JSON.parse(savedRaw);
-            if (parsedRaw && typeof parsedRaw === 'object') rawUploadStore = parsedRaw;
+            if (parsedRaw && typeof parsedRaw === 'object') {
+              if (parsedRaw.Shopee) rawUploadStore.Shopee = parsedRaw.Shopee;
+              if (parsedRaw.TikTok) rawUploadStore.TikTok = parsedRaw.TikTok;
+            }
+          }
+        } catch (re) {}
+        try {
+          const savedRawShopee = localStorage.getItem('ftl_raw_upload_shopee');
+          if (savedRawShopee) {
+            const parsedS = JSON.parse(savedRawShopee);
+            if (parsedS && Array.isArray(parsedS.rows)) rawUploadStore.Shopee = parsedS;
+          }
+        } catch (re) {}
+        try {
+          const savedRawTikTok = localStorage.getItem('ftl_raw_upload_tiktok');
+          if (savedRawTikTok) {
+            const parsedT = JSON.parse(savedRawTikTok);
+            if (parsedT && Array.isArray(parsedT.rows)) rawUploadStore.TikTok = parsedT;
           }
         } catch (re) {}
       } catch (e) {
@@ -1855,6 +1880,14 @@
     function setActivePlatformTab(tabName) {
       activePlatformTab = tabName;
       selectedOrderIndices.clear();
+      const sInp = document.getElementById('filterStartDate');
+      const eInp = document.getElementById('filterEndDate');
+      if (sInp) sInp.value = '';
+      if (eInp) eInp.value = '';
+      if (tabName === 'Gabungan') {
+        const targetSel = document.getElementById('targetUploadSelect');
+        if (targetSel) targetSel.value = 'AUTO';
+      }
       saveStateToStorage();
 
       const btnShopee = document.getElementById('tabShopee');
@@ -2191,6 +2224,7 @@
         headerRowIndex = 0;
       }
 
+      if (headerRowIndex < 0) headerRowIndex = 0;
       const headers = rows[headerRowIndex].map(h => String(h || '').trim());
       const rawDataRows = rows.slice(headerRowIndex + 1);
       const rawPlatKey = detectedPlatform === 'Shopee' ? 'Shopee' : 'TikTok';
@@ -2199,6 +2233,7 @@
       }
 
       const tagMeta = detectTagColumnMeta(headers, rawDataRows);
+      const keepGabunganTab = activePlatformTab === 'Gabungan';
 
       if (detectedPlatform === 'Shopee') {
         const newShopee = parseShopeeRows(headers, rawDataRows);
@@ -2211,14 +2246,8 @@
           shopeeOrders = merged;
           uploadDiagnostics.Shopee = buildDiagnosticsFromOrders('Shopee', fileName, merged, tagMeta.label);
           saveStateToStorage();
-          setActivePlatformTab('Shopee');
+          setActivePlatformTab(keepGabunganTab ? 'Gabungan' : 'Shopee');
           const allDates = merged.map(o => extractISODate(o.waktuPesan)).filter(Boolean).sort();
-          if (allDates.length > 0) {
-            const sInp = document.getElementById('filterStartDate');
-            const eInp = document.getElementById('filterEndDate');
-            if (sInp) sInp.value = allDates[0];
-            if (eInp) eInp.value = allDates[allDates.length - 1];
-          }
           const rangeText = allDates.length > 0 ? `${allDates[0]} s/d ${allDates[allDates.length - 1]}` : '';
           if (updatedCount === 0 || addedCount === newShopee.length) {
             showToast(`Berhasil upload ${newShopee.length} pesanan Shopee (${rangeText})!`);
@@ -2239,14 +2268,8 @@
           tiktokOrders = merged;
           uploadDiagnostics.TikTok = buildDiagnosticsFromOrders('TikTok', fileName, merged, tagMeta.label);
           saveStateToStorage();
-          setActivePlatformTab('TikTok');
+          setActivePlatformTab(keepGabunganTab ? 'Gabungan' : 'TikTok');
           const allDates = merged.map(o => extractISODate(o.waktuPesan)).filter(Boolean).sort();
-          if (allDates.length > 0) {
-            const sInp = document.getElementById('filterStartDate');
-            const eInp = document.getElementById('filterEndDate');
-            if (sInp) sInp.value = allDates[0];
-            if (eInp) eInp.value = allDates[allDates.length - 1];
-          }
           const rangeText = allDates.length > 0 ? `${allDates[0]} s/d ${allDates[allDates.length - 1]}` : '';
           if (updatedCount === 0 || addedCount === newTikTok.length) {
             showToast(`Berhasil upload ${newTikTok.length} pesanan TikTok (${rangeText})!`);
@@ -2290,7 +2313,8 @@
       const feeKeywords = [
         'biaya layanan', 'biaya administrasi', 'biaya admin', 'biaya transaksi',
         'biaya komisi', 'biaya proses', 'biaya program', 'biaya penanganan',
-        'total biaya', 'service fee', 'admin fee', 'commission fee',
+        'biaya jasa', 'biaya pengelolaan', 'biaya pemrosesan', 'biaya tambahan',
+        'biaya pembayaran', 'total biaya', 'service fee', 'admin fee', 'commission fee',
         'transaction fee', 'handling fee', 'order processing fee',
         'platform fee', 'payment fee', 'affiliate commission'
       ];
@@ -4389,7 +4413,7 @@
       const todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
       return [
         [reportTitle || 'FOR THE LITTLE INDONESIA - RINGKASAN REKAP PENJUALAN'],
-        ['Platform', activePlatformTab, 'Periode Transaksi', rangeInfo.label, 'Tanggal Unduh', todayStr],
+        ['Platform', activePlatformTab === 'Gabungan' ? 'Gabungan (Shopee + TikTok)' : activePlatformTab, 'Periode Transaksi', rangeInfo.label, 'Tanggal Unduh', todayStr],
         ['Rincian Pesanan', 'Jumlah Transaksi', 'Total Pcs'],
         ['Total Pesanan', stats.totalOrders, stats.totalQty],
         ['Sales', stats.salesOrders, stats.salesPcs],
@@ -4609,9 +4633,9 @@
 
     function resetActiveTabData() {
       if (confirm(`Yakin ingin mengosongkan data di tab ${activePlatformTab}?`)) {
-        if (activePlatformTab === 'Shopee') { rawUploadStore.Shopee = null; uploadDiagnostics.Shopee = null; }
-        else if (activePlatformTab === 'TikTok') { rawUploadStore.TikTok = null; uploadDiagnostics.TikTok = null; }
-        else { rawUploadStore = { Shopee: null, TikTok: null }; uploadDiagnostics = { Shopee: null, TikTok: null }; localStorage.removeItem('ftl_raw_uploads'); localStorage.removeItem('ftl_upload_diagnostics'); }
+        if (activePlatformTab === 'Shopee') { rawUploadStore.Shopee = null; uploadDiagnostics.Shopee = null; localStorage.removeItem('ftl_raw_upload_shopee'); }
+        else if (activePlatformTab === 'TikTok') { rawUploadStore.TikTok = null; uploadDiagnostics.TikTok = null; localStorage.removeItem('ftl_raw_upload_tiktok'); }
+        else { rawUploadStore = { Shopee: null, TikTok: null }; uploadDiagnostics = { Shopee: null, TikTok: null }; localStorage.removeItem('ftl_raw_uploads'); localStorage.removeItem('ftl_raw_upload_shopee'); localStorage.removeItem('ftl_raw_upload_tiktok'); localStorage.removeItem('ftl_upload_diagnostics'); }
         if (activePlatformTab === 'Shopee') {
           shopeeOrders = [];
           localStorage.removeItem('ftl_shopee_orders');
