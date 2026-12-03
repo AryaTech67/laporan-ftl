@@ -2144,6 +2144,8 @@
             _manualCheckout: Boolean(existing._manualCheckout),
             status: existing._manualStatus ? (existing.status || incoming.status) : incoming.status,
             _manualStatus: Boolean(existing._manualStatus),
+            qty: existing._manualQty ? (existing.qty || incoming.qty) : incoming.qty,
+            _manualQty: Boolean(existing._manualQty),
             statusReturFisik: existing.statusReturFisik || incoming.statusReturFisik,
             tglReturFisik: existing.tglReturFisik || incoming.tglReturFisik
           };
@@ -4147,6 +4149,18 @@
       }
     }
 
+    function updateRowQty(platform, idx, newQty) {
+      const dataset = platform === 'Shopee' ? shopeeOrders : tiktokOrders;
+      if (dataset[idx]) {
+        const parsed = Math.max(1, parseInt(newQty, 10) || 1);
+        dataset[idx].qty = parsed;
+        dataset[idx]._manualQty = true;
+        saveStateToStorage();
+        refreshUI();
+        showToast(`Qty pesanan diubah ke ${parsed} pcs`);
+      }
+    }
+
     function updateRowDate(platform, idx, field, newDate) {
       const dataset = platform === 'Shopee' ? shopeeOrders : tiktokOrders;
       if (dataset[idx]) {
@@ -4354,6 +4368,17 @@
           `;
         }
 
+        const curQty = Math.max(1, parseInt(o.qty, 10) || 1);
+        const qtyOptions = [1, 2, 3, 4, 5];
+        if (curQty > 5 && !qtyOptions.includes(curQty)) qtyOptions.push(curQty);
+        const qtySelect = `
+          <select onchange="updateRowQty('${o.platform}', ${o.idxInPlatform}, this.value)"
+                  title="Ubah Qty (1-5)"
+                  class="text-[11px] font-bold py-1 px-1.5 rounded-lg border border-slate-200 bg-white hover:border-[#738a7a] text-slate-900 text-center tabular-nums focus:outline-none focus:ring-1 focus:ring-[#738a7a] cursor-pointer">
+            ${qtyOptions.map(q => `<option value="${q}" ${curQty === q ? 'selected' : ''}>${q}</option>`).join('')}
+          </select>
+        `;
+
         const rowUnitPrice = getOrderUnitPrice(o);
         const rowDiskonSeller = o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0);
         const rowDiskonPlatform = o.diskonPlatform || 0;
@@ -4385,7 +4410,7 @@
             </td>
             <td class="px-2.5 py-2 whitespace-nowrap">${returCell}</td>
             <td class="px-3 py-2 font-medium text-slate-800 max-w-[200px] truncate" title="${o.produk}">${o.produk}</td>
-            <td class="px-2 py-2 text-center font-bold text-slate-900 tabular-nums">${o.qty}</td>
+            <td class="px-2 py-2 text-center whitespace-nowrap">${qtySelect}</td>
             <td class="px-2.5 py-2 text-right font-medium text-slate-700 whitespace-nowrap bg-slate-50/50 border-l border-slate-200 tabular-nums" title="Harga Satuan">Rp ${Math.round(rowUnitPrice).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-medium text-orange-700 whitespace-nowrap bg-orange-50/30 tabular-nums" title="Diskon Seller / Penjual">Rp ${Math.round(rowDiskonSeller).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-medium text-purple-700 whitespace-nowrap bg-purple-50/30 tabular-nums" title="Diskon Subsidi Platform">Rp ${Math.round(rowDiskonPlatform).toLocaleString('id-ID')}</td>
