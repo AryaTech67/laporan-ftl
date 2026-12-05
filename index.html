@@ -2354,31 +2354,31 @@
     function extractTikTokServiceFees(headers, row) {
       if (!Array.isArray(headers) || !Array.isArray(row)) return 0;
       const tiktokExactFeeColumns = [
-        'shipping fee after discount', 'biaya pengiriman setelah diskon',
-        'original shipping fee', 'biaya pengiriman asli',
-        'shipping fee seller discount', 'diskon ongkir penjual',
-        'shipping fee platform discount', 'diskon ongkir platform',
-        'distance shipping fee', 'biaya pengiriman jarak',
-        'distance fee', 'biaya jarak',
+        'shipping fee after discount', 'biaya pengiriman setelah diskon', 'ongkos kirim setelah diskon', 'biaya kirim setelah diskon',
+        'original shipping fee', 'biaya pengiriman asli', 'ongkos kirim asli', 'biaya kirim asli',
+        'shipping fee seller discount', 'diskon ongkir penjual', 'diskon ongkos kirim penjual', 'diskon biaya pengiriman penjual',
+        'shipping fee platform discount', 'diskon ongkir platform', 'diskon ongkos kirim platform', 'diskon biaya pengiriman platform',
+        'distance shipping fee', 'biaya pengiriman jarak', 'biaya pengiriman jarak jauh',
+        'distance fee', 'biaya jarak', 'biaya jarak jauh',
         'buyer service fee', 'biaya layanan pembeli',
-        'handling fee', 'biaya penanganan',
+        'handling fee', 'biaya penanganan', 'biaya pemrosesan', 'biaya pengelolaan',
         'shipping insurance', 'asuransi pengiriman',
-        'item insurance', 'asuransi barang'
+        'item insurance', 'asuransi barang', 'asuransi produk'
       ];
       const extraFeeKeywords = [
         'service fee', 'admin fee', 'commission fee', 'transaction fee',
         'order processing fee', 'platform fee', 'payment fee', 'affiliate commission',
-        'biaya layanan', 'biaya admin', 'biaya transaksi', 'biaya komisi'
+        'biaya layanan', 'biaya admin', 'biaya administrasi', 'biaya transaksi', 'biaya komisi', 'biaya pembayaran'
       ];
       let totalFee = 0;
       headers.forEach((h, idx) => {
         const hn = String(h || '').trim().toLowerCase().replace(/\s+/g, ' ');
         if (!hn) return;
         const matchedExact = tiktokExactFeeColumns.some(col => hn === col || hn.includes(col));
-        const matchedExtra = !matchedExact && !hn.includes('shipping') && !hn.includes('ongkir') && extraFeeKeywords.some(kw => hn.includes(kw));
+        const matchedExtra = !matchedExact && !hn.includes('shipping') && !hn.includes('ongkir') && !hn.includes('ongkos kirim') && extraFeeKeywords.some(kw => hn.includes(kw));
         if (matchedExact || matchedExtra) {
           const val = parseMoney(row[idx]);
-          if (val !== 0) totalFee += Math.abs(val);
+          if (isFinite(val) && val !== 0) totalFee += Math.abs(val);
         }
       });
       return totalFee;
@@ -5069,7 +5069,11 @@
       let savedVer = null;
       try { savedVer = localStorage.getItem('ftl_parser_version'); } catch (e) {}
 
-      if (savedVer !== PARSER_SCHEMA_VERSION) {
+      const needsFeeOrDiscBackfill =
+        (tiktokOrders.some(o => o.biayaLayananRaw === undefined || o.hargaSetelahDiskon === undefined) && rawUploadStore.TikTok && Array.isArray(rawUploadStore.TikTok.rows) && rawUploadStore.TikTok.rows.length > 0) ||
+        (shopeeOrders.some(o => o.biayaLayananRaw === undefined || o.hargaSetelahDiskon === undefined) && rawUploadStore.Shopee && Array.isArray(rawUploadStore.Shopee.rows) && rawUploadStore.Shopee.rows.length > 0);
+
+      if (savedVer !== PARSER_SCHEMA_VERSION || needsFeeOrDiscBackfill) {
         if (rawUploadStore.Shopee && Array.isArray(rawUploadStore.Shopee.rows) && rawUploadStore.Shopee.rows.length > 0) {
           const sHeaders = rawUploadStore.Shopee.headers || [];
           const reparsedS = parseShopeeRows(sHeaders, rawUploadStore.Shopee.rows);
