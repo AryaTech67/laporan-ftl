@@ -2970,8 +2970,8 @@
       const suksesOrders = currentData.filter(o => o.status !== 'Batal');
       const omsetKotor = suksesOrders.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
       const totalPotongan = suksesOrders.reduce((acc, o) => acc + (o.potongan || 0), 0);
-      const totalDiskonPenjual = suksesOrders.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
-      const totalDiskonPlatform = suksesOrders.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
+      const totalDiskonPenjual = currentData.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
+      const totalDiskonPlatform = currentData.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
       const omsetBersih = suksesOrders.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
       
       const suksesPcs = suksesOrders.reduce((acc, o) => acc + (o.qty || 1), 0);
@@ -3618,9 +3618,9 @@
       const suksesOrders = suksesOrdersList.length;
       const suksesPcs = suksesOrdersList.reduce((acc, o) => acc + (o.qty || 1), 0);
       const totalKotor = suksesOrdersList.reduce((acc, o) => acc + (o.hargaKotor || o.totalBayar || 0), 0);
-      const totalDiskonToko = suksesOrdersList.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
-      const totalDiskonPlatform = suksesOrdersList.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
-      const totalHargaSetelahDiskon = suksesOrdersList.reduce((acc, o) => acc + getOrderSubtotalAfterDiscount(o), 0);
+      const totalDiskonToko = list.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
+      const totalDiskonPlatform = list.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
+      const totalHargaSetelahDiskon = list.reduce((acc, o) => acc + getOrderSubtotalAfterDiscount(o), 0);
       const totalBersih = suksesOrdersList.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
       const totalFeeAdmin = list.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
       const totalBatalNom = list.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
@@ -4432,7 +4432,7 @@
         const rowDiskonPlatform = o.diskonPlatform || 0;
         const rowSubtotalAfterDisc = getOrderSubtotalAfterDiscount(o);
         const rowFee = getOrderServiceFee(o);
-        const rowCustomerPaid = o.totalBayar || 0;
+        const rowCustomerPaid = o.status === 'Batal' ? 0 : (o.totalBayar || 0);
         const rowCancelledAmt = getOrderCancelledAmount(o);
         const rowCancelledPcs = o.status === 'Batal' ? (o.qty || 1) : 0;
 
@@ -4616,7 +4616,7 @@
         const rowDiskonPlatform = o.diskonPlatform || 0;
         const rowSubtotalAfterDisc = getOrderSubtotalAfterDiscount(o);
         const rowFee = getOrderServiceFee(o);
-        const rowCustomerPaid = o.totalBayar || 0;
+        const rowCustomerPaid = o.status === 'Batal' ? 0 : (o.totalBayar || 0);
         const rowCancelledAmt = getOrderCancelledAmount(o);
         const rowCancelledPcs = o.status === 'Batal' ? (o.qty || 1) : 0;
 
@@ -4681,9 +4681,9 @@
 
       const totalQty = exportData.reduce((acc, o) => acc + (o.qty || 1), 0);
       const suksesExport = exportData.filter(o => o.status !== 'Batal');
-      const totalDiskonSeller = suksesExport.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
-      const totalDiskonPlatform = suksesExport.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
-      const totalHargaSetelahDiskon = suksesExport.reduce((acc, o) => acc + getOrderSubtotalAfterDiscount(o), 0);
+      const totalDiskonSeller = exportData.reduce((acc, o) => acc + (o.diskonPenjual !== undefined ? o.diskonPenjual : (o.potongan || 0)), 0);
+      const totalDiskonPlatform = exportData.reduce((acc, o) => acc + (o.diskonPlatform || 0), 0);
+      const totalHargaSetelahDiskon = exportData.reduce((acc, o) => acc + getOrderSubtotalAfterDiscount(o), 0);
       const totalFeeAdmin = exportData.reduce((acc, o) => acc + getOrderServiceFee(o), 0);
       const totalBersih = suksesExport.reduce((acc, o) => acc + (o.totalBayar || 0), 0);
       const totalBatalNom = exportData.reduce((acc, o) => acc + getOrderCancelledAmount(o), 0);
@@ -4707,7 +4707,7 @@
         const rowDiskonPlatform = o.diskonPlatform || 0;
         const rowSubtotalAfterDisc = getOrderSubtotalAfterDiscount(o);
         const rowFee = getOrderServiceFee(o);
-        const rowCustomerPaid = o.totalBayar || 0;
+        const rowCustomerPaid = o.status === 'Batal' ? 0 : (o.totalBayar || 0);
         const rowCancelledAmt = getOrderCancelledAmount(o);
         const rowCancelledPcs = o.status === 'Batal' ? (o.qty || 1) : 0;
         return [
