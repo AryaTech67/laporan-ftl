@@ -518,7 +518,7 @@
               <p class="text-[10px] text-purple-600/80 truncate">Diskon promo platform</p>
             </div>
 
-            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+            <div class="hidden p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
               <div class="flex items-center justify-between text-[10px] font-semibold text-rose-800 uppercase tracking-wider">
                 <span>4. Biaya/Layanan</span>
                 <span class="text-[9px] text-rose-600" id="statHomeFeeRate">Fee</span>
@@ -737,7 +737,7 @@
                 <th class="px-2.5 py-3 text-right bg-orange-50/80 text-orange-800 min-w-[105px]" title="Diskon voucher yang ditanggung penjual / toko">Diskon Seller</th>
                 <th class="px-2.5 py-3 text-right bg-purple-50/80 text-purple-800 min-w-[105px]" title="Diskon subsidi dari TikTok / Shopee">Diskon Platform</th>
                 <th class="px-2.5 py-3 text-right bg-teal-50/80 text-teal-800 min-w-[125px]" title="Harga setelah diskon (SKU Subtotal After Discount)">Harga Setelah Diskon</th>
-                <th class="px-2.5 py-3 text-right bg-rose-50/70 text-rose-800 min-w-[130px]" title="Biaya-biaya admin & layanan platform">Total Potongan Biaya/Layanan</th>
+                <th class="hidden px-2.5 py-3 text-right bg-rose-50/70 text-rose-800 min-w-[130px]" title="Biaya-biaya admin & layanan platform">Total Potongan Biaya/Layanan</th>
                 <th class="px-2.5 py-3 text-right bg-emerald-50/60 text-emerald-800 min-w-[130px]" title="Total uang yang dibayarkan pembeli">Total Pembayaran Customer</th>
                 <th class="px-2.5 py-3 text-right bg-rose-50/40 text-rose-700 min-w-[110px]" title="Nominal pesanan yang dibatalkan">Total Dibatalkan</th>
                 <th class="px-2.5 py-3 text-center bg-rose-50/60 text-rose-800 border-r border-rose-200/60 min-w-[95px]" title="Jumlah pcs pesanan yang dibatalkan">Pcs Dibatalkan</th>
@@ -1180,7 +1180,7 @@
           </div>
 
           <!-- POS 3: BIAYA ADMIN & LAYANAN MARKETPLACE (FEE PLATFORM) -->
-          <div class="bg-rose-50/40 border border-rose-200/80 rounded-2xl p-3.5 space-y-2 relative overflow-hidden flex flex-col justify-between">
+          <div class="hidden bg-rose-50/40 border border-rose-200/80 rounded-2xl p-3.5 space-y-2 relative overflow-hidden flex flex-col justify-between">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2 py-0.5 rounded-md border border-rose-200">
@@ -1370,7 +1370,7 @@
             </div>
 
             <!-- Baris 3: 5 Kolom Finansial Horizontal Sesuai Urutan Sketsa -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
               <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200">
                 <span class="text-[10px] font-semibold text-purple-800 block">1. Diskon Platform</span>
                 <span id="repExecDiskonPlatform" class="font-extrabold text-purple-700 tabular-nums">Rp 0</span>
@@ -1379,7 +1379,7 @@
                 <span class="text-[10px] font-semibold text-orange-800 block">2. Diskon Seller (FTL)</span>
                 <span id="repExecDiskonSeller" class="font-extrabold text-orange-700 tabular-nums">Rp 0</span>
               </div>
-              <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">
+              <div class="hidden p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">
                 <span class="text-[10px] font-semibold text-rose-800 block">3. Potongan Biaya/Layanan</span>
                 <span id="repExecFeeAdmin" class="font-extrabold text-rose-700 tabular-nums">Rp 0</span>
               </div>
@@ -1410,7 +1410,7 @@
                     <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Qty Selesai</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Seller</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Platform</th>
-                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
+                    <th class="hidden px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Pembayaran Customer</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Dibatalkan</th>
                     <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Dibatalkan</th>
@@ -1442,7 +1442,7 @@
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Harga Satuan</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Seller</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Platform</th>
-                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
+                    <th class="hidden px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Pembayaran Customer</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Dibatalkan</th>
                     <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Dibatalkan</th>
@@ -1471,7 +1471,7 @@
                     <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Selesai</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Seller</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Diskon Platform</th>
-                    <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
+                    <th class="hidden px-3 py-2.5 text-right border-r border-[#d2ded6]">Potongan Biaya/Layanan</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Pembayaran Customer</th>
                     <th class="px-3 py-2.5 text-right border-r border-[#d2ded6]">Total Dibatalkan</th>
                     <th class="px-3 py-2.5 text-center border-r border-[#d2ded6]">Pcs Dibatalkan</th>
@@ -1600,7 +1600,7 @@
     checkAuth();
 
     // 🗄️ STATE STORE
-    const PARSER_SCHEMA_VERSION = '2026-12-03-v4';
+    const PARSER_SCHEMA_VERSION = '2026-12-07-v5';
     let shopeeOrders = [];
     let tiktokOrders = [];
     let activePlatformTab = 'Shopee'; // 'Shopee' | 'TikTok' | 'Gabungan'
@@ -2351,14 +2351,44 @@
       return o.hargaKotor || o.totalBayar || 0;
     }
 
+    function extractShopeeServiceFees(headers, row) {
+      if (!Array.isArray(headers) || !Array.isArray(row)) return 0;
+      const shopeeExactFeeColumns = [
+        'ongkos kirim dibayar pembeli', 'ongkos kirim dibayar oleh pembeli', 'ongkir dibayar pembeli', 'ongkir dibayar oleh pembeli',
+        'estimasi potongan biaya pengiriman', 'estimasi potongan ongkos kirim', 'estimasi potongan ongkir', 'potongan biaya pengiriman',
+        'ongkos kirim pengembalian barang', 'ongkos kirim pengembaian barang', 'ongkir pengembalian barang', 'ongkir pengembaian barang'
+      ];
+      const adminFeeKeywords = [
+        'biaya layanan', 'biaya administrasi', 'biaya admin', 'biaya transaksi',
+        'biaya komisi', 'biaya proses', 'biaya program', 'biaya penanganan',
+        'biaya jasa', 'biaya pengelolaan', 'biaya pemrosesan', 'biaya tambahan',
+        'biaya pembayaran', 'total biaya', 'service fee', 'admin fee', 'commission fee',
+        'transaction fee', 'handling fee', 'order processing fee',
+        'platform fee', 'payment fee', 'affiliate commission'
+      ];
+      const excludeKeywords = ['ongkir', 'shipping', 'pengiriman', 'freight', 'kirim'];
+      let totalFee = 0;
+      headers.forEach((h, idx) => {
+        const hn = String(h || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        if (!hn) return;
+        const matchedShopeeExact = shopeeExactFeeColumns.some(col => hn === col || hn.includes(col));
+        const matchedAdmin = !matchedShopeeExact && !excludeKeywords.some(ex => hn.includes(ex)) && adminFeeKeywords.some(kw => hn.includes(kw));
+        if (matchedShopeeExact || matchedAdmin) {
+          const val = parseMoney(row[idx]);
+          if (isFinite(val) && val !== 0) totalFee += Math.abs(val);
+        }
+      });
+      return totalFee;
+    }
+
     function extractTikTokServiceFees(headers, row) {
       if (!Array.isArray(headers) || !Array.isArray(row)) return 0;
       const tiktokExactFeeColumns = [
         'shipping fee after discount', 'biaya pengiriman setelah diskon', 'ongkos kirim setelah diskon', 'biaya kirim setelah diskon',
         'original shipping fee', 'biaya pengiriman asli', 'ongkos kirim asli', 'biaya kirim asli',
-        'shipping fee seller discount', 'diskon ongkir penjual', 'diskon ongkos kirim penjual', 'diskon biaya pengiriman penjual',
-        'shipping fee platform discount', 'diskon ongkir platform', 'diskon ongkos kirim platform', 'diskon biaya pengiriman platform',
-        'distance shipping fee', 'biaya pengiriman jarak', 'biaya pengiriman jarak jauh',
+        'shipping fee seller discount', 'shipping fee seller', 'biaya pengiriman penjual', 'diskon ongkir penjual', 'diskon ongkos kirim penjual', 'diskon biaya pengiriman penjual',
+        'discount shipping fee platform', 'shipping fee platform discount', 'diskon ongkir platform', 'diskon ongkos kirim platform', 'diskon biaya pengiriman platform',
+        'discount distance shipping fee', 'distance shipping fee', 'biaya pengiriman jarak', 'biaya pengiriman jarak jauh',
         'distance fee', 'biaya jarak', 'biaya jarak jauh',
         'buyer service fee', 'biaya layanan pembeli',
         'handling fee', 'biaya penanganan', 'biaya pemrosesan', 'biaya pengelolaan',
@@ -2556,8 +2586,26 @@
         if (subtotalKotor > 0 && totalBayar > 0 && subtotalKotor >= totalBayar) {
           totalDiskon = subtotalKotor - totalBayar;
         }
-        const diskonPenjualShopeeRaw = parseMoney(getVal(row, ['Diskon Dari Penjual', 'Voucher Ditanggung Penjual', 'Diskon Penjual'], -1));
-        const diskonPlatformShopeeRaw = parseMoney(getVal(row, ['Diskon Dari Shopee', 'Voucher Ditanggung Shopee', 'Diskon Shopee'], -1));
+        const sumDistinctCols = (aliases) => {
+          const seenIdx = new Set();
+          let sum = 0;
+          for (const a of aliases) {
+            const idx = colMap[a.toLowerCase()];
+            if (idx !== undefined && !seenIdx.has(idx)) {
+              seenIdx.add(idx);
+              sum += Math.abs(parseMoney(row[idx]));
+            }
+          }
+          return sum;
+        };
+        const diskonPenjualShopeeRaw = sumDistinctCols([
+          'Diskon Dari Penjual', 'Voucher Ditanggung Penjual', 'Cashback Koin', 'Koin Cashback',
+          'Paket Diskon (Diskon dari Penjual)', 'Paket Diskon (dari Seller)', 'Paket Diskon Penjual', 'Diskon Penjual'
+        ]);
+        const diskonPlatformShopeeRaw = sumDistinctCols([
+          'Diskon Dari Shopee', 'Voucher Ditanggung Shopee', 'Voucher Ditanggung Platform', 'Voucher Ditanggung TikTok',
+          'Paket Diskon (Diskon dari Shopee)', 'Paket Diskon (dari Platform)', 'Paket Diskon (dari Platfrom)', 'Paket Diskon Platform', 'Diskon Shopee'
+        ]);
         const diskonPenjualVal = diskonPenjualShopeeRaw > 0 ? diskonPenjualShopeeRaw : totalDiskon;
         const diskonPlatformVal = diskonPlatformShopeeRaw;
         const username = getVal(row, ['Username (Pembeli)', 'Username Pembeli', 'Buyer Username'], 46);
@@ -2565,9 +2613,9 @@
         const kota = getVal(row, ['Kota/Kabupaten', 'Kota / Kabupaten', 'City'], 50);
         const provinsi = getVal(row, ['Provinsi', 'Province'], 51);
         const alasanBatal = getVal(row, ['Alasan Pembatalan', 'Alasan Batal', 'Cancel Reason'], 5);
-        const biayaLayananRaw = extractServiceFees(headers, row);
+        const biayaLayananRaw = extractShopeeServiceFees(headers, row);
         const hargaSatuanRaw = parseMoney(getVal(row, ['Harga Awal', 'Harga Satuan', 'Original Price', 'Unit Price'], -1));
-        const subtotalAfterDiscShopeeRaw = parseMoney(getVal(row, ['SKU Subtotal After Discount', 'Subtotal Setelah Diskon', 'Harga Setelah Diskon', 'Total Harga Produk'], -1));
+        const subtotalAfterDiscShopeeRaw = parseMoney(getVal(row, ['Subtotal After Discount', 'Subtotal After Diskon', 'SKU Subtotal After Discount', 'Subtotal Setelah Diskon', 'Harga Setelah Diskon', 'Total Harga Produk'], -1));
         const hargaSetelahDiskonShopee = subtotalAfterDiscShopeeRaw > 0
           ? subtotalAfterDiscShopeeRaw
           : Math.max(0, (subtotalKotor > 0 ? subtotalKotor : totalBayar) - diskonPenjualVal - diskonPlatformVal);
@@ -3635,7 +3683,7 @@
               <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(r.suksesQty)}</td>
               <td class="px-3 py-2 text-right font-medium text-orange-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.diskonSeller)}</td>
               <td class="px-3 py-2 text-right font-medium text-purple-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.diskonPlatform)}</td>
-              <td class="px-3 py-2 text-right font-medium text-rose-600 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.feeAdmin)}</td>
+              <td class="hidden px-3 py-2 text-right font-medium text-rose-600 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.feeAdmin)}</td>
               <td class="px-3 py-2 text-right font-bold text-emerald-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.totalBersih)}</td>
               <td class="px-3 py-2 text-right font-medium text-red-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(r.batalNominal)}</td>
               <td class="px-3 py-2 text-center font-medium text-red-700 border-r border-slate-100 tabular-nums">${fmtNum(r.batalPcs)}</td>
@@ -3651,7 +3699,7 @@
               <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(wSuksesQty)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wSeller)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wPlat)}</td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wFee)}</td>
+              <td class="hidden px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wFee)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wBersih)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(wBatalRp)}</td>
               <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(wBatalPcs)}</td>
@@ -3707,7 +3755,7 @@
               <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(unitP)}</td>
               <td class="px-3 py-2 text-right text-orange-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(sellerDisc)}</td>
               <td class="px-3 py-2 text-right text-purple-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(platformDisc)}</td>
-              <td class="px-3 py-2 text-right text-rose-600 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(fee)}</td>
+              <td class="hidden px-3 py-2 text-right text-rose-600 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(fee)}</td>
               <td class="px-3 py-2 text-right font-bold text-emerald-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(total)}</td>
               <td class="px-3 py-2 text-right text-red-700 whitespace-nowrap border-r border-slate-100 tabular-nums">${fmtRp(batalRp)}</td>
               <td class="px-2.5 py-2 text-center text-red-700 border-r border-slate-100 tabular-nums">${batalPcs}</td>
@@ -3723,7 +3771,7 @@
               <td class="px-3 py-2.5 border-r border-[#738a7a]/30"></td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalDiskonToko)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalDiskonPlatform)}</td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalFeeAdmin)}</td>
+              <td class="hidden px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalFeeAdmin)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalBersih)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(dailyStats.totalBatalNom)}</td>
               <td class="px-2.5 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(dailyStats.totalBatalPcs)}</td>
@@ -3759,7 +3807,7 @@
               <td class="px-3 py-2 text-center font-semibold text-slate-800 border-r border-slate-100 tabular-nums">${fmtNum(m.suksesPcs)}</td>
               <td class="px-3 py-2 text-right font-medium text-orange-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.diskonSeller)}</td>
               <td class="px-3 py-2 text-right font-medium text-purple-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.diskonPlatform)}</td>
-              <td class="px-3 py-2 text-right font-medium text-rose-600 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.feeAdmin)}</td>
+              <td class="hidden px-3 py-2 text-right font-medium text-rose-600 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.feeAdmin)}</td>
               <td class="px-3 py-2 text-right font-bold text-emerald-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.omsetBersih)}</td>
               <td class="px-3 py-2 text-right font-medium text-red-700 border-r border-slate-100 tabular-nums whitespace-nowrap">${fmtRp(m.batalNominal)}</td>
               <td class="px-3 py-2 text-center font-medium text-red-700 border-r border-slate-100 tabular-nums">${fmtNum(m.batalPcs)}</td>
@@ -3776,7 +3824,7 @@
               <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(mPcs)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mSeller)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mPlat)}</td>
-              <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mFee)}</td>
+              <td class="hidden px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mFee)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mBersih)}</td>
               <td class="px-3 py-2.5 text-right border-r border-[#738a7a]/30 tabular-nums whitespace-nowrap">${fmtRp(mBatalRp)}</td>
               <td class="px-3 py-2.5 text-center border-r border-[#738a7a]/30 tabular-nums">${fmtNum(mBatalPcs)}</td>
@@ -4415,7 +4463,7 @@
             <td class="px-2.5 py-2 text-right font-medium text-orange-700 whitespace-nowrap bg-orange-50/30 tabular-nums" title="Diskon Seller / Penjual">Rp ${Math.round(rowDiskonSeller).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-medium text-purple-700 whitespace-nowrap bg-purple-50/30 tabular-nums" title="Diskon Subsidi Platform">Rp ${Math.round(rowDiskonPlatform).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-bold text-teal-700 whitespace-nowrap bg-teal-50/30 tabular-nums" title="Harga Setelah Diskon (Subtotal After Discount)">Rp ${Math.round(rowSubtotalAfterDisc).toLocaleString('id-ID')}</td>
-            <td class="px-2.5 py-2 text-right font-bold text-rose-600 whitespace-nowrap bg-rose-50/30 tabular-nums" title="Biaya Admin & Layanan">Rp ${Math.round(rowFee).toLocaleString('id-ID')}</td>
+            <td class="hidden px-2.5 py-2 text-right font-bold text-rose-600 whitespace-nowrap bg-rose-50/30 tabular-nums" title="Biaya Admin & Layanan">Rp ${Math.round(rowFee).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/30 tabular-nums" title="Total Pembayaran Customer">Rp ${Math.round(rowCustomerPaid).toLocaleString('id-ID')}</td>
             <td class="px-2.5 py-2 text-right font-bold ${rowCancelledAmt > 0 ? 'text-rose-600' : 'text-slate-300'} whitespace-nowrap bg-rose-50/20 tabular-nums" title="Total Dibatalkan">${rowCancelledAmt > 0 ? 'Rp ' + Math.round(rowCancelledAmt).toLocaleString('id-ID') : '-'}</td>
             <td class="px-2.5 py-2 text-center font-bold ${rowCancelledPcs > 0 ? 'text-rose-700' : 'text-slate-300'} whitespace-nowrap bg-rose-50/30 border-r border-rose-100 tabular-nums" title="Pcs Dibatalkan">${rowCancelledPcs > 0 ? rowCancelledPcs + ' pcs' : '-'}</td>
