@@ -2338,7 +2338,7 @@
     function getOrderServiceFee(o) {
       if (!o) return 0;
       if (o.biayaLayananRaw && o.biayaLayananRaw > 0) {
-        return o.status === 'Batal' ? 0 : o.biayaLayananRaw;
+        return o.biayaLayananRaw;
       }
       if (o.status === 'Batal') return 0;
       const rate = o.platform === 'TikTok' ? (tiktokFeePct / 100) : (shopeeFeePct / 100);
